@@ -8,7 +8,6 @@
   "You are here: {plan}": "你在这里：{plan}",
   "Step {number} of {all}: {step}": "第 {number} 步，共 {all} 步：{step}",
   "{done} finished · {number} min left": "已完成 {done} 步 · 还剩 {number} 分钟",
-  "Prices checked on {date}. They are in US dollars without tax, and can differ in your country.": "价格核对日期：{date}。价格为美元，不含税，在你的国家可能不同。",
   "An AI (Claude, by Anthropic) helped to write this guide. No company paid for a place in it.": "一个 AI（Anthropic 的 Claude）帮助写了这份指南。没有公司付钱出现在这里。",
   "⚠ These prices may be old. Please check them on the official page.": "⚠ 这些价格可能已经过时。请到官方页面确认。",
   "The guide could not load. Check your internet and open the page again.": "指南无法加载。请检查网络，然后重新打开页面。",
@@ -456,5 +455,14 @@
   "Write down the minutes with AI. Checking counts too.": "写下用 AI 花的分钟数。检查的时间也算。",
   "Compare them with the minutes from the first step.": "和第一步写下的分钟数比较。",
   "Faster and correct? Keep it. If not, stop without guilt.": "更快而且正确？继续用。如果不是，就停下，不用自责。",
-  "You decided with numbers.": "你用数字做了决定。"
+  "You decided with numbers.": "你用数字做了决定。",
+  "This page checks prices by itself. Last check: {date}.": "这个页面会自动核对价格。上次核对：{date}。",
+  "Prices checked on {date}.": "价格核对日期：{date}。",
+  "Prices are in US dollars without tax, and can differ in your country.": "价格为美元，不含税，在你的国家可能不同。",
+  "✓ Seen on the official page on {date}.": "✓ {date}在官方页面上看到过这个价格。",
+  "Our last check by hand: {date}.": "我们上次人工核对：{date}。",
+  "This price cannot be checked automatically. Our last check by hand: {date}.": "这个价格无法自动核对。我们上次人工核对：{date}。",
+  "⚠ This price may have changed. Look at the official page first.": "⚠ 这个价格可能已经改变。请先看官方页面。",
+  "(checked by hand on {date})": "（{date}人工核对）",
+  "New versions and prices appear here by themselves. Last check: {date}.": "新版本和新价格会自动出现在这里。上次核对：{date}。"
 }

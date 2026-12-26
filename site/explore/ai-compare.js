@@ -6,8 +6,8 @@
  */
 import { t } from './i18n.js';
 import { choiceRow, makeButton, makeElement, moveFocusTo } from './page-parts.js';
-import { cheapestPaid, filterTools, hasFreePlan, writingPrice } from './ai-facts.js';
-import { difficulty, factList, layerLabel, money, outsideLink } from './ai-parts.js';
+import { cheapestPaid, filterTools, hasFreePlan, pricesAreOld, writingPrice } from './ai-facts.js';
+import { difficulty, factList, layerLabel, longDate, money, outsideLink } from './ai-parts.js';
 
 const MOST_SIDE_BY_SIDE = 3;
 const PAGES = 100;
@@ -37,6 +37,15 @@ function planList(tool) {
   return list;
 }
 
+/** Says who checked this price, and when. Nothing to say without the automatic check or a paid plan. */
+function checkWords(tool, { checked, liveChecked }) {
+  if (!liveChecked || !cheapestPaid(tool)) return '';
+  if (tool.state === 'seen') return t('✓ Seen on the official page on {date}.', { date: longDate(liveChecked) });
+  if (tool.state === 'changed') return t('Our last check by hand: {date}.', { date: longDate(checked) });
+  const words = t('This price cannot be checked automatically. Our last check by hand: {date}.', { date: longDate(checked) });
+  return pricesAreOld(checked, Date.now()) ? '⚠ ' + words : words;
+}
+
 const priceLink = (tool) => outsideLink(tool.link, t('Check the price today'));
 
 function selectField(label, choices, chosen, onChange) {
@@ -64,6 +73,8 @@ export function makeCompare(panel, { lessons, facts }) {
     title.append(' ', makeElement('small', t('by {company}', { company: tool.maker })));
     const more = makeElement('details');
     more.append(makeElement('summary', t('Plans and details')), planList(tool));
+    const check = checkWords(tool, facts);
+    if (check) more.append(makeElement('p', check, 'ai-check'));
     if (tool.priceFrom === 'news') more.append(makeElement('p', t('This price comes from other websites, not from the company.'), 'ai-care'));
     more.append(factList([
       [t('Brains inside'), t(facts.brainChoice[tool.brains])],
@@ -84,7 +95,9 @@ export function makeCompare(panel, { lessons, facts }) {
     box.dataset.compare = tool.id;
     compare.append(box, t('Put side by side'));
     card.append(layerLabel(layers, tool.layer), title, makeElement('p', t(tool.good)),
-      makeElement('p', priceWords(tool), 'ai-price'), difficulty(tool.level), more, compare);
+      makeElement('p', priceWords(tool), 'ai-price'));
+    if (tool.state === 'changed') card.append(makeElement('p', t('⚠ This price may have changed. Look at the official page first.'), 'ai-care'));
+    card.append(difficulty(tool.level), more, compare);
     return card;
   }
 
@@ -171,6 +184,7 @@ export function makeCompare(panel, { lessons, facts }) {
     track.style.setProperty('--share', `${Math.max(price / highest * 100, 1)}%`);
     const name = makeElement('span', undefined, 'ai-brain-name');
     name.append(makeElement('strong', brain.name), ' ', makeElement('small', brain.maker));
+    if (facts.liveChecked && !brain.live) name.append(' ', makeElement('small', t('(checked by hand on {date})', { date: longDate(facts.checked) })));
     row.append(name, track, makeElement('span', money(price), 'ai-brain-price'));
     return row;
   }
@@ -192,7 +206,8 @@ export function makeCompare(panel, { lessons, facts }) {
         makeElement('h4', t('🏠 On your own computer: free')), homeList);
       return group;
     });
-    results.replaceChildren(
+    const update = facts.liveChecked ? [makeElement('p', t('New versions and prices appear here by themselves. Last check: {date}.', { date: longDate(facts.liveChecked) }))] : [];
+    results.replaceChildren(...update,
       makeElement('p', t('These prices are for people who pay for every use. In an app with a monthly plan, you do not pay for each page.')),
       ...groups,
       makeElement('p', t('A page is about 500 words. Reading your question and long thinking cost extra. Strong, medium and small compare brains with each other. A strong brain at home is still weaker than a strong one in the cloud.'), 'ai-care'));

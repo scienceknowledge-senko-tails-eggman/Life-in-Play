@@ -72,6 +72,7 @@
     { "source": "/app-session", "destination": "/api/launch" },
     { "source": "/downloads/latest", "destination": "/api/releases" },
     { "source": "/usage/live", "destination": "/api/plan-usage" },
+    { "source": "/usage/ai-prices", "destination": "/api/ai-prices" },
     { "source": "/downloads/altstore.json", "destination": "/api/releases?format=altstore" },
     { "source": "/downloads/ios-manifest.plist", "destination": "/api/releases?format=ios-manifest" },
     { "source": "/downloads/file/:asset", "destination": "/api/releases?asset=:asset" },
@@ -95,6 +96,7 @@
     "api/launch.mjs": { "maxDuration": 60, "includeFiles": "deploy/apps/{stream.py,android_session.py,android_input.py,desktop.py,desktop-image.txt}" },
     "api/releases.mjs": { "maxDuration": 60 },
     "api/plan-usage.mjs": { "maxDuration": 30 },
+    "api/ai-prices.mjs": { "maxDuration": 30, "includeFiles": "site/explore/ai-tools.json" },
     "api/index.py": {
       "maxDuration": 90,
       "includeFiles": "site/explore/lessons.json",

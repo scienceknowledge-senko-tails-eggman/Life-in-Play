@@ -8,7 +8,6 @@
   "You are here: {plan}": "أنت هنا: {plan}",
   "Step {number} of {all}: {step}": "الخطوة {number} من {all}: {step}",
   "{done} finished · {number} min left": "اكتمل {done} · بقي {number} دقيقة",
-  "Prices checked on {date}. They are in US dollars without tax, and can differ in your country.": "تم فحص الأسعار في {date}. وهي بالدولار الأمريكي دون ضريبة، وقد تختلف في بلدك.",
   "An AI (Claude, by Anthropic) helped to write this guide. No company paid for a place in it.": "ساعد ذكاء اصطناعي (Claude من Anthropic) في كتابة هذا الدليل. لم تدفع أي شركة لتظهر فيه.",
   "⚠ These prices may be old. Please check them on the official page.": "⚠ قد تكون هذه الأسعار قديمة. تحقّق منها في الصفحة الرسمية.",
   "The guide could not load. Check your internet and open the page again.": "تعذّر تحميل الدليل. تحقّق من الإنترنت وافتح الصفحة مرة أخرى.",
@@ -456,5 +455,14 @@
   "Write down the minutes with AI. Checking counts too.": "اكتب الدقائق مع الذكاء الاصطناعي. المراجعة تُحسب أيضًا.",
   "Compare them with the minutes from the first step.": "قارنها بدقائق الخطوة الأولى.",
   "Faster and correct? Keep it. If not, stop without guilt.": "أسرع وصحيح؟ استمر. وإن لم يكن، فتوقّف دون شعور بالذنب.",
-  "You decided with numbers.": "قرّرت بالأرقام."
+  "You decided with numbers.": "قرّرت بالأرقام.",
+  "This page checks prices by itself. Last check: {date}.": "تتحقّق هذه الصفحة من الأسعار بنفسها. آخر فحص: {date}.",
+  "Prices checked on {date}.": "تم فحص الأسعار في {date}.",
+  "Prices are in US dollars without tax, and can differ in your country.": "الأسعار بالدولار الأمريكي دون ضريبة، وقد تختلف في بلدك.",
+  "✓ Seen on the official page on {date}.": "✓ شوهد السعر في الصفحة الرسمية في {date}.",
+  "Our last check by hand: {date}.": "آخر فحص يدوي لنا: {date}.",
+  "This price cannot be checked automatically. Our last check by hand: {date}.": "لا يمكن فحص هذا السعر تلقائيًا. آخر فحص يدوي لنا: {date}.",
+  "⚠ This price may have changed. Look at the official page first.": "⚠ ربما تغيّر هذا السعر. انظر إلى الصفحة الرسمية أولًا.",
+  "(checked by hand on {date})": "(فُحص يدويًا في {date})",
+  "New versions and prices appear here by themselves. Last check: {date}.": "تظهر الإصدارات والأسعار الجديدة هنا وحدها. آخر فحص: {date}."
 }

@@ -49,7 +49,13 @@
    "brains": "own",
    "good": "One app for almost everything.",
    "care": "The Go plan may show ads. Your chats can train the AI until you turn that off in the settings.",
-   "link": "https://chatgpt.com/pricing"
+   "link": "https://chatgpt.com/pricing",
+   "watched": [
+    8,
+    20,
+    100
+   ],
+   "watchedLink": "https://learn.chatgpt.com/docs/pricing"
   },
   {
    "id": "claude",
@@ -83,7 +89,12 @@
    "brains": "own",
    "good": "Writing, long documents and research.",
    "care": "The free plan does not include the strongest brains.",
-   "link": "https://claude.com/pricing"
+   "link": "https://claude.com/pricing",
+   "watched": [
+    20,
+    100,
+    200
+   ]
   },
   {
    "id": "copilot",
@@ -117,7 +128,12 @@
    "brains": "fixed",
    "good": "Help inside Word, Excel, PowerPoint and Outlook.",
    "care": "In the Family plan, only the owner can use the AI.",
-   "link": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products"
+   "link": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+   "watched": [
+    9.99,
+    12.99,
+    19.99
+   ]
   },
   {
    "id": "gemini",
@@ -209,7 +225,12 @@
    "brains": "own",
    "good": "Chat and video, connected to the social network X.",
    "care": "The free plan allows only a few requests.",
-   "link": "https://grok.com/pricing"
+   "link": "https://grok.com/pricing",
+   "watched": [
+    8,
+    30,
+    100
+   ]
   },
   {
    "id": "vibe",
@@ -240,7 +261,11 @@
    "brains": "own",
    "good": "Chat and code from a European company.",
    "care": "The free plan has few messages. It was called Le Chat before.",
-   "link": "https://mistral.ai/pricing"
+   "link": "https://mistral.ai/pricing",
+   "watched": [
+    14.99,
+    74.99
+   ]
   },
   {
    "id": "midjourney",
@@ -307,7 +332,12 @@
    "brains": "fixed",
    "good": "Short videos from words or a picture.",
    "care": "You get the free credits only once.",
-   "link": "https://runway.com/pricing"
+   "link": "https://runway.com/pricing",
+   "watched": [
+    15,
+    35,
+    95
+   ]
   },
   {
    "id": "suno",
@@ -335,7 +365,11 @@
    "brains": "own",
    "good": "Whole songs, with singing.",
    "care": "You may not sell songs from the free plan.",
-   "link": "https://suno.com/pricing"
+   "link": "https://suno.com/pricing",
+   "watched": [
+    10,
+    30
+   ]
   },
   {
    "id": "elevenlabs",
@@ -367,7 +401,12 @@
    "brains": "fixed",
    "good": "Natural voices that read your text aloud.",
    "care": "For business use, you need a paid plan.",
-   "link": "https://elevenlabs.io/pricing"
+   "link": "https://elevenlabs.io/pricing",
+   "watched": [
+    6,
+    22,
+    99
+   ]
   },
   {
    "id": "chatllm",
@@ -390,7 +429,10 @@
    "brains": "many",
    "good": "Many chat, picture and video brains for one low price.",
    "care": "Its price page shows no free plan.",
-   "link": "https://chatllm.abacus.ai/"
+   "link": "https://chatllm.abacus.ai/",
+   "watched": [
+    10
+   ]
   },
   {
    "id": "higgsfield",
@@ -443,7 +485,10 @@
    "brains": "many",
    "good": "A library of open brains that you can download.",
    "care": "Made for people who know computers well.",
-   "link": "https://huggingface.co/pricing"
+   "link": "https://huggingface.co/pricing",
+   "watched": [
+    9
+   ]
   },
   {
    "id": "krea",
@@ -476,7 +521,12 @@
    "brains": "many",
    "good": "Pictures, video and 3D. You can try a little for free every day.",
    "care": "On the small plans, unused units disappear every month.",
-   "link": "https://krea.ai/pricing"
+   "link": "https://krea.ai/pricing",
+   "watched": [
+    9,
+    35,
+    70
+   ]
   },
   {
    "id": "openrouter",
@@ -590,7 +640,11 @@
    "brains": "many",
    "good": "Building software with several helpers at once.",
    "care": "The brains from other makers come with the paid plans.",
-   "link": "https://antigravity.google/pricing"
+   "link": "https://antigravity.google/pricing",
+   "watched": [
+    19.99,
+    99.99
+   ]
   },
   {
    "id": "claudecode",
@@ -619,7 +673,12 @@
    "brains": "own",
    "good": "Building and fixing software on your computer.",
    "care": "It can change files. Read what it asks before you say yes.",
-   "link": "https://claude.com/pricing"
+   "link": "https://claude.com/pricing",
+   "watched": [
+    20,
+    100,
+    200
+   ]
   },
   {
    "id": "codex",
@@ -648,7 +707,11 @@
    "brains": "own",
    "good": "Building software from the ChatGPT account you already have.",
    "care": "The free plan is only enough for small tasks.",
-   "link": "https://openai.com/codex/"
+   "link": "https://openai.com/codex/",
+   "watched": [
+    20,
+    100
+   ]
   },
   {
    "id": "devin",
@@ -677,7 +740,11 @@
    "brains": "many",
    "good": "Giving away a whole programming task.",
    "care": "The free plan has a small limit and fewer brains.",
-   "link": "https://devin.ai/pricing"
+   "link": "https://devin.ai/pricing",
+   "watched": [
+    20,
+    200
+   ]
   },
   {
    "id": "githubcopilot",
@@ -709,7 +776,12 @@
    "brains": "many",
    "good": "Help while you write code yourself.",
    "care": "It has nearly the same name as Microsoft Copilot, but it is for programmers.",
-   "link": "https://github.com/features/copilot/plans"
+   "link": "https://github.com/features/copilot/plans",
+   "watched": [
+    10,
+    39,
+    100
+   ]
   },
   {
    "id": "grokbuild",
@@ -738,7 +810,11 @@
    "brains": "many",
    "good": "Building software. It was called Cursor before.",
    "care": "Brains from other makers cost extra.",
-   "link": "https://grok.com/pricing"
+   "link": "https://grok.com/pricing",
+   "watched": [
+    8,
+    30
+   ]
   },
   {
    "id": "lovable",
@@ -766,7 +842,11 @@
    "brains": "fixed",
    "good": "Making a website by describing it.",
    "care": "Changes cost credits, so plan first.",
-   "link": "https://lovable.dev/pricing"
+   "link": "https://lovable.dev/pricing",
+   "watched": [
+    25,
+    50
+   ]
   },
   {
    "id": "muse",
@@ -842,7 +922,10 @@
    "brains": "many",
    "good": "Building software with any brain, also one on your own computer.",
    "care": "Made for programmers, so it is not for a first try.",
-   "link": "https://opencode.ai"
+   "link": "https://opencode.ai",
+   "watched": [
+    10
+   ]
   },
   {
    "id": "replit",
@@ -867,7 +950,11 @@
    "brains": "fixed",
    "good": "Making an app and putting it online in one place.",
    "care": "Heavy use can cost more than the plan.",
-   "link": "https://replit.com/pricing"
+   "link": "https://replit.com/pricing",
+   "watched": [
+    20,
+    100
+   ]
   },
   {
    "id": "zapier",
@@ -968,7 +1055,11 @@
    "brains": "open",
    "good": "Running brains on your own computer for other programs.",
    "care": "People often use it by typing commands. The paid plans run in the cloud.",
-   "link": "https://ollama.com/pricing"
+   "link": "https://ollama.com/pricing",
+   "watched": [
+    20,
+    100
+   ]
   }
  ],
  "cloudBrains": [
@@ -978,7 +1069,8 @@
    "size": "strong",
    "read": 8,
    "write": 40,
-   "link": "https://platform.claude.com/docs/en/about-claude/pricing"
+   "link": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "line": "anthropic/claude-fable-*"
   },
   {
    "name": "Claude Opus 5.6",
@@ -986,7 +1078,8 @@
    "size": "strong",
    "read": 4,
    "write": 20,
-   "link": "https://platform.claude.com/docs/en/about-claude/pricing"
+   "link": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "line": "anthropic/claude-opus-*"
   },
   {
    "name": "DeepSeek V4 Pro",
@@ -1002,7 +1095,8 @@
    "size": "strong",
    "read": 4,
    "write": 20,
-   "link": "https://aistudio.google.com/docs/pricing"
+   "link": "https://aistudio.google.com/docs/pricing",
+   "line": "google/gemini-*-carbon"
   },
   {
    "name": "GPT-6.3 Astra",
@@ -1010,7 +1104,8 @@
    "size": "strong",
    "read": 8,
    "write": 40,
-   "link": "https://developers.openai.com/api/docs/pricing"
+   "link": "https://developers.openai.com/api/docs/pricing",
+   "line": "openai/gpt-*-astra"
   },
   {
    "name": "Grok 4.7",
@@ -1018,7 +1113,8 @@
    "size": "strong",
    "read": 2,
    "write": 6,
-   "link": "https://docs.grok.com/docs/models"
+   "link": "https://docs.grok.com/docs/models",
+   "line": "x-ai/grok-*"
   },
   {
    "name": "Mistral Large",
@@ -1026,7 +1122,8 @@
    "size": "strong",
    "read": 0.5,
    "write": 1.5,
-   "link": "https://mistral.ai/pricing"
+   "link": "https://mistral.ai/pricing",
+   "line": "mistralai/mistral-large-*"
   },
   {
    "name": "Claude Sonnet 5.6",
@@ -1034,7 +1131,8 @@
    "size": "medium",
    "read": 2,
    "write": 10,
-   "link": "https://platform.claude.com/docs/en/about-claude/pricing"
+   "link": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "line": "anthropic/claude-sonnet-*"
   },
   {
    "name": "Gemini 4 Neon",
@@ -1042,7 +1140,8 @@
    "size": "medium",
    "read": 3,
    "write": 15,
-   "link": "https://aistudio.google.com/docs/pricing"
+   "link": "https://aistudio.google.com/docs/pricing",
+   "line": "google/gemini-*-neon"
   },
   {
    "name": "GPT-6.2 Sol",
@@ -1050,7 +1149,8 @@
    "size": "medium",
    "read": 2,
    "write": 10,
-   "link": "https://developers.openai.com/api/docs/pricing"
+   "link": "https://developers.openai.com/api/docs/pricing",
+   "line": "openai/gpt-*-sol"
   },
   {
    "name": "Grok 4.3",
@@ -1058,7 +1158,8 @@
    "size": "medium",
    "read": 1.25,
    "write": 2.5,
-   "link": "https://docs.grok.com/docs/models"
+   "link": "https://docs.grok.com/docs/models",
+   "line": "x-ai/grok-4.3"
   },
   {
    "name": "Claude Haiku 5.5",
@@ -1066,7 +1167,8 @@
    "size": "small",
    "read": 0.1,
    "write": 0.5,
-   "link": "https://platform.claude.com/docs/en/about-claude/pricing"
+   "link": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "line": "anthropic/claude-haiku-*"
   },
   {
    "name": "DeepSeek Flash",
@@ -1082,7 +1184,8 @@
    "size": "small",
    "read": 1.5,
    "write": 7.5,
-   "link": "https://aistudio.google.com/docs/pricing"
+   "link": "https://aistudio.google.com/docs/pricing",
+   "line": "google/gemini-helium"
   },
   {
    "name": "GPT-6 Luna",
@@ -1090,7 +1193,8 @@
    "size": "small",
    "read": 0.1,
    "write": 0.5,
-   "link": "https://developers.openai.com/api/docs/pricing"
+   "link": "https://developers.openai.com/api/docs/pricing",
+   "line": "openai/gpt-*-luna"
   }
  ],
  "homeBrains": [

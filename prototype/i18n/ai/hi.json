@@ -8,7 +8,6 @@
   "You are here: {plan}": "आप यहाँ हैं: {plan}",
   "Step {number} of {all}: {step}": "कदम {number}, कुल {all}: {step}",
   "{done} finished · {number} min left": "{done} पूरे · {number} मिनट बाकी",
-  "Prices checked on {date}. They are in US dollars without tax, and can differ in your country.": "कीमतें {date} को जाँची गईं। ये बिना टैक्स के अमेरिकी डॉलर में हैं और आपके देश में अलग हो सकती हैं।",
   "An AI (Claude, by Anthropic) helped to write this guide. No company paid for a place in it.": "इस गाइड को लिखने में एक एआई (Anthropic का Claude) ने मदद की। इसमें जगह पाने के लिए किसी कंपनी ने पैसे नहीं दिए।",
   "⚠ These prices may be old. Please check them on the official page.": "⚠ ये कीमतें पुरानी हो सकती हैं। कृपया आधिकारिक पेज पर जाँच लें।",
   "The guide could not load. Check your internet and open the page again.": "गाइड लोड नहीं हो सकी। अपना इंटरनेट जाँचें और पेज फिर से खोलें।",
@@ -456,5 +455,14 @@
   "Write down the minutes with AI. Checking counts too.": "एआई के साथ लगे मिनट लिखें। जाँचने का समय भी गिनें।",
   "Compare them with the minutes from the first step.": "उनकी तुलना पहले कदम के मिनटों से करें।",
   "Faster and correct? Keep it. If not, stop without guilt.": "तेज़ और सही? जारी रखें। नहीं तो बिना अपराधबोध के रुक जाएँ।",
-  "You decided with numbers.": "आपने नंबरों से फ़ैसला किया।"
+  "You decided with numbers.": "आपने नंबरों से फ़ैसला किया।",
+  "This page checks prices by itself. Last check: {date}.": "यह पेज कीमतें अपने आप जाँचता है। पिछली जाँच: {date}।",
+  "Prices checked on {date}.": "कीमतें {date} को जाँची गईं।",
+  "Prices are in US dollars without tax, and can differ in your country.": "कीमतें बिना टैक्स के अमेरिकी डॉलर में हैं और आपके देश में अलग हो सकती हैं।",
+  "✓ Seen on the official page on {date}.": "✓ {date} को आधिकारिक पेज पर देखी गई।",
+  "Our last check by hand: {date}.": "हाथ से हमारी पिछली जाँच: {date}।",
+  "This price cannot be checked automatically. Our last check by hand: {date}.": "यह कीमत अपने आप नहीं जाँची जा सकती। हाथ से हमारी पिछली जाँच: {date}।",
+  "⚠ This price may have changed. Look at the official page first.": "⚠ यह कीमत शायद बदल गई है। पहले आधिकारिक पेज देखें।",
+  "(checked by hand on {date})": "({date} को हाथ से जाँचा गया)",
+  "New versions and prices appear here by themselves. Last check: {date}.": "नए संस्करण और कीमतें यहाँ अपने आप आती हैं। पिछली जाँच: {date}।"
 }

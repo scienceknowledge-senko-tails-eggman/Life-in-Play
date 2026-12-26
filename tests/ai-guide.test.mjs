@@ -2,11 +2,13 @@
  * Tests — AI Guide
  * What it does: Checks the AI facts, the sums, the saved record, and that every text has a translation.
  * Branch: main
- * Connects to: site/explore/ai-*.js, site/explore/ai-*.json, site/explore/ai.html, prototype/i18n/ai/*.json
+ * Connects to: api/ai-prices.mjs, site/explore/ai-*.js, site/explore/ai-*.json, site/explore/ai.html, prototype/i18n/ai/*.json
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { newestBrain, priceState } from '../api/_ai-prices.mjs';
+import { addLivePrices } from '../site/explore/ai-live.js';
 import * as facts from '../site/explore/ai-facts.js';
 import { makeAiRecord, readAiRecord } from '../site/explore/ai-record.js';
 
@@ -197,4 +199,79 @@ test('every text of the guide is translated, and no old text is left in the word
 
   const shownByScripts = scripts.replaceAll("\\'", "'");
   assert.deepEqual(Object.keys(ownWords).filter((text) => !texts.has(text) && !shownByScripts.includes(`'${text}'`)), []);
+});
+
+test('a new version of a brain is found by itself, and special versions are skipped', () => {
+  const model = (id, name, created, prompt, completion) => ({ id, name, created, pricing: { prompt, completion } });
+  const models = [
+    model('openai/gpt-6.2-sol', 'OpenAI: GPT-6.2 Sol', 10, '0.000002', '0.00001'),
+    model('openai/gpt-6.4-sol', 'OpenAI: GPT-6.4 Sol', 20, '0.0000001', '0.0000005'),
+    model('openai/gpt-6.4-sol-pro', 'OpenAI: GPT-6.4 Sol Pro', 30, '0.1', '0.1'),
+    model('openai/gpt-6.4-sol:batch', 'OpenAI: GPT-6.4 Sol (batch)', 30, '0.1', '0.1'),
+  ];
+  assert.deepEqual(newestBrain('openai/gpt-*-sol', models), { name: 'GPT-6.4 Sol', read: 0.1, write: 0.5 });
+  assert.equal(newestBrain('openai/gpt-*-luna', models), null);
+  assert.equal(newestBrain('x/a-*', [model('x/a-1', 'A', 1, 'free', '0')]), null);
+});
+
+test('a price is only seen when people can see it on the page', () => {
+  assert.equal(priceState('<b>$20</b> or $<!-- -->100 a month', [20, 100]), 'seen');
+  assert.equal(priceState('<b>$25</b> a month', [20]), 'changed');
+  assert.equal(priceState('<b>$200</b> <i>$20.50</i> <i>$20k</i>', [20]), 'changed');
+  assert.equal(priceState('<b>$4.99</b>', [4.99]), 'seen');
+  // Page code, not a price.
+  assert.equal(priceState(String.raw`["$1f","$20"] [\"$20\"]`, [20]), 'unread');
+  assert.equal(priceState('', [20]), 'unread');
+});
+
+test('automatic prices replace the saved ones, and wrong answers change nothing', () => {
+  const saved = {
+    checked: '2026-12-26',
+    cloudBrains: [{ name: 'Old 1', line: 'maker/old-*', size: 'strong', read: 1, write: 2 }, { name: 'By hand', size: 'small', read: 1, write: 2 }],
+    tools: [{ id: 'one' }, { id: 'two' }],
+    families: [{ maker: 'Maker', brain: 'Old 1' }],
+  };
+  const live = { checked: '2027-01-05', brains: { 'maker/old-*': { name: 'Old 2', read: 3, write: 4 } }, plans: { one: 'seen', two: 'strange' } };
+  const facts = addLivePrices(saved, live);
+  assert.deepEqual([facts.cloudBrains[0].name, facts.cloudBrains[0].write, facts.cloudBrains[0].size, facts.cloudBrains[0].live], ['Old 2', 4, 'strong', true]);
+  assert.equal(facts.cloudBrains[1], saved.cloudBrains[1]);
+  assert.deepEqual([facts.tools[0].state, facts.tools[1].state, facts.families[0].brain, facts.liveChecked], ['seen', undefined, 'Old 2', '2027-01-05']);
+
+  for (const wrong of [null, {}, { checked: 'today' }]) assert.equal(addLivePrices(saved, wrong), saved);
+  const wrongBrain = { checked: '2027-01-05', brains: { 'maker/old-*': { name: 'Old 2', read: '3', write: 4 } } };
+  assert.equal(addLivePrices(saved, wrongBrain).cloudBrains[0], saved.cloudBrains[0]);
+});
+
+test('the price address checks each page once, remembers the answer, and takes no options', async (context) => {
+  const asked = [];
+  context.mock.method(globalThis, 'fetch', async (address) => {
+    asked.push(address);
+    if (address.includes('openrouter')) {
+      return Response.json({ data: [{ id: 'anthropic/claude-opus-9', name: 'Anthropic: Claude Opus 9', created: 1, pricing: { prompt: '0.000004', completion: '0.00002' } }] });
+    }
+    return new Response('<b>$1</b>');
+  });
+  const { GET } = await import('../api/ai-prices.mjs');
+  const address = 'https://site.test/api/ai-prices';
+  assert.equal((await GET(new Request(address + '?again=1'))).status, 400);
+  assert.equal(asked.length, 0);
+
+  const answer = await (await GET(new Request(address))).json();
+  assert.deepEqual(answer.brains, { 'anthropic/claude-opus-*': { name: 'Claude Opus 9', read: 4, write: 20 } });
+  assert.equal(answer.plans.claude, 'changed');
+  assert.equal(new Set(asked).size, asked.length);
+  const askedOnce = asked.length;
+  await GET(new Request(address));
+  assert.equal(asked.length, askedOnce);
+});
+
+test('only paid plans that exist are watched, and every line has one place for the version', () => {
+  for (const tool of guide.tools.filter((one) => one.watched)) {
+    assert.deepEqual(tool.watched, tool.plans.map((plan) => plan.price).filter(Boolean), tool.id);
+    assert.ok(!tool.watchedLink || isLink(tool.watchedLink), tool.id);
+  }
+  const lines = guide.cloudBrains.map((brain) => brain.line).filter(Boolean);
+  assert.equal(hasDuplicates(lines), false);
+  // A maker, a slash, and a name with at most one star.
+  for (const line of lines) assert.match(line, /^[a-z-]+\/[a-z\d.-]+(?:\*[a-z\d.-]*)?$/);
 });
