@@ -28,9 +28,10 @@ function priceWords(tool) {
 
 function planList(tool) {
   const list = makeElement('ul', undefined, 'ai-plans');
+  // The name of a paid plan stays in English, so it looks the same as on the official page.
   for (const plan of tool.plans) {
     const item = makeElement('li');
-    item.append(makeElement('span', t(plan.name)), makeElement('strong', plan.price ? money(plan.price) : t('Free')));
+    item.append(makeElement('span', plan.price ? plan.name : t(plan.name)), makeElement('strong', plan.price ? money(plan.price) : t('Free')));
     list.append(item);
   }
   return list;
@@ -125,6 +126,7 @@ export function makeCompare(panel, { lessons, facts }) {
     const clear = makeButton(t('Clear side by side'), () => {
       beside.clear();
       showTools();
+      moveFocusTo(status);
     }, 'tool-button');
     const section = makeElement('section', undefined, 'ai-beside');
     section.append(makeElement('h3', t('Side by side')), frame, clear);

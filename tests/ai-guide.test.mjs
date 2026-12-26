@@ -81,6 +81,8 @@ test('prices and costs add up', () => {
   assert.equal(facts.writingPrice({ write: 25 }, 100), 2);
   assert.equal(facts.monthlyTotal([{ price: 8 }, { price: 20 }]), 28);
   assert.equal(facts.yearlyTotal([{ price: 8 }, { price: 20 }]), 336);
+  // Computers add 0.1 and 0.2 to a tiny bit more than 0.3. Money needs whole cents.
+  assert.equal(facts.monthlyTotal([{ price: 0.1 }, { price: 0.2 }]), 0.3);
 });
 
 test('two paid apps for the same job are pointed out once', () => {
@@ -122,7 +124,7 @@ test('the place, note and costs are still there after closing the page', () => {
   memory.openPlan('first');
   memory.tick('first:0:0', true);
   memory.tick('money:0:0', true);
-  memory.writeNote('Waiting for the code');
+  memory.writeNote('first', 'Waiting for the code');
   assert.equal(memory.addCost({ name: ' Claude ', price: 20, tool: 'claude' }), true);
   assert.equal(memory.addCost({ name: ' ', price: 20 }), false);
   assert.equal(memory.addCost({ name: 'Wrong', price: -1 }), false);
@@ -130,21 +132,45 @@ test('the place, note and costs are still there after closing the page', () => {
 
   const later = readAiRecord(storage);
   assert.deepEqual([...later.ticks], ['first:0:0', 'money:0:0']);
-  assert.deepEqual([later.plan, later.note, later.limit], ['first', 'Waiting for the code', 30]);
+  assert.deepEqual([later.plan, later.notes, later.limit], ['first', { first: 'Waiting for the code' }, 30]);
   assert.deepEqual(later.costs, [{ name: 'Claude', price: 20, tool: 'claude' }]);
 
   memory.restartPlan('first');
-  memory.removeCost(0);
+  memory.removeCost(later.costs[0]);
   assert.deepEqual([...readAiRecord(storage).ticks], ['money:0:0']);
   assert.deepEqual(readAiRecord(storage).costs, []);
+  assert.deepEqual(readAiRecord(storage).notes, {});
+});
+
+test('looking at another plan keeps the note of the first plan', () => {
+  const memory = makeAiRecord(fakeStorage());
+  memory.openPlan('first');
+  memory.writeNote('first', 'Waiting for the code');
+  memory.openPlan('money');
+  memory.openPlan('first');
+  assert.equal(memory.record.notes.first, 'Waiting for the code');
+});
+
+test('two open windows do not erase each other', () => {
+  const storage = fakeStorage();
+  const [firstWindow, secondWindow] = [makeAiRecord(storage), makeAiRecord(storage)];
+  firstWindow.tick('first:0:0', true);
+  secondWindow.addCost({ name: 'Claude', price: 20 });
+  firstWindow.setLimit(30);
+  const saved = readAiRecord(storage);
+  assert.deepEqual([[...saved.ticks], saved.costs.length, saved.limit], [['first:0:0'], 1, 30]);
 });
 
 test('damaged or blocked storage starts an empty record', () => {
   const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
-  const empty = { ticks: new Set(), plan: '', note: '', costs: [], limit: 0 };
+  const empty = { ticks: new Set(), plan: '', notes: {}, costs: [], limit: 0 };
   assert.deepEqual(readAiRecord(blocked), empty);
-  assert.doesNotThrow(() => makeAiRecord(blocked).tick('first:0:0', true));
-  for (const damaged of ['{', 'null', '7', '{"ticks":4,"plan":[],"note":1,"costs":[{"name":"x","price":"9"}],"limit":-2}']) {
+  // Blocked storage still remembers everything until the page closes.
+  const memory = makeAiRecord(blocked);
+  memory.tick('first:0:0', true);
+  memory.tick('first:0:1', true);
+  assert.equal(memory.record.ticks.size, 2);
+  for (const damaged of ['{', 'null', '7', '{"ticks":4,"plan":[],"notes":{"first":1},"costs":[{"name":"x","price":"9"}],"limit":-2}']) {
     assert.deepEqual(readAiRecord(fakeStorage({ 'one-step:ai-guide': damaged })), empty, damaged);
   }
 });

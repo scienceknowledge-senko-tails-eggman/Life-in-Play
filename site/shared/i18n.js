@@ -34,8 +34,18 @@ export function localizedLink(path) {
 const LIST_VERSION = '?v=translations-16';
 const wordListAddress = (folder) => new URL('./i18n/' + folder + appLanguage + '.json' + LIST_VERSION, import.meta.url).href;
 
+// A big page can bring extra words, so other pages do not have to download them: <html data-more-words="ai/">.
+async function extraWords() {
+  const folder = document.documentElement.dataset.moreWords;
+  if (!folder) return {};
+  const response = await fetch(wordListAddress(folder)).catch(() => null);
+  return response?.ok ? response.json() : {};
+}
+
 let translations = {};
 if (appLanguage !== 'en') {
+  // Both lists download at the same time. A missing extra list never stops the main one.
+  const extra = extraWords().catch(() => ({}));
   try {
     // The World Atlas has its own, smaller word list: <html data-words="atlas/">.
     const wordList = document.documentElement.dataset.words || '';
@@ -47,13 +57,7 @@ if (appLanguage !== 'en') {
   } catch {
     // English is the fallback for an unavailable translation file.
   }
-}
-
-/** Adds the words of one big page, like 'ai/', so other pages do not have to download them. */
-export async function addWords(folder) {
-  if (appLanguage === 'en') return;
-  const response = await fetch(wordListAddress(folder)).catch(() => null);
-  if (response?.ok) translations = { ...translations, ...await response.json() };
+  Object.assign(translations, await extra);
 }
 
 export function t(source, fields = {}) {

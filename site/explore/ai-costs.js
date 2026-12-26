@@ -5,7 +5,7 @@
  * Connects to: ./ai-guide.js, ./ai-facts.js, ./ai-record.js, ./ai-tools.json
  */
 import { t } from './i18n.js';
-import { makeButton, makeElement } from './page-parts.js';
+import { makeButton, makeElement, moveFocusTo } from './page-parts.js';
 import { findOverlaps, monthlyTotal, yearlyTotal } from './ai-facts.js';
 import { money } from './ai-parts.js';
 
@@ -41,14 +41,15 @@ export function showCosts(panel, { facts, memory }) {
   const overview = makeElement('div');
   overview.setAttribute('aria-live', 'polite');
 
-  function costRow(cost, position, highest) {
+  function costRow(cost, highest) {
     const row = makeElement('li', undefined, 'ai-brain ai-cost');
     const track = makeElement('span', undefined, 'ai-bar');
     track.setAttribute('aria-hidden', 'true');
     track.style.setProperty('--share', `${cost.price / highest * 100}%`);
     const remove = makeButton('×', () => {
-      memory.removeCost(position);
+      memory.removeCost(cost);
       showOverview();
+      moveFocusTo(overview);
     }, 'ai-remove');
     remove.setAttribute('aria-label', t('Remove {name}', { name: cost.name }));
     row.append(makeElement('strong', cost.name, 'ai-brain-name'), track, makeElement('span', money(cost.price), 'ai-brain-price'), remove);
@@ -72,7 +73,7 @@ export function showCosts(panel, { facts, memory }) {
     }
     const highest = Math.max(...record.costs.map((cost) => cost.price), 1);
     const list = makeElement('ul', undefined, 'ai-brains');
-    list.append(...record.costs.map((cost, position) => costRow(cost, position, highest)));
+    list.append(...record.costs.map((cost) => costRow(cost, highest)));
     const hints = findOverlaps(record.costs, facts.tools).map(({ first, second, job }) => makeElement('p',
       t('{first} and {second} can do the same: {job}. Maybe one is enough.', { first: first.name, second: second.name, job: t(facts.jobs[job]) }), 'ai-care'));
     const words = limitWords(total);

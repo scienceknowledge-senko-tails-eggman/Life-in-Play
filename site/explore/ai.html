@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-more-words="ai/">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Life in Play · AI Guide</title>
+  <link rel="preload" href="./ai-tools.json" as="fetch" crossorigin>
+  <link rel="preload" href="./ai-lessons.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="./library.css">
   <link rel="stylesheet" href="./accessibility.css">
   <link rel="stylesheet" href="./learning-games.css">
@@ -41,10 +43,10 @@
       <button type="button" class="learn-hub-tab" role="tab" id="ai-tab-costs" aria-controls="ai-panel-costs" data-ai-tab="costs">5. My costs</button>
     </div>
     <section role="tabpanel" id="ai-panel-layers" aria-labelledby="ai-tab-layers"><p role="status">Loading…</p></section>
-    <section role="tabpanel" id="ai-panel-compare" aria-labelledby="ai-tab-compare" hidden></section>
-    <section role="tabpanel" id="ai-panel-settings" aria-labelledby="ai-tab-settings" hidden></section>
-    <section role="tabpanel" id="ai-panel-steps" aria-labelledby="ai-tab-steps" hidden></section>
-    <section role="tabpanel" id="ai-panel-costs" aria-labelledby="ai-tab-costs" hidden></section>
+    <section role="tabpanel" id="ai-panel-compare" aria-labelledby="ai-tab-compare" hidden><p role="status">Loading…</p></section>
+    <section role="tabpanel" id="ai-panel-settings" aria-labelledby="ai-tab-settings" hidden><p role="status">Loading…</p></section>
+    <section role="tabpanel" id="ai-panel-steps" aria-labelledby="ai-tab-steps" hidden><p role="status">Loading…</p></section>
+    <section role="tabpanel" id="ai-panel-costs" aria-labelledby="ai-tab-costs" hidden><p role="status">Loading…</p></section>
     <p id="ai-checked" class="ai-checked"></p>
   </main>
 </body>

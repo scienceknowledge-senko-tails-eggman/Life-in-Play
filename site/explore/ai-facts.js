@@ -9,6 +9,7 @@ const TOKENS_PER_MILLION = 1_000_000;
 const TOKENS_PER_PAGE = 800;
 const SMALL_PRICE = 25;
 const MONTHS_PER_YEAR = 12;
+const CENTS_PER_DOLLAR = 100;
 const DAY = 24 * 60 * 60 * 1000;
 const OLD_AFTER_DAYS = 60;
 
@@ -62,8 +63,11 @@ export function minutesLeft(plan, ticks) {
 
 /* ---------- Costs ---------- */
 
-export const monthlyTotal = (costs) => costs.reduce((sum, cost) => sum + cost.price, 0);
-export const yearlyTotal = (costs) => monthlyTotal(costs) * MONTHS_PER_YEAR;
+// Computers count 0.1 + 0.2 as a tiny bit more than 0.3, so every sum is rounded to whole cents.
+const wholeCents = (amount) => Math.round(amount * CENTS_PER_DOLLAR) / CENTS_PER_DOLLAR;
+
+export const monthlyTotal = (costs) => wholeCents(costs.reduce((sum, cost) => sum + cost.price, 0));
+export const yearlyTotal = (costs) => wholeCents(monthlyTotal(costs) * MONTHS_PER_YEAR);
 
 /** Pairs of paid things on the same layer that do the same job, so one of them may be enough. */
 export function findOverlaps(costs, tools) {
