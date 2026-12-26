@@ -282,7 +282,7 @@ class SiteGuardrailTests(unittest.TestCase):
         self.assertNotIn('input:not([type="checkbox"]', language_tools_css)
 
     def test_serverless_upstream_fetches_set_timeouts(self):
-        for api_file in ("plan-usage.mjs", "releases.mjs"):
+        for api_file in ("ai-prices.mjs", "plan-usage.mjs", "releases.mjs"):
             source = (ROOT / "api" / api_file).read_text(encoding="utf-8")
             self.assertIn("AbortSignal.timeout", source, f"api/{api_file} must set an upstream fetch timeout")
 

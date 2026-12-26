@@ -31,7 +31,7 @@ export function localizedLink(path) {
 }
 
 // A changed number makes browsers fetch the word lists again. boot-appearance.js uses the same one.
-const LIST_VERSION = '?v=translations-16';
+const LIST_VERSION = '?v=translations-17';
 const wordListAddress = (folder) => new URL('./i18n/' + folder + appLanguage + '.json' + LIST_VERSION, import.meta.url).href;
 
 // A big page can bring extra words, so other pages do not have to download them: <html data-more-words="ai/">.

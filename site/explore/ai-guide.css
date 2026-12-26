@@ -84,6 +84,7 @@ main .tool-button { min-height: 44px; padding: 8px 16px; }
 .ai-tick { display: flex; align-items: start; gap: 10px; min-height: 44px; padding-block: 8px; box-sizing: border-box; cursor: pointer; }
 .ai-tick input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--theme-accent); }
 .ai-link { color: inherit; font-weight: 600; }
+[role="tabpanel"] .ai-check { margin: 8px 0; font-size: .95rem; }
 [role="tabpanel"] .ai-care { max-width: 68ch; margin: 10px 0; padding: 10px 14px; border-inline-start: 5px solid #f2a600; border-radius: 8px; background: var(--theme-tint); color: var(--theme-surface-ink); font-size: 1rem; line-height: 1.5; }
 .ai-beside, .ai-size { margin: 14px 0; padding: 4px 18px 18px; }
 .ai-size h4 { margin: 14px 0 6px; }

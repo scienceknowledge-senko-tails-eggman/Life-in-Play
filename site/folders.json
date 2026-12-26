@@ -73,6 +73,7 @@
         "community/study.py",
         "community/uploads.py",
         "community/discussion.py",
+        "api/ai-prices.mjs",
         "community/sync_data.py"
       ]
     },

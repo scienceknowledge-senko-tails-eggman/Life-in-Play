@@ -8,7 +8,6 @@
   "You are here: {plan}": "Você está aqui: {plan}",
   "Step {number} of {all}: {step}": "Passo {number} de {all}: {step}",
   "{done} finished · {number} min left": "{done} concluídos · faltam {number} min",
-  "Prices checked on {date}. They are in US dollars without tax, and can differ in your country.": "Preços verificados em {date}. Estão em dólares americanos, sem impostos, e podem ser diferentes no seu país.",
   "An AI (Claude, by Anthropic) helped to write this guide. No company paid for a place in it.": "Uma IA (Claude, da Anthropic) ajudou a escrever este guia. Nenhuma empresa pagou para aparecer nele.",
   "⚠ These prices may be old. Please check them on the official page.": "⚠ Estes preços podem estar velhos. Confira na página oficial.",
   "The guide could not load. Check your internet and open the page again.": "Não foi possível carregar o guia. Verifique sua internet e abra a página de novo.",
@@ -456,5 +455,14 @@
   "Write down the minutes with AI. Checking counts too.": "Escreva os minutos com IA. Conferir também conta.",
   "Compare them with the minutes from the first step.": "Compare com os minutos do primeiro passo.",
   "Faster and correct? Keep it. If not, stop without guilt.": "Mais rápido e correto? Continue. Se não, pare sem culpa.",
-  "You decided with numbers.": "Você decidiu com números."
+  "You decided with numbers.": "Você decidiu com números.",
+  "This page checks prices by itself. Last check: {date}.": "Esta página verifica os preços sozinha. Última verificação: {date}.",
+  "Prices checked on {date}.": "Preços verificados em {date}.",
+  "Prices are in US dollars without tax, and can differ in your country.": "Os preços estão em dólares americanos, sem impostos, e podem ser diferentes no seu país.",
+  "✓ Seen on the official page on {date}.": "✓ Visto na página oficial em {date}.",
+  "Our last check by hand: {date}.": "Nossa última verificação manual: {date}.",
+  "This price cannot be checked automatically. Our last check by hand: {date}.": "Este preço não pode ser verificado automaticamente. Nossa última verificação manual: {date}.",
+  "⚠ This price may have changed. Look at the official page first.": "⚠ Este preço pode ter mudado. Olhe primeiro a página oficial.",
+  "(checked by hand on {date})": "(verificado manualmente em {date})",
+  "New versions and prices appear here by themselves. Last check: {date}.": "Novas versões e novos preços aparecem aqui sozinhos. Última verificação: {date}."
 }
