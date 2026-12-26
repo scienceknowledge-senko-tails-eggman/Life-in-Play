@@ -149,6 +149,18 @@ test('a device voice must speak the right language, and the same place wins', as
   assert.equal(findVoice(voices, 'hi-IN'), undefined);
 });
 
+test('the Languages tab and the Religion tab keep each other’s progress', async (context) => {
+  const { makeLearningRecord, readRecord } = await (await flatSite(context))('learning-record.js');
+  const storage = pretendStorage();
+  // Both tabs are on one page, and each one makes its own record.
+  const [languagesTab, religionTab] = [makeLearningRecord(storage), makeLearningRecord(storage)];
+  languagesTab.markKnown('es', 'hello');
+  religionTab.finishStep('islam', 'story');
+  languagesTab.markTricky('es', 'bye');
+  const saved = readRecord(storage);
+  assert.deepEqual([saved.known.es, saved.tricky.es, saved.steps.islam].flat(), ['hello', 'bye', 'story']);
+});
+
 test('a quick second tap never plays the device voice over a recording', async (context) => {
   pretendBrowser();
   let spoken = 0;

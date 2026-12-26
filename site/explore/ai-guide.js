@@ -4,7 +4,7 @@
  * Branch: main
  * Connects to: ai.html, ./ai-layers.js, ./ai-compare.js, ./ai-settings.js, ./ai-steps.js, ./ai-costs.js, ./ai-tools.json, ./ai-lessons.json
  */
-import { addWords, localizeStatic, t } from './i18n.js';
+import { t } from './i18n.js';
 import { makeButton, makeElement } from './page-parts.js';
 import { deviceStorage } from './learning-record.js';
 import { makeAiRecord } from './ai-record.js';
@@ -71,7 +71,8 @@ function showResume(steps, record) {
   words.append(makeElement('strong', t('You are here: {plan}', { plan: t(plan.name) })),
     makeElement('span', t('Step {number} of {all}: {step}', { number: position + 1, all: plan.steps.length, step: t(plan.steps[position].name) })),
     makeElement('span', t('{done} finished · {number} min left', { done: doneSteps(plan, record.ticks), number: minutesLeft(plan, record.ticks) })));
-  if (record.note) words.append(makeElement('q', record.note));
+  const note = record.notes[plan.id];
+  if (note) words.append(makeElement('q', note));
   resume.replaceChildren(words, makeButton(t('Continue'), () => {
     openTab('steps');
     steps.openPlan(plan);
@@ -86,8 +87,7 @@ function showCheckedDate({ checked }) {
 }
 
 async function start() {
-  const [facts, lessons] = await Promise.all([loadJson('./ai-tools.json'), loadJson('./ai-lessons.json'), addWords('ai/')]);
-  localizeStatic(document.getElementById('main'));
+  const [facts, lessons] = await Promise.all([loadJson('./ai-tools.json'), loadJson('./ai-lessons.json')]);
   const memory = makeAiRecord(deviceStorage());
   const compare = makeCompare(panels.get('compare'), { lessons, facts });
   function openCompare(change) {
@@ -111,5 +111,8 @@ window.addEventListener('hashchange', followHash);
 showTab(FIRST_TAB);
 followHash();
 start().catch(() => {
-  panels.get(FIRST_TAB).replaceChildren(makeElement('p', t('The guide could not load. Check your internet and open the page again.')));
+  // Any tab can be open, so each one says it.
+  for (const panel of panels.values()) {
+    panel.replaceChildren(makeElement('p', t('The guide could not load. Check your internet and open the page again.')));
+  }
 });

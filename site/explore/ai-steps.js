@@ -104,9 +104,9 @@ export function makeSteps(panel, { lessons, memory, onChange }) {
     const note = makeElement('textarea');
     note.rows = 2;
     note.maxLength = 300;
-    note.value = record.note;
+    note.value = record.notes[plan.id] || '';
     note.addEventListener('input', () => {
-      memory.writeNote(note.value);
+      memory.writeNote(plan.id, note.value);
       onChange();
     });
     const label = makeElement('label', undefined, 'ai-field');

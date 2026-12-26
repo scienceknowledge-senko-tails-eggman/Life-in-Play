@@ -1,14 +1,17 @@
 /*
  * Explore — AI Guide record
- * What it does: Remembers ticked tasks, the place where someone paused, their note and their costs. Only on this device.
+ * What it does: Remembers ticked tasks, the place where someone paused, their notes and their costs. Only on this device.
  * Branch: main
  * Connects to: ./ai-steps.js, ./ai-costs.js, ./learning-record.js
  */
+import { makeSaver } from './learning-record.js';
+
 const STORAGE_KEY = 'one-step:ai-guide';
 const LONGEST_NAME = 60;
 const HIGHEST_PRICE = 100_000;
 
 const isPrice = (price) => Number.isFinite(price) && price >= 0 && price <= HIGHEST_PRICE;
+const isSameCost = (first, second) => ['name', 'price', 'tool'].every((part) => first[part] === second[part]);
 const isCost = (cost) => typeof cost?.name === 'string' && isPrice(cost.price);
 
 /** Damaged or old data becomes an empty record. */
@@ -22,7 +25,8 @@ export function readAiRecord(storage) {
   return {
     ticks: new Set(Array.isArray(saved.ticks) ? saved.ticks.filter((tick) => typeof tick === 'string') : []),
     plan: typeof saved.plan === 'string' ? saved.plan : '',
-    note: typeof saved.note === 'string' ? saved.note : '',
+    // One note for each plan.
+    notes: Object.fromEntries(Object.entries(saved.notes || {}).filter(([, note]) => typeof note === 'string')),
     costs: Array.isArray(saved.costs) ? saved.costs.filter(isCost) : [],
     limit: isPrice(saved.limit) ? saved.limit : 0,
   };
@@ -30,50 +34,45 @@ export function readAiRecord(storage) {
 
 export function makeAiRecord(storage) {
   const record = readAiRecord(storage);
-
-  function save() {
-    try {
-      storage.setItem(STORAGE_KEY, JSON.stringify({ ...record, ticks: [...record.ticks] }));
-    } catch {
-      // The record still works until the page closes.
-    }
-  }
+  const saveChange = makeSaver({
+    record, storage, storageKey: STORAGE_KEY, read: readAiRecord,
+    pack: (value) => ({ ...value, ticks: [...value.ticks] }),
+  });
 
   return {
     record,
     tick(name, isOn) {
-      if (isOn) record.ticks.add(name);
-      else record.ticks.delete(name);
-      save();
+      saveChange(() => {
+        if (isOn) record.ticks.add(name);
+        else record.ticks.delete(name);
+      });
     },
     openPlan(id) {
-      if (record.plan !== id) record.note = '';
-      record.plan = id;
-      save();
+      saveChange(() => { record.plan = id; });
     },
     restartPlan(id) {
-      for (const tick of record.ticks) if (tick.startsWith(id + ':')) record.ticks.delete(tick);
-      record.note = '';
-      save();
+      saveChange(() => {
+        for (const tick of record.ticks) if (tick.startsWith(id + ':')) record.ticks.delete(tick);
+        delete record.notes[id];
+      });
     },
-    writeNote(note) {
-      record.note = note;
-      save();
+    writeNote(id, note) {
+      saveChange(() => { record.notes[id] = note; });
     },
     addCost({ name, price, tool = '' }) {
       const cost = { name: name.trim().slice(0, LONGEST_NAME), price, tool };
       if (!cost.name || !isCost(cost)) return false;
-      record.costs.push(cost);
-      save();
+      saveChange(() => record.costs.push(cost));
       return true;
     },
-    removeCost(position) {
-      record.costs.splice(position, 1);
-      save();
+    removeCost(cost) {
+      saveChange(() => {
+        const position = record.costs.findIndex((other) => isSameCost(other, cost));
+        if (position !== -1) record.costs.splice(position, 1);
+      });
     },
     setLimit(limit) {
-      record.limit = isPrice(limit) ? limit : 0;
-      save();
+      saveChange(() => { record.limit = isPrice(limit) ? limit : 0; });
     },
   };
 }
