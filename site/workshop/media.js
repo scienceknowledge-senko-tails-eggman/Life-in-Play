@@ -10,6 +10,7 @@ import { isGuest, onSharedPost, shareComposer } from './composer-room.js';
 import { t } from './i18n.js';
 import { makeButton, makeElement } from './learn-stage.js';
 import { forgetDraft, listDrafts, readDraft } from './post-drafts.js';
+import { momentFor, taskAsPost } from './real-task.js';
 import { postCard } from './post-card.js';
 import { COVER_NAME, fileBlob } from './post-files.js';
 import { lessonAsPost, newBlock, POST_KINDS, postKind, readPost } from './post-format.js';
@@ -78,12 +79,12 @@ function openComposer(start, draftKey) {
   place.hidden = false;
   composer = createComposer(place, start, {
     draftKey,
-    onClose: () => { location.hash = ''; },
+    onClose: () => { location.hash = 'make'; },
     async onSaved(entry, { pending, keepsDraft }) {
       // When a smaller copy was shared, the full-size original stays in Drafts.
       if (draftKey && !keepsDraft) await forgetDraft(draftKey).catch(() => {});
       if (pending) {
-        location.hash = '';
+        location.hash = 'make';
         say('Saved on this device. It will be sent when you are online.');
       } else location.assign('./sessions.html#entry=' + encodeURIComponent(entry.id));
     },
@@ -105,10 +106,14 @@ async function openEntry(id, { remix = false } = {}) {
   const credit = { ...newBlock('text'), text: '> ' + t('Remixed from “{title}”', { title: entry.topic }) };
   return { kind: entry.kind, subject: entry.subject, topic: t('My remix of {title}', { title: entry.topic }).slice(0, 120), blocks: [...blocks, credit], files: copies };
 }
-async function openTopic(id) {
+async function findLesson(id) {
   const lessons = await (await fetch('./lessons.json')).json();
   const lesson = lessons.find((item) => item.id === id);
   if (!lesson) throw new Error('This topic is unavailable.');
+  return lesson;
+}
+async function openTopic(id) {
+  const lesson = await findLesson(id);
   return { kind: 'topic', subject: lesson.subject, topic: t('My remix of {title}', { title: t(lesson.title) }).slice(0, 120), blocks: lessonAsPost(lesson, t) };
 }
 
@@ -136,6 +141,10 @@ async function showRoute() {
     } else if (params.has('edit')) {
       draftKey = params.get('edit');
       start = await openEntry(draftKey);
+    } else if (params.has('real')) {
+      // People tried a topic for real and want to show it.
+      const lesson = await findLesson(params.get('real'));
+      start = taskAsPost(momentFor(lesson.id), lesson.subject);
     } else if (params.has('remix')) {
       const [type, id] = params.get('remix').split(':');
       say('Making your copy…');

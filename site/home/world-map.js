@@ -10,7 +10,7 @@ import { mapWorld } from './map-world.js';
 
 const PLACES = {
   atlas: { name: 'World Atlas', href: './atlas.html' },
-  workshop: { name: 'Workshop', href: './media.html' },
+  workshop: { name: 'Make things', href: './media.html' },
   games: { name: 'Games', href: './games.html' },
   rooms: { name: 'Room Hub', href: './community.html' },
 };

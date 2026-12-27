@@ -1,6 +1,6 @@
 # Life in Play
 
-**A free website and apps to explore the [World Atlas](https://life-in-play.vercel.app/atlas.html), learn, make things, play and talk: one thing at a time or several side by side.**
+**A free website and apps to try ideas on the screen and in [daily life](https://life-in-play.vercel.app/life.html), explore the [World Atlas](https://life-in-play.vercel.app/atlas.html), learn, make things, play and talk: one thing at a time or several side by side.**
 
 In 7 languages, made with autistic people and people with ADHD in mind, and run by its community.
 
@@ -117,15 +117,16 @@ You can choose **Edit main page** to change what the home page shows. The **Isla
 ### See and learn
 
 - **World Atlas & AI:** One page for the map and the AI Guide. Focus on one tab, or keep the map open beside the guide. The map has short stories about how money, digital identity, and AI change daily life. Compare two countries. **AI and prices** compares three buyers and one seller. Its future budgets are made-up examples, not predictions. In 7 languages.
+- **Daily life:** The heart of the site. Try an idea on the screen, then try the same idea for real with things at home. Grow a bean, race two ice cubes, or build a paper bridge. Tell the page what happened, and your small home on the screen wakes up and grows. Your results stay on your device. **My day**, **Explore**, **Quizzes**, **Notes**, **3D Books**, and **Make things** are tabs of this one place.
 - **Explore:** One place for everything to see, read, play, and hear. It has 14 topics, each a living 3D world with a short story, a game on 3 levels, a quick quiz, and a video. It also shows what people share: games, animations, videos, pictures, music, 3D books, whiteboards, articles, and posts. Choose one kind, several, or all of them, and filter by subject. Switch any 3D world between 8 art styles: realistic, cartoon, retro, pixel art, oil painting, pencil sketch, neon, and dream.
-- **Live quizzes:** Start a quiz with friends. Choose **Casual** (your own pace) or **Competitive** (with a live scoreboard).
-- **Study & 3D Books:** Make private notebooks and whiteboards. Invite a friend to edit with you. Turn a document into a 3D book you can flip through.
+- **Quizzes:** Start a quiz with friends. Choose **Casual** (your own pace) or **Competitive** (with a live scoreboard).
+- **Notes and 3D Books:** Make private notebooks and whiteboards. Invite a friend to edit with you. Turn a document into a 3D book you can flip through.
 - **AI Guide:** What each AI does and costs, in plain words. It sorts them into 5 layers, explains the settings with a kitchen, and has tiny steps to start. It remembers where you stopped, only on your device
 - **Languages & Religion:** Read, listen, speak, and write everyday phrases in 7 languages, and explore the religion library.
 
 ### Make things
 
-- **Workshop:** One editor for everything you share. Make a game, a 3D book, a whiteboard, an animation, a video, a picture, music, an article, or a whole topic, and mix them in one post. The built-in **Studio** edits photos, video, and sound in layers on a timeline, with 3D worlds and objects, drawing, text, a music maker, voice recording, and the same 8 art styles. Describe a scene in words to get a start. Remix any topic or shared post, or edit one post together with friends.
+- **The workshop:** One editor for everything you share. Make a game, a 3D book, a whiteboard, an animation, a video, a picture, music, an article, or a whole topic, and mix them in one post. The built-in **Studio** edits photos, video, and sound in layers on a timeline, with 3D worlds and objects, drawing, text, a music maker, voice recording, and the same 8 art styles. Describe a scene in words to get a start. Remix any topic or shared post, or edit one post together with friends.
 - **Theme Library:** Find colour themes other people made, or save and share your own.
 - **Code, Terminal & AI:** The **Code Studio** lets beginners write and run Python, JavaScript, or web pages, draw with code, paint and add emojis on the code page, and earn XP with game-like effects and sounds (all optional). A friendly coach and the AI suggest clear names. Code **live with friends** with coloured cursors and a shared terminal. Use the terminal in the browser or on your own computer, and the **AI task helper** gives you one small step when you feel stuck.
 

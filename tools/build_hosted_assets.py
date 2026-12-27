@@ -18,16 +18,17 @@ PUBLIC_SITE = "https://life-in-play.vercel.app/"
 PRIMARY = {
     "index.html": ("Home", "Open the World Atlas, learn, make things, play and talk, one thing at a time or several side by side."),
     "games.html": ("Games", "Play chess, Block Battle, Sudoku, and Solitaire, or explore browser games and game-making tools."),
+    "life.html": ("Daily life", "Try an idea on the screen and then for real at home. Explore 14 living 3D topics, play quizzes, take notes, study with 3D books, and use the workshop to make games, drawings, videos and music."),
     "sessions.html": ("Explore", "Step inside 14 living 3D topics, and see the games, videos, books, and posts people share."),
     "languages.html": ("Languages", "Practice reading, listening, speaking, and writing in seven languages at your own pace."),
-    "study.html": ("Study & 3D Books", "Take customizable notes, sketch on whiteboards, or read and create 3D books."),
+    "study.html": ("Notes", "Take customizable notes, sketch on whiteboards, or read and create 3D books."),
     "community.html": ("Room Hub", "Find text and voice rooms here, on Discord or on Telegram, and visit the 3D clubhouse."),
 }
 TOOLS = {
     "books.html": ("3D books", "Create and read page-turning books from your own documents or a built-in lesson."),
     "youtube.html": ("YouTube", "Watch lesson videos, open YouTube links, and share a private viewing room."),
     "music.html": ("Listening Room", "Play music and share it live with friends in a private room."),
-    "media.html": ("Workshop", "Make a game, 3D book, whiteboard, animation, video, picture, music, or article in one place, alone or together."),
+    "media.html": ("Make things", "Make a game, 3D book, whiteboard, animation, video, picture, music, or article in one place, alone or together."),
     "atlas.html": ("World Atlas & AI", "See how AI and money change lives on a world map, compare countries, and learn what each AI does and costs with the AI Guide."),
     "uploads.html": ("Languages & Religion", "Practice seven languages and explore the world religion library in one place."),
     "religion.html": ("Religion library", "Explore world religions and read passages in the scripture reader."),
@@ -66,13 +67,15 @@ NAV_LABELS = PUBLIC_PAGES | TOWN_SQUARE | GAME_NAV_LINKS
 THINGS_FILE = json.loads((ROOT / "site" / "things.json").read_text(encoding="utf-8"))
 THINGS = THINGS_FILE["things"]
 TAGS = THINGS_FILE["tags"]
-# The big buttons on the home page already open the first thing: World Atlas & AI, at the map or at the AI Guide.
-STAR_THINGS = THINGS[:1]
+# The big buttons on the home page already open the first two: Daily life, and World Atlas & AI at the map or at the AI Guide.
+STAR_THINGS = THINGS[:2]
+# Pages that are parts of one thing, like {"study.html": Daily life}. They share its tabs, name and picture.
+THING_WITH_PART = {tab["address"].split("#")[0]: thing for thing in THINGS for tab in thing.get("tabs", ())}
 # Pages without their own menu entry use the picture and colour of the thing they belong to.
 PART_OF = {
     "index.html": "index.html#town-square",
     "games.html": "games.html#chess",
-    "books.html": "study.html",
+    "books.html": "life.html",
     "languages.html": "uploads.html",
     "religion.html": "uploads.html",
     "commons.html": "community.html",
@@ -82,6 +85,8 @@ PART_OF = {
 
 def thing_for(address):
     """The menu entry of a page, or of the thing that the page belongs to."""
+    if address in THING_WITH_PART:
+        return THING_WITH_PART[address]
     key = PART_OF.get(address, address)
     return next(thing for thing in THINGS if thing["address"] == key)
 
@@ -128,14 +133,29 @@ def thing_attributes(thing):
     label, description = NAV_LABELS[thing["address"]]
     words = " ".join((label, description, *(TAGS[tag] for tag in thing["tags"]))).lower()
     own_window = " data-own-window" if thing.get("ownWindow") else ""
+    parts = ""
+    if "tabs" in thing:
+        words += " " + " ".join(tab["name"] for tab in thing["tabs"]).lower()
+        # The first tab of each page gives the page its name.
+        names = {tab["address"].split("#")[0]: tab["name"] for tab in reversed(thing["tabs"])}
+        parts = f' data-parts="{escape(json.dumps(names))}"'
     return (f'data-thing="{thing["address"]}" data-folder="{thing["folder"]}" data-tags="{" ".join(thing["tags"])}" '
-            f'data-keywords="{escape(words)}"{own_window}')
+            f'data-keywords="{escape(words)}"{own_window}{parts}')
 
 
 def thing_link(thing, prefix, class_name, extra=""):
     address = thing["address"]
     return (f'<a class="{class_name}" href="{prefix}{route(address)}" {thing_attributes(thing)}{extra}>'
             f'{place_icon(thing["icon"], prefix)}<span>{escape(NAV_LABELS[address][0])}</span></a>')
+
+
+def thing_tabs(name):
+    """The row of tabs that all pages of one thing share. life-tabs.js marks the right one when a page holds two tabs."""
+    thing = THING_WITH_PART[name]
+    first = next(tab for tab in thing["tabs"] if tab["address"].split("#")[0] == name)
+    links = "".join(f'<a class="learn-hub-tab" href="./{tab["address"]}"{current_page(tab is first)}>'
+                    f'<span aria-hidden="true">{tab["picture"]}</span><span>{escape(tab["name"])}</span></a>' for tab in thing["tabs"])
+    return f'<nav class="learn-hub-tabs life-tabs" aria-label="{escape(NAV_LABELS[thing["address"]][0])}">{links}</nav>'
 
 
 def open_together(addresses):
@@ -168,8 +188,9 @@ def this_page_tab(name, prefix):
     if name == "index.html":
         return ""
     icon = place_icon(thing_for(name)["icon"], prefix)
+    label = NAV_LABELS[THING_WITH_PART[name]["address"] if name in THING_WITH_PART else name][0]
     return (f'<div class="space-tab" data-shown><a class="space-tab-name" href="{prefix}{route(name)}" aria-current="page">'
-            f'{icon}<span>{escape(PUBLIC_PAGES[name][0])}</span></a></div>')
+            f'{icon}<span>{escape(label)}</span></a></div>')
 
 
 def space_bar(name, prefix):
@@ -220,7 +241,7 @@ def add_navigation(page, name, prefix):
     header_class = "header site-header" if name == "task.html" else "site-header"
     page = page.replace(f'<header class="{header_class}">',
                         f'{space_bar(name, prefix)}\n<header class="{header_class}" id="workspace-header">', 1)
-    menu_items = [thing_link(thing, prefix, "nav-link", ' aria-current="page"' if thing["address"] == name else "") for thing in THINGS]
+    menu_items = [thing_link(thing, prefix, "nav-link", current_page(thing["address"] == name or thing is THING_WITH_PART.get(name))) for thing in THINGS]
     space_pages = sorted(PUBLIC_PAGES)
     rail = "\n".join((
         f'<aside class="playground-sidebar" id="workspace-sidebar" aria-label="Menu" data-pages="{" ".join(space_pages)}">',
@@ -351,6 +372,8 @@ def render_vercel(name):
         page = page.replace('<div id="subject-categories" hidden>', subject_preview() + '<div id="subject-categories" hidden>')
     if name == "index.html":
         page = fill_home(page)
+    if name in THING_WITH_PART:
+        page = page.replace("<!-- Daily life tabs -->", thing_tabs(name))
     experience = "home" if name == "index.html" else name.removesuffix(".html")
     page = page.replace('<html lang="en"', f'<html lang="en" data-vercel data-experience="{experience}"', 1)
     if name == "community.html":

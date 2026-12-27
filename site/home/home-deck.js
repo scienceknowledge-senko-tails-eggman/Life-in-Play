@@ -5,6 +5,7 @@
  * Connects to: ./index.html, ./home-deck.css, ./town-square.js, ../shared/space.js
  */
 import { inSpace } from './pane.js';
+import { linkTo } from './space-state.js';
 
 const root = document.documentElement;
 const deck = document.querySelector('.home-deck');
@@ -14,7 +15,6 @@ const squareTabs = [...document.querySelectorAll('[data-square-tab]')];
 const views = new Map([
   ['start', document.querySelector('.start')],
   ['all-things', document.querySelector('.things')],
-  ['daily-life', document.getElementById('life')],
   ['votes', document.getElementById('town-square')],
   ['plan-usage', document.getElementById('plan-usage')],
 ]);
@@ -27,6 +27,11 @@ function rememberPosition() {
 
 function showRoute() {
   const name = location.hash.slice(1);
+  // Daily life was a part of this page. Old links open it as its own thing.
+  if (name === 'daily-life') {
+    location.replace(linkTo(['life.html']));
+    return;
+  }
   if (name.startsWith('open=')) {
     root.dataset.homeView ||= 'start';
     return;
@@ -89,7 +94,7 @@ if (!inSpace) {
   const syncChoices = () => {
     for (const link of links) {
       const view = link.hash.slice(1);
-      link.hidden = view !== 'start' && views.get(view).hidden;
+      link.hidden = view !== 'start' && Boolean(views.get(view)?.hidden);
     }
   };
   const visibility = new MutationObserver(syncChoices);

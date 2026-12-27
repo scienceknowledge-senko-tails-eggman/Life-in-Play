@@ -16,35 +16,36 @@ const SYNC_INTERVAL_MS = 120000;
 
 const SECTION_LABELS = {
   governance: 'Town Square (votes, ideas, roadmap)',
-  hero: 'World Atlas, AI Guide and pairs',
+  hero: 'Daily life, World Atlas, AI Guide and pairs',
   shortcuts: 'Your note',
   destinations: 'All things',
 };
 
 // Each choice belongs to one or more entries of the wall, named by their address in site/things.json.
-// "commons", "books", "languages", "sessions" and "religion" are parts of a bigger thing. Saved home pages still use them.
+// Some names are parts of a bigger thing, like "create" and "study" in Daily life. Saved home pages still use them.
 const OPTION_CATALOG = {
-  atlas: { title: 'World Atlas', things: ['atlas.html'] },
+  atlas: { title: 'World Atlas & AI', things: ['atlas.html'] },
   ai: { title: 'AI Guide', things: ['atlas.html'] },
-  learn: { title: 'Explore', things: ['sessions.html'] },
+  learn: { title: 'Daily life', things: ['life.html'] },
   games: { title: 'Games', things: ['games.html'] },
   chat: { title: 'Room Hub', things: ['community.html'] },
   commons: { title: '3D World Clubhouse', things: ['community.html'] },
-  create: { title: 'Workshop', things: ['media.html'] },
-  study: { title: 'Study & 3D Books', things: ['study.html'] },
+  create: { title: 'Make things', things: ['life.html'] },
+  study: { title: 'Notes', things: ['life.html'] },
+  uploads: { title: 'Languages & Religion', things: ['uploads.html'] },
   languages: { title: 'Languages', things: ['uploads.html'] },
-  sessions: { title: 'Live quizzes', things: ['sessions.html'] },
+  sessions: { title: 'Live quizzes', things: ['life.html'] },
   music: { title: 'Listening Room', things: ['music.html'] },
   youtube: { title: 'YouTube', things: ['youtube.html'] },
-  books: { title: '3D Books', things: ['study.html'] },
+  books: { title: '3D Books', things: ['life.html'] },
   computer: { title: 'Cloud Apps', things: ['computer.html'] },
   terminal: { title: 'Code, Terminal & AI', things: ['terminal.html'] },
   religion: { title: 'Religion Library', things: ['uploads.html'] },
-  uploads: { title: 'Languages & Religion', things: ['uploads.html'] },
   themes: { title: 'Theme Library', things: ['themes.html'] },
   feedback: { title: 'Feedback & Voting', things: ['feedback.html'] },
   downloads: { title: 'Native Apps', things: ['downloads.html'] },
 };
+const isSameThing = (id, other) => OPTION_CATALOG[id].things[0] === OPTION_CATALOG[other].things[0];
 // People can always reach these, also when they hide everything else.
 const ALWAYS_SHOWN = new Set(['account.html', 'feedback.html', 'index.html#town-square']);
 
@@ -579,21 +580,23 @@ function initHomepageCustomizer() {
     const optionsWrap = makeElement('div', undefined, 'homepage-field');
     optionsWrap.append(makeElement('span', t('Choose what comes first')));
     const picker = makeElement('div', undefined, 'homepage-shortcut-picker');
-    for (const [id, info] of Object.entries(OPTION_CATALOG)) {
+    // Parts of one thing share one checkbox: the first name of that thing.
+    const optionIds = Object.keys(OPTION_CATALOG);
+    for (const id of optionIds.filter((option, i) => i === optionIds.findIndex((first) => isSameThing(first, option)))) {
       const chip = makeElement('label', undefined, 'homepage-shortcut-chip');
       const box = makeElement('input');
       box.type = 'checkbox';
-      box.checked = draft.shortcuts.includes(id);
+      box.checked = draft.shortcuts.some((shortcut) => isSameThing(shortcut, id));
       box.addEventListener('change', () => {
         if (box.checked) {
-          if (!draft.shortcuts.includes(id)) draft.shortcuts.push(id);
+          draft.shortcuts.push(id);
           draft.hiddenSections = draft.hiddenSections.filter((section) => section !== 'destinations');
         } else {
-          draft.shortcuts = draft.shortcuts.filter((shortcut) => shortcut !== id);
+          draft.shortcuts = draft.shortcuts.filter((shortcut) => !isSameThing(shortcut, id));
         }
         updateLive();
       });
-      chip.append(box, makeElement('span', t(info.title)));
+      chip.append(box, makeElement('span', t(OPTION_CATALOG[id].title)));
       picker.append(chip);
     }
     optionsWrap.append(picker);

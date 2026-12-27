@@ -1,0 +1,114 @@
+[
+  {
+    "topic": "farming", "room": "garden", "minutes": 5, "most": 30, "unit": "cm",
+    "name": "Grow a bean",
+    "need": "A dry bean, a glass and wet paper",
+    "steps": ["Put the bean between the wet paper and the glass.", "Keep it in a light place. Add a little water every day.", "Come back when you see green. Measure how tall it is."],
+    "question": "How tall is your plant now?",
+    "why": "On screen, seven days pass in seconds. A real bean often needs a week just to wake up. Both need water, light and time."
+  },
+  {
+    "topic": "robotics", "room": "garden", "minutes": 5, "most": 50, "unit": "cm",
+    "name": "Stop before the wall",
+    "need": "A ball or a toy car, and a wall",
+    "steps": ["Roll the ball towards the wall.", "Try to make it stop close to the wall without touching it.", "Change one thing each time: softer, slower or from closer."],
+    "question": "How far from the wall did it stop?",
+    "why": "You looked, decided and tried again. The rover does the same many times every second."
+  },
+  {
+    "topic": "math", "room": "kitchen", "minutes": 5, "most": 16, "unit": "",
+    "name": "Three quarters of a glass",
+    "need": "A big glass, a small cup and water",
+    "steps": ["Fill the glass to where you think three quarters is.", "Pour the water out. Now count how many small cups fill the whole glass.", "Check your guess with the cups. Then drink the water or give it to a plant."],
+    "question": "How many small cups filled the glass?",
+    "why": "A glass that is wide at the top fools your eyes. Counting equal cups does not."
+  },
+  {
+    "topic": "science", "room": "kitchen", "minutes": 20, "most": 60, "unit": "min",
+    "name": "Race two ice cubes",
+    "need": "Two ice cubes, a metal pan and a wooden board",
+    "steps": ["Touch the pan and the board. Which one feels colder?", "Put one ice cube on each. Guess which one melts first.", "Look every few minutes until one is gone."],
+    "question": "After how many minutes was the first one gone?",
+    "why": "Metal feels cold, but it carries warmth to the ice faster. Warm particles shake the ice loose, just like on screen."
+  },
+  {
+    "topic": "technology", "room": "kitchen", "minutes": 10, "most": 20, "unit": "",
+    "name": "Be the computer",
+    "need": "Paper, a pen and bread",
+    "steps": ["Write down every step to make a sandwich.", "Ask someone to do exactly what you wrote. You can also play the computer yourself.", "Something goes wrong? Fix that step and start again."],
+    "question": "How many steps did you fix?",
+    "why": "A computer cannot guess what you meant. Finding the wrong step and fixing it is what programmers do every day."
+  },
+  {
+    "topic": "color-vision", "room": "kitchen", "minutes": 5, "most": 10, "unit": "",
+    "name": "Ripe without colour",
+    "need": "Any fruit or vegetable",
+    "steps": ["Pretend that you cannot see its colour.", "Find other clues that it is ripe. Smell it, press it softly and look for spots.", "Tell someone your clues, or write them down."],
+    "question": "How many clues did you find?",
+    "why": "Red and green look alike to many people. A good shop or game shows more than one clue."
+  },
+  {
+    "topic": "education", "room": "living", "minutes": 5, "most": 10, "unit": "",
+    "name": "Ten things under a cloth",
+    "need": "Ten small things and a cloth",
+    "steps": ["Put the ten things on a table. Look at them for one minute.", "Cover them. Say every thing you remember.", "Try again tomorrow, before you look."],
+    "question": "How many did you remember?",
+    "why": "Trying to remember makes a memory stronger than looking again. The lanterns on screen work the same way."
+  },
+  {
+    "topic": "engineering", "room": "living", "minutes": 10, "most": 60, "unit": "",
+    "name": "Build a paper bridge",
+    "need": "One sheet of paper, two books and coins",
+    "steps": ["Lay the flat paper between the books. Add coins until it falls.", "Fold the same paper up and down like a fan.", "Lay it across again and add the coins."],
+    "question": "How many coins did the folded bridge hold?",
+    "why": "Every fold makes a row of triangles. Triangles are hard to bend, in paper and in steel."
+  },
+  {
+    "topic": "philosophy", "room": "living", "minutes": 10, "most": 12, "unit": "",
+    "name": "Who gets the last piece?",
+    "need": "Something nice to share, or just the question",
+    "steps": ["Ask two people who should get the last piece.", "Ask each one for a reason, not only an answer.", "Alone? Think of a reason for each side yourself."],
+    "question": "How many different reasons did you hear?",
+    "why": "A strong reason still works when you change places with the other person. Try that with each one."
+  },
+  {
+    "topic": "hearing-access", "room": "living", "minutes": 5, "most": 10, "unit": "",
+    "name": "Talk without sound",
+    "need": "One other person, or a video",
+    "steps": ["Say something with only your hands, your face or a drawing.", "Let the other person guess. Then change places.", "Alone? Watch a video for one minute without sound or captions."],
+    "question": "How many messages got across?",
+    "why": "One way to say something often leaves somebody out. Two ways reach more people."
+  },
+  {
+    "topic": "autism", "room": "quiet", "minutes": 10, "most": 10, "unit": "",
+    "name": "Make a comfortable corner",
+    "need": "A place where you like to rest",
+    "steps": ["Sit there. Notice what is too loud, too bright or too busy.", "Change only one thing, like the light or the sound.", "Stay for five minutes and feel the difference."],
+    "question": "How comfortable is it now, from 0 to 10?",
+    "why": "Every person needs a different mix. Changing one thing at a time shows you what helps."
+  },
+  {
+    "topic": "adhd", "room": "quiet", "minutes": 2, "most": 20, "unit": "",
+    "name": "Make the first step tiny",
+    "need": "One job you keep putting off",
+    "steps": ["Pick the smallest first step. Two minutes is enough.", "Do only that step.", "Stop, or do one more. Both are fine."],
+    "question": "How many small steps did you do?",
+    "why": "Starting is often the hardest part. A tiny step gives you a quick win, like the first ledge on screen."
+  },
+  {
+    "topic": "healthcare", "room": "quiet", "minutes": 10, "most": 8, "unit": "",
+    "name": "Pack a doctor bag",
+    "need": "A bag, paper and a pen",
+    "steps": ["Write down up to three questions for a doctor.", "Add your papers, a list of your medicines and something calming.", "Put the bag where you can find it quickly."],
+    "question": "How many things are ready?",
+    "why": "It is hard to remember things when you are worried. A packed bag remembers for you."
+  },
+  {
+    "topic": "vision-access", "room": "quiet", "minutes": 5, "most": 5, "unit": "",
+    "name": "Find five things by touch",
+    "need": "A chair and a table with safe things on it",
+    "steps": ["Sit down and close your eyes.", "Touch five things, one after another.", "Name each one before you look."],
+    "question": "How many did you name right?",
+    "why": "Touch and sound can lead the way too. Blind people use these clues every day and are far better at it."
+  }
+]

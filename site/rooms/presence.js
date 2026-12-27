@@ -17,13 +17,14 @@ const VALID_PRIVACY = new Set(['auto', 'anonymous', 'guest', 'account']);
 
 const SECTION_LABELS = {
   home: 'Home',
+  life: 'Daily life',
   sessions: 'Explore',
-  study: 'Study & 3D Books',
+  study: 'Notes',
   books: 'Books',
   uploads: 'Languages & Religion',
   languages: 'Languages',
   religion: 'Religion library',
-  media: 'Workshop',
+  media: 'Make things',
   themes: 'Theme Library',
   terminal: 'Code, Terminal & AI',
   task: 'Code, Terminal & AI',

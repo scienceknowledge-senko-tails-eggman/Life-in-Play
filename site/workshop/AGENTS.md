@@ -4,7 +4,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 
 ## What You Own Here
 
-- The Workshop (`media.html`, `media.js`, `media.css`): start tiles, My work, and one composer (`composer.js`, `block-editors.js`, `post-drafts.js`, `post-cover.js`). A post is a list of blocks; the format lives in `../explore/post-format.js`.
+- The Workshop (`media.html`, `media.js`, `media.css`), the **Make things** tab of Daily life: start tiles, My work, and one composer (`composer.js`, `block-editors.js`, `post-drafts.js`, `post-cover.js`). A post is a list of blocks; the format lives in `../explore/post-format.js`.
 - Studio (`studio.js` and `studio-*.js`): layers and a timeline for photos, video, 3D, drawing, text, and sound. `studio-project.js` holds the rules without any page code, so test new edits there.
 - Game maker (`game-maker.js`) and whiteboard (`board.js`).
 - Editing one post together (`composer-room.js`) goes through `deploy/vercel/activity.js` (`channel: 'post'`).

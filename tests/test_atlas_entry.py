@@ -1,4 +1,4 @@
-"""Keep World Atlas and the AI Guide as the biggest things on the opening screen, before the full list and the Town Square."""
+"""Keep Daily life, World Atlas and the AI Guide as the biggest things on the opening screen, before the full list and the Town Square."""
 from pathlib import Path
 import sys
 import unittest
@@ -9,10 +9,12 @@ import build_hosted_assets
 
 
 class AtlasEntryTest(unittest.TestCase):
-    def test_atlas_and_ai_guide_are_the_stars_of_the_first_screen(self):
+    def test_daily_life_atlas_and_ai_guide_are_the_stars_of_the_first_screen(self):
         home = build_hosted_assets.render_vercel("index.html")
         opening = home.split('class="start"')[1].split('class="things"')[0]
-        # Both live on one page: the map first, and the guide in its own tab.
+        self.assertLess(opening.index("<strong>Daily life</strong>"), opening.index("<strong>World Atlas</strong>"))
+        self.assertIn('class="star-thing is-core" href="./life.html"', opening)
+        # The Atlas and the guide live on one page: the map first, and the guide in its own tab.
         for address, name in (("./atlas.html", "World Atlas"), ("./atlas.html#layers", "AI Guide")):
             with self.subTest(name):
                 self.assertIn(f'class="star-thing" href="{address}"', opening)

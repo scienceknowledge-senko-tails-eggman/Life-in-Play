@@ -252,7 +252,9 @@ async function showRoute(focus = true) {
   // An old name for the robotics topic.
   if (hash === '#lesson-mechanics') history.replaceState(null, '', '#lesson-robotics');
   if (hash.startsWith('#session') || hash.startsWith('#join=')) { hideHero(); closeItem(); return; }
-  const lesson = lessons.find((item) => location.hash === '#lesson-' + item.id);
+  // "#lesson-farming=real" opens the topic at its task for real.
+  const [topicPart, place] = hash.split('=');
+  const lesson = lessons.find((item) => topicPart === '#lesson-' + item.id);
   const id = new URLSearchParams(hash.slice(1)).get('entry');
   const wasOpen = !itemPage.hidden;
   closeItem();
@@ -272,7 +274,11 @@ async function showRoute(focus = true) {
   itemPage.hidden = false;
   window.scrollTo(0, 0);
   if (focus) byId('lesson-title').focus({ preventScroll: true });
-  if (lesson) { openTopic(lesson); return; }
+  if (lesson) {
+    openTopic(lesson);
+    if (place === 'real') open.goToRealTask();
+    return;
+  }
   try { await openEntry(id, mine); }
   catch (error) {
     if (mine !== route) return;

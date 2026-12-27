@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="./discussion.css">
   <link rel="stylesheet" href="./youtube.css">
   <link rel="stylesheet" href="./posts.css">
+  <link rel="stylesheet" href="./life.css">
   <script src="./accessibility.js" defer></script>
+  <script src="./life-tabs.js" type="module"></script>
   <script src="./sessions.js" type="module"></script>
   <script src="./library.js" type="module"></script>
 </head>
@@ -33,12 +35,9 @@
   </header>
 
   <main class="shell sessions-shell" id="sessions-main" tabindex="-1">
-    <div class="learn-hub-tabs" role="tablist" aria-label="Learn sections">
-      <button type="button" class="learn-hub-tab" role="tab" data-sessions-tab="subjects" aria-selected="true">Explore</button>
-      <button type="button" class="learn-hub-tab" role="tab" data-sessions-tab="sessions" aria-selected="false">Live quizzes</button>
-    </div>
+    <!-- Daily life tabs -->
 
-    <section id="subjects-tab-panel" role="tabpanel" aria-label="Explore">
+    <section id="subjects-tab-panel" aria-label="Explore">
       <div id="library">
         <section class="explore-hero" id="explore-hero" aria-labelledby="hero-title" hidden>
           <div class="hero-view" id="hero-view" aria-hidden="true"></div>
@@ -54,7 +53,7 @@
         </section>
         <div class="explore-head">
           <h1 id="subjects" tabindex="-1">Explore</h1>
-          <a class="game-button is-main" href="./media.html">+ Create</a>
+          <a class="game-button is-main" href="./media.html#make">+ Create</a>
         </div>
         <div id="subject-categories" hidden></div>
         <div id="explore-body" hidden>
@@ -102,7 +101,7 @@
       </article>
     </section>
 
-    <section id="sessions-tab-panel" role="tabpanel" hidden>
+    <section id="sessions-tab-panel" aria-label="Live quizzes" hidden>
       <p id="session-status" class="session-status" role="status"></p>
       <div id="session-home">
         <header class="session-intro">

@@ -152,7 +152,7 @@ function renderRound(session, focus) {
       roundContent.append(openQuestion(position, position ? t('Next question') : t('Open first question')));
     } else {
       const link = textNode('a', t('Return to your sessions'), 'session-secondary');
-      link.href = '#';
+      link.href = '#sessions';
       roundContent.append(link);
     }
   }
@@ -398,7 +398,6 @@ document.querySelector('.skip-link').addEventListener('click', (event) => {
   byId('sessions-main').focus();
 });
 
-const sessionsTabButtons = [...document.querySelectorAll('[data-sessions-tab]')];
 const subjectsTabPanel = byId('subjects-tab-panel');
 const sessionsTabPanel = byId('sessions-tab-panel');
 let sessionsInitialized = false;
@@ -422,9 +421,6 @@ function selectLearnTab(tabId) {
   const activeTab = tabId === 'sessions' ? 'sessions' : 'subjects';
   if (subjectsTabPanel) subjectsTabPanel.hidden = activeTab !== 'subjects';
   if (sessionsTabPanel) sessionsTabPanel.hidden = activeTab !== 'sessions';
-  for (const button of sessionsTabButtons) {
-    button.setAttribute('aria-selected', String(button.dataset.sessionsTab === activeTab));
-  }
   if (activeTab === 'sessions') void initialize();
 }
 
@@ -437,19 +433,5 @@ function syncTabFromHash() {
   }
 }
 
-for (const button of sessionsTabButtons) {
-  button.addEventListener('click', () => {
-    selectLearnTab(button.dataset.sessionsTab);
-    if (button.dataset.sessionsTab === 'sessions' && !location.hash.startsWith('#session=')) {
-      location.hash = '#sessions';
-    } else if (button.dataset.sessionsTab === 'subjects' && location.hash.startsWith('#session')) {
-      location.hash = '#subjects';
-    }
-  });
-}
-
 window.addEventListener('hashchange', syncTabFromHash);
 syncTabFromHash();
-if (!sessionsTabButtons.length) {
-  void initialize();
-}

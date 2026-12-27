@@ -36,9 +36,15 @@ export function cleanAddress(address, origin, pages) {
   return pages.has(moved.page) ? moved.page + url.search + (url.hash || moved.hash) : null;
 }
 
-/** Two addresses with the same key are the same thing. Every game counts as its own thing. */
-export function thingKey(address, knownKeys) {
-  const [page] = address.split(/[?#]/);
+export const pageOf = (address) => address.split(/[?#]/)[0];
+
+/**
+ * Two addresses with the same key are the same thing. Every game counts as its own thing.
+ * `partOf` names the thing that a page belongs to, like { 'study.html': 'life.html' }.
+ */
+export function thingKey(address, knownKeys, partOf = {}) {
+  const page = pageOf(address);
+  if (Object.hasOwn(partOf, page)) return partOf[page];
   const hash = address.includes('#') ? address.slice(address.indexOf('#')) : '';
   // A room invite after the name, like "#chess=code", still belongs to chess.
   const exact = page + hash.split('=')[0];
@@ -69,13 +75,18 @@ function inOpenOrder(space, ids) {
   return space.things.map(thing => thing.id).filter(id => ids.includes(id));
 }
 
-/** Opens a thing, or goes back to it when it is open already. `full` is true when too many things are open. */
-export function openThing(space, { address, key }, room, { beside } = {}) {
+/**
+ * Opens a thing, or goes back to it when it is open already. `full` is true when too many things are open.
+ * With `apart`, two different pages of one thing can both be open, like a topic beside your notes.
+ */
+export function openThing(space, { address, key }, room, { beside, apart = beside } = {}) {
   // Ordinary links keep the current view. The picker can explicitly switch back to one.
   let start = space;
   if (beside && space.shown.length) start = { ...space, view: 'beside' };
   if (beside === false) start = { ...space, view: 'one' };
-  const open = space.things.find(thing => thing.key === key);
+  const same = space.things.filter(thing => thing.key === key && (!apart || pageOf(thing.address) === pageOf(address)));
+  // When two parts of a thing are open, the one people use now is the right one.
+  const open = same.find(thing => thing.id === space.active) || same[0];
   if (open) return { space: showThing(start, open.id, room), id: open.id, full: false };
   if (space.things.length >= MAX_OPEN) return { space, id: null, full: true };
   const id = space.nextId;
