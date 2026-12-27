@@ -56,6 +56,20 @@
    "examples": "Claude Code, Codex, Zapier"
   }
  ],
+ "toaster": [
+  {
+   "name": "Automation",
+   "what": "The toaster stops by itself after two minutes. A simple timer can do this without AI."
+  },
+  {
+   "name": "Artificial intelligence (AI)",
+   "what": "AI can do things like recognise what is in a picture. It could look at the bread and tell when it is golden."
+  },
+  {
+   "name": "Machine learning",
+   "what": "This is one way to build AI. You show it lots of pictures of pale, golden and burnt toast. It learns to tell them apart."
+  }
+ ],
  "settings": [
   {
    "id": "rules",

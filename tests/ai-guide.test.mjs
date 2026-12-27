@@ -177,12 +177,22 @@ test('damaged or blocked storage starts an empty record', () => {
   }
 });
 
+test('the toaster example explains all three ideas in every guide language', () => {
+  assert.deepEqual(lessons.toaster.map(({ name }) => name), ['Automation', 'Artificial intelligence (AI)', 'Machine learning']);
+  for (const language of ['ar', 'es', 'fr', 'hi', 'pt', 'zh']) {
+    const words = JSON.parse(read(`prototype/i18n/ai/${language}.json`));
+    assert.ok(words['How does the toaster know when to stop?']);
+    for (const { name, what } of lessons.toaster) assert.ok(words[name] && words[what], language + ' ' + name);
+  }
+});
+
 test('every text of the guide is translated, and no old text is left in the word lists', () => {
   const scripts = readdirSync(new URL('../site/explore/', import.meta.url))
     .filter((name) => /^ai-.*\.js$/.test(name)).map((name) => read('site/explore/' + name)).join('\n');
   const page = read('site/explore/ai.html').split('<main')[1];
   const texts = new Set([...Object.values(guide.jobs), ...Object.values(guide.brainChoice)]);
   for (const { good, care } of guide.tools) texts.add(good).add(care);
+  for (const { name, what } of lessons.toaster) texts.add(name).add(what);
   for (const { name, term, kitchen, what, good, question } of lessons.layers) [name, term, kitchen, what, good, question].forEach((text) => texts.add(text));
   for (const { name, term, kitchen, what, tip, levels } of lessons.settings) {
     [name, term, kitchen, what, tip, ...levels.flatMap((level) => [level.name, level.example])].forEach((text) => texts.add(text));
