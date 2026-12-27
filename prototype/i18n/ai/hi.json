@@ -35,12 +35,6 @@
   "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.": "सुझाव आपके फ़ोन पर आता है। पकाने से पहले इसे पढ़िए। एआई से गलती हो सकती है।",
   "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.": "गलती से किसी और की निजी रेसिपी दिख गई? उसे बंद करें और ऐप की सहायता टीम को बताएँ। उसे आगे न भेजें।",
   "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs.": "सहायता टीम आपकी बात सुनती है, सुरक्षा टीम जाँच करती है और ऐप बनाने वाले गलती सुधारते हैं। एक ही व्यक्ति इनमें से कई काम कर सकता है।",
-  "What each AI is, what it costs, and how to start. One small thing at a time.": "हर एआई क्या है, कितने का है और कैसे शुरू करें। एक बार में एक छोटी चीज़।",
-  "1. The 5 layers": "1. 5 परतें",
-  "2. Compare": "2. तुलना",
-  "3. Settings": "3. सेटिंग",
-  "4. My steps": "4. मेरे कदम",
-  "5. My costs": "5. मेरा खर्च",
   "You are here: {plan}": "आप यहाँ हैं: {plan}",
   "Step {number} of {all}: {step}": "कदम {number}, कुल {all}: {step}",
   "{done} finished · {number} min left": "{done} पूरे · {number} मिनट बाकी",
@@ -507,5 +501,6 @@
   "This price cannot be checked automatically. Our last check by hand: {date}.": "यह कीमत अपने आप नहीं जाँची जा सकती। हाथ से हमारी पिछली जाँच: {date}।",
   "⚠ This price may have changed. Look at the official page first.": "⚠ यह कीमत शायद बदल गई है। पहले आधिकारिक पेज देखें।",
   "(checked by hand on {date})": "({date} को हाथ से जाँचा गया)",
-  "New versions and prices appear here by themselves. Last check: {date}.": "नए संस्करण और कीमतें यहाँ अपने आप आती हैं। पिछली जाँच: {date}।"
+  "New versions and prices appear here by themselves. Last check: {date}.": "नए संस्करण और कीमतें यहाँ अपने आप आती हैं। पिछली जाँच: {date}।",
+  "See it on the world map": "इसे दुनिया के नक्शे पर देखें"
 }

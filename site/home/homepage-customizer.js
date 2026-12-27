@@ -25,7 +25,7 @@ const SECTION_LABELS = {
 // "commons", "books", "languages", "sessions" and "religion" are parts of a bigger thing. Saved home pages still use them.
 const OPTION_CATALOG = {
   atlas: { title: 'World Atlas', things: ['atlas.html'] },
-  ai: { title: 'AI Guide', things: ['ai.html'] },
+  ai: { title: 'AI Guide', things: ['atlas.html'] },
   learn: { title: 'Explore', things: ['sessions.html'] },
   games: { title: 'Games', things: ['games.html'] },
   chat: { title: 'Room Hub', things: ['community.html'] },

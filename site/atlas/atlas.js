@@ -1,17 +1,26 @@
 /*
  * World Atlas — The map and the country facts
- * What it does: Shows the map, the fact tiles for two countries, the years, and the country search.
+ * What it does: Shows the map, the facts of two countries next to each other, the years, and the country search.
  * Branch: main
  * Connects to: ./atlas.html, ./atlas-figures.json, ./atlas-stories.js, ./atlas-journey.js, ./atlas-prices.js, ./atlas-format.js
  */
-import { byId, changeCard, closeCard, drawContent, openCard, whenCardOpens } from './atlas-card.js';
+import { byId, changeCard, closeCard, drawContent, guideLink, openCard, whenCardOpens } from './atlas-card.js';
 import { formatFigure, shortFigure, sortByName } from './atlas-format.js';
 import { journeyActions, startJourney } from './atlas-journey.js';
-import { choosePlace, chooseFutureYear, priceActions, readAiUseWith, showOutlook } from './atlas-prices.js';
+import { chooseFutureYear, priceActions, readAiUseWith, showOutlook } from './atlas-prices.js';
 import { SCENES, TOPICS } from './atlas-stories.js';
 import { localizeStatic, t } from './i18n.js';
 
-const { figures, places } = await (await fetch(new URL('./atlas-figures.json', import.meta.url))).json();
+async function loadFigures() {
+  try {
+    return await (await fetch(new URL('./atlas-figures.json', import.meta.url))).json();
+  } catch (error) {
+    byId('caption').textContent = t('The map could not load. Check your internet and open the page again.');
+    throw error;
+  }
+}
+
+const { figures, places } = await loadFigures();
 
 const FIRST_YEAR = 2000;
 const LAST_YEAR = 2026;
@@ -24,26 +33,11 @@ const MOST_RESULTS = 6;
 const AI_USE = 2;
 const AI_PERIODS = [t('Jan–Jun 25'), t('Jul–Dec 25'), t('Jan–Mar 26'), t('Apr–Jun 26')];
 
-const [BLUE, RED, YELLOW, GREEN, GREY] = ['#3379db', '#db4747', '#edb524', '#159462', '#777777'];
-/* The colour of a bar: the first line whose limit is above the figure. In the same order as TOPICS. */
-const shareColours = (low, high) => [[low, YELLOW], [high, BLUE], [Infinity, GREEN]];
-const BAR_COLOURS = [
-  [[0, RED], [0.01, YELLOW], [Infinity, GREEN]],
-  [[0, BLUE], [3, GREEN], [6, YELLOW], [Infinity, RED]],
-  shareColours(10, 30),
-  shareColours(5000, 25_000),
-  [[2, GREEN], [8, YELLOW], [Infinity, RED]],
-  shareColours(5, 15),
-  shareColours(75, 95),
-  shareColours(10, 40),
-  shareColours(75, 95),
-  shareColours(100_000, 1_000_000),
-];
-// The topics on the tiles, as places in TOPICS.
-const TILES = [0, 2, 4, 5, 6, 8, 7, 9];
+// The topics people can compare, as places in TOPICS.
+const FACTS = [0, 2, 4, 5, 6, 8, 7, 9];
 
 const world = byId('world');
-const years = byId('range');
+const years = byId('years');
 const picker = byId('picker');
 const search = byId('search');
 
@@ -65,39 +59,40 @@ function figureFor(country, topic) {
   return { amount: series[position], date: topic === AI_USE ? AI_PERIODS[position] : FIRST_YEAR + position };
 }
 
-function barColour(amount, topic) {
-  return amount == null ? GREY : BAR_COLOURS[topic].find(([limit]) => amount < limit)[1];
-}
-
 /** How long a bar is, compared with the bar of the other country. */
 function barWidth(amount, other) {
   if (amount == null || other == null) return 0;
   return 100 * Math.abs(amount) / Math.max(Math.abs(amount), Math.abs(other), 0.0001);
 }
 
-function drawTiles() {
-  const systems = [['banks', t('East & West'), t('Bank links')], ['gold', t('Reserves'), t('Gold')]]
-    .map(([action, group, name]) => `<button type="button" class="card system" data-action="${action}"><small>${group}</small><strong>${name} ↗</strong></button>`);
-  const topics = TILES.map((topic) => `<button type="button" class="card" data-action="topic" data-argument="${topic}"><small>${t(TOPICS[topic].card)}</small><div class="row"><b></b><small></small></div><div class="bar"><i></i></div></button>`);
-  drawContent(byId('cards'), systems.join('') + topics.join(''));
+// The mark, its shape and its colour always stand for the same country: here, on the map and on the names.
+const countryMark = (index) => `<i class="country-mark" data-place="${index}"></i>`;
+const countryBar = (index, width) => `<div class="fact-bar" data-place="${index}"><i style="width:${width}%"></i></div>`;
+
+function drawFacts() {
+  const row = (index) => `<div class="fact-row">${countryMark(index)}${countryBar(index, 0)}<b></b></div>`;
+  drawContent(byId('facts'), FACTS.map((topic) => `<button type="button" class="fact" data-action="topic" data-argument="${topic}"><span class="fact-name"><strong>${t(TOPICS[topic].card)}</strong> <small></small></span>${row(0)}${row(1)}</button>`).join(''));
 }
 
 function showFacts() {
   byId('year').textContent = years.value;
   showChosen();
   for (const country of world.children) {
-    country.classList.toggle('picked', country.dataset.name === chosen[slot]);
-    country.classList.toggle('second', country.dataset.name === chosen[1 - slot]);
+    country.classList.toggle('first-place', country.dataset.name === chosen[0]);
+    country.classList.toggle('second-place', country.dataset.name === chosen[1]);
   }
-  for (const tile of document.querySelectorAll('#cards [data-action="topic"]')) {
-    const topic = Number(tile.dataset.argument);
-    const [first, second] = chosen.map((country) => figureFor(country, topic));
-    tile.querySelector('b').textContent = shortFigure(first.amount, topic);
-    tile.querySelector('.row small').textContent = first.date;
-    tile.title = `${t(TOPICS[topic].card)} · ${first.date || t('No data')}`;
-    const bar = tile.querySelector('i');
-    bar.style.width = `${barWidth(first.amount, second.amount)}%`;
-    bar.style.background = barColour(first.amount, topic);
+  for (const fact of byId('facts').children) {
+    const topic = Number(fact.dataset.argument);
+    const found = chosen.map((country) => figureFor(country, topic));
+    const dates = [...new Set(found.map(({ date }) => date).filter(Boolean))];
+    fact.querySelector('small').textContent = dates.join(' / ');
+    fact.querySelectorAll('.fact-row').forEach((row, index) => {
+      const { amount } = found[index];
+      row.querySelector('b').textContent = shortFigure(amount, topic);
+      row.querySelector('.fact-bar i').style.width = `${barWidth(amount, found[1 - index].amount)}%`;
+    });
+    const spokenFacts = found.map(({ amount, date }, index) => `${t(chosen[index])} ${shortFigure(amount, topic)} ${date}`);
+    fact.setAttribute('aria-label', `${t(TOPICS[topic].card)} · ${spokenFacts.join(' · ')}`);
   }
 }
 
@@ -108,12 +103,13 @@ function explainTopic(number) {
   const bars = chosen.map((country, index) => {
     const { amount, date } = found[index];
     const width = barWidth(amount, found[1 - index].amount);
-    return `<div class="row"><span>${t(country)} ${date}</span><b>${formatFigure(amount, Number(number))}</b></div><div class="bar"><i style="width:${width}%;background:${barColour(amount, number)}"></i></div>`;
+    return `<div class="split"><span>${countryMark(index)} ${t(country)} ${date}</span><b>${formatFigure(amount, Number(number))}</b></div>${countryBar(index, width)}`;
   });
   openCard(`<small>${t('COUNTRY DATA')}</small><h2>${t(topic.name)}</h2>${bars.join('')}<small>${t(topic.about)} ${t('Dates can differ. No bar means zero or a missing comparison.')}</small>
-    <div class="box"><b>${t('Why income matters')}</b><p>${t(topic.why)}</p></div>
+    <div class="note"><b>${t('Why income matters')}</b><p>${t(topic.why)}</p></div>
     <b>${t('Imagine this')} · ${t(scene.title)}</b><p>${t(scene.text)}</p><p>${scene.income.map((words) => t(words)).join(' ')}</p>
-    <b>${t('Different needs')}</b><p>${scene.needs.map((words) => t(words)).join(' ')}</p>`);
+    <b>${t('Different needs')}</b><p>${scene.needs.map((words) => t(words)).join(' ')}</p>
+    ${Number(number) === AI_USE ? guideLink('steps', t('Try AI yourself: My steps')) : ''}`);
 }
 
 function explainBanks() {
@@ -148,13 +144,14 @@ function resizeMap(size) {
 
 function showChosen() {
   chosen.forEach((country, index) => {
-    const button = byId('p' + index);
+    const button = byId('place-' + index);
     const label = `${index ? t('Compare with') : t('Main country')} · ${t(country)}`;
-    button.textContent = t(country);
+    drawContent(button, countryMark(index) + `<span>${t(country)}</span>`);
     button.title = label;
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-pressed', index === slot);
   });
+  byId('what-if').textContent = t('{place} · What if?', { place: t(chosen[slot]) });
   byId('hint').textContent = slot ? t('Tap map for second place') : t('Tap map for first place');
 }
 
@@ -166,7 +163,6 @@ function selectCountry(name) {
   showFacts();
   recent = [name, ...recent.filter((country) => country !== name)].slice(0, MOST_RESULTS);
   if (picker.open) picker.close();
-  showOutlook(name);
 }
 
 function chooseSlot(index) {
@@ -188,10 +184,7 @@ function connectMap() {
     country.onpointerleave = showChosen;
   }
   chosen.forEach((_, index) => {
-    byId('p' + index).onclick = () => {
-      chooseSlot(index);
-      choosePlace(chosen[index]);
-    };
+    byId('place-' + index).onclick = () => chooseSlot(index);
   });
   byId('plus').onclick = () => resizeMap(zoom + 1);
   byId('minus').onclick = () => resizeMap(zoom - 1);
@@ -247,7 +240,7 @@ function findCountries() {
       .sort((first, second) => matchRank(first, typed) - matchRank(second, typed));
   }
   results = results.slice(0, MOST_RESULTS);
-  byId('matchLabel').textContent = matchLabel(typed);
+  byId('match-label').textContent = matchLabel(typed);
   byId('matches').replaceChildren(...results.map((name) => countryButton(t(name), () => selectCountry(name))));
 }
 
@@ -286,7 +279,7 @@ function connectSearch() {
 function stopYears() {
   clearInterval(clock);
   clock = null;
-  byId('play').textContent = `▶ ${t('Years')}`;
+  byId('play-years').textContent = `▶ ${t('Years')}`;
 }
 
 function playYears() {
@@ -296,7 +289,7 @@ function playYears() {
   }
   if (Number(years.value) === LAST_YEAR) years.value = FIRST_YEAR;
   showFacts();
-  byId('play').textContent = `Ⅱ ${t('Pause')}`;
+  byId('play-years').textContent = `Ⅱ ${t('Pause')}`;
   clock = setInterval(() => {
     years.value = Number(years.value) + 1;
     showFacts();
@@ -309,7 +302,7 @@ function connectYears() {
     stopYears();
     showFacts();
   };
-  byId('play').onclick = playYears;
+  byId('play-years').onclick = playYears;
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopYears(); });
   whenCardOpens(stopYears);
 }
@@ -335,6 +328,8 @@ const actions = {
 document.addEventListener('click', (event) => {
   const { action, argument } = event.target.closest('button')?.dataset || {};
   if (action) actions[action](argument);
+  // A link in the card leads to the AI Guide on this page, so the card makes room.
+  if (event.target.closest('#detail a[href^="#"]')) closeCard();
 });
 document.addEventListener('input', (event) => {
   if (event.target.id === 'projection') chooseFutureYear(Number(event.target.value));
@@ -343,7 +338,7 @@ document.addEventListener('input', (event) => {
 // i18n.js translates the page itself. The reports wait in templates, which it does not look into.
 for (const report of document.querySelectorAll('template')) localizeStatic(report.content);
 readAiUseWith((country) => figures[country]?.[AI_USE]?.[3] ?? null);
-drawTiles();
+drawFacts();
 connectMap();
 connectSearch();
 connectYears();

@@ -4,7 +4,7 @@
  * Branch: main
  * Connects to: ./atlas.js, ./atlas-card.js, ./atlas-stories.js, ./atlas-format.js, ../shared/i18n.js
  */
-import { byId, changeCard, drawContent, sourceLink, whenCardCloses } from './atlas-card.js';
+import { byId, changeCard, drawContent, guideLink, sourceLink, whenCardCloses } from './atlas-card.js';
 import { formatNumber } from './atlas-format.js';
 import { EVIDENCE, PRODUCTS } from './atlas-stories.js';
 import { t } from './i18n.js';
@@ -26,10 +26,6 @@ let productNumber = 0;
 /** Gives this file the way to look up how many people in a country use AI. */
 export function readAiUseWith(lookUp) {
   localAiUse = lookUp;
-}
-
-export function choosePlace(name) {
-  place = name;
 }
 
 function stopYears() {
@@ -56,7 +52,8 @@ export function showOutlook(name = place) {
     <div id="race"></div>
     <div class="split">${arrowButton('previousExample', t('Previous product'), '‹')}<b id="sameProduct"></b>${arrowButton('nextExample', t('Next product'), '›')}</div>
     <div id="people"></div>
-    <div class="split">${button('outlookNotes', t('How it works'))}${button('priceLab', t('Customize prices'))}</div></section>`);
+    <div class="split">${button('outlookNotes', t('How it works'))}${button('priceLab', t('Customize prices'))}</div>
+    ${guideLink('costs', t('What AI really costs: My costs'))}</section>`);
   drawYear();
 }
 
@@ -67,7 +64,7 @@ function aiTrack(title, share) {
 
 function creditCell(amount, most, colour) {
   const width = Math.min(100, 100 * Math.abs(amount) / most);
-  return `<span style="color:${colour}">${amount}<div class="meter"><i style="background:${colour};width:${width}%"></i></div></span>`;
+  return `<span>${amount}<div class="meter"><i style="background:${colour};width:${width}%"></i></div></span>`;
 }
 
 function drawYear() {
@@ -238,13 +235,13 @@ function drawOffer() {
   const offer = workOutOffer();
   const words = settingWords();
   const setting = (name, label) => button('setting', `<small>${label}</small><b>${words[name][choices[name]]}</b>`, `data-argument="${name}"`);
-  const amount = (label, credits, colour = 'inherit') => `<span>${label}<b style="color:${colour}">${credits}</b></span>`;
+  const amount = (label, credits, isShort = false) => `<span>${label}<b${isShort ? ' class="is-short"' : ''}>${credits}</b></span>`;
   drawContent(byId('offer'), `<small>${t('WHAT IF · Imaginary credits · Tap any setting')}</small>
     <div class="split">${arrowButton('previousProduct', t('Previous product'), '‹')}${button('products', `<strong>${t(product.name)}</strong> · ${productNumber + 1}/${PRODUCTS.length}`)}${arrowButton('nextProduct', t('Next product'), '›')}</div>
     <div class="choices">${setting('account', t('Start'))}${setting('score', t('Social score'))}${setting('effort', t('Progress'))}${setting('experience', t('Experience'))}${setting('soon', t('Fit now'))}${setting('later', t('Fit later'))}</div>
     <div class="choices two">${setting('rule', t('Price rule'))}${setting('access', t('Access'))}</div>
     ${button('livingCosts', extraCosts ? t('Living costs · High (+20%) · payment +10') : t('Living costs · Normal'))}
-    <div class="amounts">${amount(t('Start'), offer.start)}${amount(t('Payment'), '+' + offer.payment)}${amount(t('You pay'), offer.price)}${amount(t('Left over'), offer.end, offer.end < 0 ? '#ac3525' : '#087858')}</div>
+    <div class="amounts">${amount(t('Start'), offer.start)}${amount(t('Payment'), '+' + offer.payment)}${amount(t('You pay'), offer.price)}${amount(t('Left over'), offer.end, offer.end < 0)}</div>
     <small>${accessWords(product)} · ${resultWords(offer)}</small>
     <div class="split">${button('otherSide', sellerView ? t('Buyer view') : t('Seller view'))}${button('receipt', t('Why this price?'))}</div>
     <div class="note">${offerNote(product, offer)}</div>

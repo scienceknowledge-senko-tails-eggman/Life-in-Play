@@ -1,4 +1,4 @@
-// The World Atlas speaks every language: each text on the page, in the stories and on the map has a translation.
+// The World Atlas speaks every language, and its stories and the AI Guide lead to each other.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -6,12 +6,13 @@ import * as stories from '../site/atlas/atlas-stories.js';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const LANGUAGES = ['ar', 'es', 'fr', 'hi', 'pt', 'zh'];
-const SCRIPTS = ['atlas.js', 'atlas-format.js', 'atlas-journey.js', 'atlas-prices.js'];
+const SCRIPTS = ['atlas.js', 'atlas-card.js', 'atlas-format.js', 'atlas-journey.js', 'atlas-prices.js', 'atlas-tabs.js'];
 const page = read('site/atlas/atlas.html');
+const { layers } = JSON.parse(read('site/explore/ai-lessons.json'));
 const { figures, places } = JSON.parse(read('site/atlas/atlas-figures.json'));
 
-// Parts of a story that are names of pictures, colours, sources and examples, not texts.
-const NOT_TEXTS = new Set(['icons', 'colour', 'source', 'sources', 'scene']);
+// Parts of a story that are names of pictures, colours, sources, examples and guide parts, not texts.
+const NOT_TEXTS = new Set(['icons', 'colour', 'source', 'sources', 'scene', 'guide']);
 // Names that are the same in every language.
 const SAME_EVERYWHERE = new Set(['Life in Play', 'AP', 'Lead Stories', 'NOAA']);
 const CHARACTERS = { amp: '&', quot: '"', lt: '<', gt: '>', nbsp: ' ' };
@@ -54,16 +55,19 @@ function countryNames() {
 }
 
 export function everyText() {
-  return new Set([...storyTexts(), ...scriptTexts(), ...pageTexts(), ...countryNames(), 'App language']
+  return new Set([...storyTexts(), ...scriptTexts(), ...pageTexts(), ...countryNames()]
     .filter((words) => !SAME_EVERYWHERE.has(words)));
 }
 
 test('every text of the atlas has a translation, and no translation is left over', () => {
   const texts = [...everyText()].sort();
   for (const language of LANGUAGES) {
-    const catalog = JSON.parse(read(`prototype/i18n/atlas/${language}.json`));
-    assert.deepEqual(texts.filter((words) => !catalog[words]), [], `${language}: add these translations`);
-    assert.deepEqual(Object.keys(catalog).filter((words) => !texts.includes(words)), [], `${language}: remove these translations`);
+    const wordList = (folder) => JSON.parse(read(`prototype/i18n/${folder}${language}.json`));
+    const atlasWords = wordList('atlas/');
+    // The page also loads the words of every page and of the AI Guide.
+    const allWords = { ...wordList(''), ...wordList('ai/'), ...atlasWords };
+    assert.deepEqual(texts.filter((words) => !allWords[words]), [], `${language}: add these translations`);
+    assert.deepEqual(Object.keys(atlasWords).filter((words) => !texts.includes(words)), [], `${language}: remove these translations`);
   }
 });
 
@@ -83,4 +87,27 @@ test('every button of the atlas has something to do', () => {
   const used = [...(page + scripts).matchAll(/data-action="(\w+)"/g)].map(([, name]) => name);
   assert.ok(used.length > 15);
   for (const name of used) assert.match(scripts, new RegExp(`\\b${name}(?:,|:|\\(| \\})`), name);
+});
+
+test('each tab opens its own panel, and only the map is open at the start', () => {
+  const tabs = [...page.matchAll(/aria-controls="([\w-]+)" data-tab="(\w+)"/g)].map(([, panel, name]) => [name, panel]);
+  assert.deepEqual(tabs.map(([name]) => name), ['map', 'layers', 'compare', 'settings', 'steps', 'costs']);
+  for (const [name, panel] of tabs) {
+    assert.equal(panel, `panel-${name}`);
+    const [tag] = page.match(new RegExp(`<section[^>]* id="${panel}"[^>]*>`));
+    assert.match(tag, /role="tabpanel"/);
+    assert.equal(/ hidden/.test(tag), name !== 'map', name);
+  }
+});
+
+test('every AI story leads to a part of the AI Guide that exists', () => {
+  const guideParts = [...layers.map(({ id }) => `layers=${id}`), 'settings', 'steps', 'costs'];
+  const journeyScript = read('site/atlas/atlas-journey.js');
+  // Stories about money without AI have no part in the guide.
+  const aiStories = stories.JOURNEYS.filter(({ guide }) => guide);
+  assert.ok(aiStories.length > 15);
+  for (const { guide, short } of aiStories) {
+    assert.ok(guideParts.includes(guide), short);
+    assert.match(journeyScript, new RegExp(`'?${guide}'?: t\\(`), `${guide} has words for its link`);
+  }
 });

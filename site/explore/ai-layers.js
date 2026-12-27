@@ -2,11 +2,11 @@
  * Explore — AI Guide, tab 1: the 5 layers
  * What it does: Shows AI as five boxes on top of each other, and opens one box at a time.
  * Branch: main
- * Connects to: ./ai-guide.js, ./ai-lessons.json, ./ai-tools.json
+ * Connects to: ./ai-guide.js, ./ai-parts.js, ./ai-lessons.json, ./ai-tools.json
  */
 import { t } from './i18n.js';
 import { makeButton, makeElement, makePicture } from './page-parts.js';
-import { factList } from './ai-parts.js';
+import { factList, hasMapStory, mapLink } from './ai-parts.js';
 import { kitchenStory } from './ai-kitchen.js';
 
 function layerBox(layer, number, openCompare) {
@@ -28,6 +28,8 @@ function layerBox(layer, number, openCompare) {
   ]));
   const compareView = layer.id === 'brain' ? { view: 'brains' } : { view: 'tools', layer: layer.id };
   body.append(makeButton(t('Show all of them with prices'), () => openCompare(compareView), 'tool-button'));
+  const guidePart = 'layers=' + layer.id;
+  if (hasMapStory(guidePart)) body.append(mapLink(guidePart));
   box.append(title, body);
   return box;
 }
@@ -58,6 +60,15 @@ function familyTable(families) {
   frame.setAttribute('aria-label', t('Same company, different things'));
   frame.append(table);
   return frame;
+}
+
+/** Opens the box that a story on the world map points to. */
+export function openLayer(id) {
+  const box = document.querySelector(`.ai-layer[data-layer="${CSS.escape(id)}"]`);
+  if (!box) return;
+  box.open = true;
+  box.scrollIntoView({ block: 'center' });
+  box.querySelector('summary').focus({ preventScroll: true });
 }
 
 export function showLayers(panel, { lessons, facts, openCompare, openTab }) {

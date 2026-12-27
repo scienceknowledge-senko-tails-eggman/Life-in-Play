@@ -14,6 +14,9 @@ const WAITING_MARK = '&waiting=';
 
 export const EMPTY_SPACE = Object.freeze({ things: [], shown: [], active: null, view: 'one', home: true, nextId: 1 });
 
+// Pages that became part of another page. Old links, bookmarks and saved spaces still use these names.
+const MOVED_PAGES = { 'ai.html': { page: 'atlas.html', hash: '#layers' } };
+
 /** How many things fit side by side. */
 export function roomFor(width) {
   return width >= THIRD_THING_WIDTH ? 3 : 2;
@@ -29,7 +32,8 @@ export function cleanAddress(address, origin, pages) {
   if (url.origin !== origin) return null;
   let page = url.pathname.slice(1);
   if (!page || page.endsWith('/')) page += 'index.html';
-  return pages.has(page) ? page + url.search + url.hash : null;
+  const moved = Object.hasOwn(MOVED_PAGES, page) ? MOVED_PAGES[page] : { page, hash: '' };
+  return pages.has(moved.page) ? moved.page + url.search + (url.hash || moved.hash) : null;
 }
 
 /** Two addresses with the same key are the same thing. Every game counts as its own thing. */

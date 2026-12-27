@@ -9,12 +9,12 @@ import { localizedLink, t } from './i18n.js';
 
 const desktopMenu = { menu: 'File → Pip on Desktop' };
 const places = [
-  ['World Atlas', 'atlas', ['atlas', 'world', 'country', 'map']],
-  ['AI Guide', 'ai', ['ai', 'chatgpt', 'claude', 'gemini', 'robot']],
-  ['Explore', 'sessions', ['learn', 'study', 'quiz', 'book']],
-  ['Workshop', 'media', ['create', 'draw', 'art', 'make', 'code']],
-  ['Games', 'games', ['play', 'game', 'chess', 'bored']],
-  ['Room Hub', 'community', ['chat', 'talk', 'friend', 'room']],
+  ['World Atlas', 'atlas.html', ['atlas', 'world', 'country', 'map']],
+  ['AI Guide', 'atlas.html#layers', ['ai', 'chatgpt', 'claude', 'gemini', 'robot']],
+  ['Explore', 'sessions.html', ['learn', 'study', 'quiz', 'book']],
+  ['Workshop', 'media.html', ['create', 'draw', 'art', 'make', 'code']],
+  ['Games', 'games.html', ['play', 'game', 'chess', 'bored']],
+  ['Room Hub', 'community.html', ['chat', 'talk', 'friend', 'room']],
 ];
 
 function answer(message) {
@@ -37,9 +37,9 @@ function makeElement(tag, text = '') {
   return element;
 }
 
-function route(name, page) {
+function route(name, address) {
   const link = makeElement('a', name);
-  link.href = localizedLink('/' + page + '.html');
+  link.href = localizedLink('/' + address);
   return link;
 }
 

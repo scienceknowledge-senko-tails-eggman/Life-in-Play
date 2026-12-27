@@ -28,7 +28,7 @@ TOOLS = {
     "youtube.html": ("YouTube", "Watch lesson videos, open YouTube links, and share a private viewing room."),
     "music.html": ("Listening Room", "Play music and share it live with friends in a private room."),
     "media.html": ("Workshop", "Make a game, 3D book, whiteboard, animation, video, picture, music, or article in one place, alone or together."),
-    "ai.html": ("AI Guide", "See what each AI does and costs, what the settings mean, and how to start in small steps."),
+    "atlas.html": ("World Atlas & AI", "See how AI and money change lives on a world map, compare countries, and learn what each AI does and costs with the AI Guide."),
     "uploads.html": ("Languages & Religion", "Practice seven languages and explore the world religion library in one place."),
     "religion.html": ("Religion library", "Explore world religions and read passages in the scripture reader."),
     "themes.html": ("Theme Library", "Preview, save, and share personal themes for Life in Play."),
@@ -43,8 +43,6 @@ FEEDBACK = {"feedback.html": ("Feedback", "Read open feedback, report a bug, or 
 ACCOUNT = {"account.html": ("Account", "Save your profile and sign in from another device.")}
 ISLAND = {"island.html": ("Island", "Walk around a small 3D island, collect stars, and look inside the clubhouse.")}
 PUBLIC_PAGES = PRIMARY | TOOLS | ISLAND | FEEDBACK | ACCOUNT
-# The atlas has its own full-screen page, so the build adds only the look that everybody chose.
-ATLAS = {"atlas.html": ("World Atlas", "See where goods, money, people and power go around the world, with the sources.")}
 TOWN_SQUARE = {"index.html#town-square": ("Town Square", "Vote on changes, share ideas, see the roadmap, meet stewards, and run your own copy.")}
 
 # Every game is its own thing, so chess and Sudoku can be open at the same time.
@@ -64,12 +62,12 @@ WATCH_LANGUAGES = {
     "en": "English", "ar": "العربية", "es": "Español", "fr": "Français",
     "zh": "简体中文", "hi": "हिन्दी", "pt": "Português",
 }
-NAV_LABELS = PUBLIC_PAGES | ATLAS | TOWN_SQUARE | GAME_NAV_LINKS
+NAV_LABELS = PUBLIC_PAGES | TOWN_SQUARE | GAME_NAV_LINKS
 THINGS_FILE = json.loads((ROOT / "site" / "things.json").read_text(encoding="utf-8"))
 THINGS = THINGS_FILE["things"]
 TAGS = THINGS_FILE["tags"]
-# The big buttons on the home page already open the first two things: the World Atlas and the AI Guide.
-STAR_THINGS = THINGS[:2]
+# The big buttons on the home page already open the first thing: World Atlas & AI, at the map or at the AI Guide.
+STAR_THINGS = THINGS[:1]
 # Pages without their own menu entry use the picture and colour of the thing they belong to.
 PART_OF = {
     "index.html": "index.html#town-square",
@@ -223,7 +221,7 @@ def add_navigation(page, name, prefix):
     page = page.replace(f'<header class="{header_class}">',
                         f'{space_bar(name, prefix)}\n<header class="{header_class}" id="workspace-header">', 1)
     menu_items = [thing_link(thing, prefix, "nav-link", ' aria-current="page"' if thing["address"] == name else "") for thing in THINGS]
-    space_pages = sorted(PUBLIC_PAGES | ATLAS)
+    space_pages = sorted(PUBLIC_PAGES)
     rail = "\n".join((
         f'<aside class="playground-sidebar" id="workspace-sidebar" aria-label="Menu" data-pages="{" ".join(space_pages)}">',
         '<div class="mobile-sheet-handle" aria-hidden="true"></div>',
@@ -284,7 +282,7 @@ def add_discovery_files(destination):
     sitemap = f"{PUBLIC_SITE}sitemap.xml"
     (destination / "robots.txt").write_text(
         f"User-agent: *\nDisallow: /api/\nDisallow: /games/godot/editor/\nSitemap: {sitemap}\n", encoding="utf-8")
-    urls = "\n".join(f"  <url><loc>{PUBLIC_SITE}{route(name)}</loc></url>" for name in PUBLIC_PAGES | ATLAS)
+    urls = "\n".join(f"  <url><loc>{PUBLIC_SITE}{route(name)}</loc></url>" for name in PUBLIC_PAGES)
     (destination / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
@@ -354,7 +352,7 @@ def render_vercel(name):
     if name == "index.html":
         page = fill_home(page)
     experience = "home" if name == "index.html" else name.removesuffix(".html")
-    page = page.replace('<html lang="en">', f'<html lang="en" data-vercel data-experience="{experience}">')
+    page = page.replace('<html lang="en"', f'<html lang="en" data-vercel data-experience="{experience}"', 1)
     if name == "community.html":
         page = page.replace("Spoken audio can be captioned in English for people in the call.",
                             "If you share captions, your browser may process your speech while your microphone is on.")
@@ -366,8 +364,8 @@ def build():
     if destination.exists():
         shutil.rmtree(destination)
     destination.mkdir()
-    # The atlas has its own full-screen controls and a link back to the town square.
-    shutil.copy2(ROOT / "site" / "atlas" / "atlas.html", destination / "atlas.html")
+    # The old address of the AI Guide only leads to its new place.
+    shutil.copy2(find_source_file("ai.html"), destination / "ai.html")
     for name, source in list_top_level_assets().items():
         shutil.copy2(source, destination / name)
     for name in PUBLIC_PAGES:

@@ -35,12 +35,6 @@
   "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.": "建议传回了你的手机。做菜之前先读一读，人工智能也会出错。",
   "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.": "不小心看到了别人保存的私人食谱？关掉它，告诉应用的客服。别转发给别人。",
   "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs.": "客服听你说明情况，安全人员查明原因，开发人员修复问题。一个人也可以做其中好几项工作。",
-  "What each AI is, what it costs, and how to start. One small thing at a time.": "每个 AI 是什么、要多少钱、怎么开始。一次只做一件小事。",
-  "1. The 5 layers": "1. 五个层次",
-  "2. Compare": "2. 比较",
-  "3. Settings": "3. 设置",
-  "4. My steps": "4. 我的步骤",
-  "5. My costs": "5. 我的花费",
   "You are here: {plan}": "你在这里：{plan}",
   "Step {number} of {all}: {step}": "第 {number} 步，共 {all} 步：{step}",
   "{done} finished · {number} min left": "已完成 {done} 步 · 还剩 {number} 分钟",
@@ -507,5 +501,6 @@
   "This price cannot be checked automatically. Our last check by hand: {date}.": "这个价格无法自动核对。我们上次人工核对：{date}。",
   "⚠ This price may have changed. Look at the official page first.": "⚠ 这个价格可能已经改变。请先看官方页面。",
   "(checked by hand on {date})": "（{date}人工核对）",
-  "New versions and prices appear here by themselves. Last check: {date}.": "新版本和新价格会自动出现在这里。上次核对：{date}。"
+  "New versions and prices appear here by themselves. Last check: {date}.": "新版本和新价格会自动出现在这里。上次核对：{date}。",
+  "See it on the world map": "在世界地图上看看"
 }

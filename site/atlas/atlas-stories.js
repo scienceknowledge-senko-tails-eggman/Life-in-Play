@@ -2,7 +2,7 @@
  * World Atlas — Stories
  * What it does: Holds every text about topics, money news, journeys and products, in English.
  * Branch: main
- * Connects to: ./atlas.js, ./atlas-journey.js, ./atlas-prices.js, prototype/i18n/atlas/es.json, tests/atlas.test.mjs
+ * Connects to: ./atlas.js, ./atlas-journey.js, ./atlas-prices.js, ../explore/ai-parts.js, prototype/i18n/atlas/es.json, tests/atlas.test.mjs
  *
  * A changed or new text also needs its translation in all six files of prototype/i18n/atlas/.
  */
@@ -453,7 +453,10 @@ export const HEADLINES = [
   },
 ];
 
-/* How AI could reach people in different places. */
+/*
+ * How AI could reach people in different places. "guide" is the part of the AI Guide that explains the AI in the story,
+ * like "layers=place" or "settings". The guide also links back to the first story with its part.
+ */
 export const JOURNEYS = [
   {
     state: 'In use',
@@ -467,6 +470,7 @@ export const JOURNEYS = [
   {
     state: 'In use',
     topic: 'Faith & language',
+    guide: 'layers=app',
     from: 'India',
     short: 'Pilgrims at Maha Kumbh could ask an AI guide for help in 11 languages.',
     details: 'At the 2025 Hindu festival, visitors could speak to a digital guide. A similar service could explain local customs to visitors. Religious questions can stay with a trusted faith leader.',
@@ -484,6 +488,7 @@ export const JOURNEYS = [
   {
     state: 'In use',
     topic: 'Local laws',
+    guide: 'layers=app',
     from: 'France',
     to: 'Germany',
     short: 'EU rules require many chatbots to tell people they are talking to AI.',
@@ -493,6 +498,7 @@ export const JOURNEYS = [
   {
     state: 'Pilot',
     topic: 'School access',
+    guide: 'steps',
     from: 'Nigeria',
     short: 'Students in Edo tried AI tutoring with a teacher nearby.',
     details: 'A school can share equipment with students who have no laptop at home. This was a limited after-school study. Reaching rural schools also takes electricity, training and local language support.',
@@ -509,6 +515,7 @@ export const JOURNEYS = [
   {
     state: '2026',
     topic: 'Access gap',
+    guide: 'layers=place',
     short: 'About 2 billion people are still offline. AI access is a separate hurdle.',
     details: 'The ITU estimates 76% of people used the internet in 2026. Even with a connection, people may lack an affordable device, accessible software or a language they understand.',
     sources: ['itu'],
@@ -516,6 +523,7 @@ export const JOURNEYS = [
   {
     state: '2030 goal',
     topic: 'Regional links',
+    guide: 'layers=place',
     from: 'Senegal',
     to: 'Cameroon',
     short: 'West and Central Africa aim for affordable broadband for 90% of people.',
@@ -525,6 +533,7 @@ export const JOURNEYS = [
   {
     state: '2030 goal',
     topic: 'Worldwide',
+    guide: 'layers=place',
     short: 'The world aims for useful internet access by 2030. AI for all has no deadline.',
     details: 'Connection is one step. A person also needs skills, safety, relevant services and a way to ask for help. There is no reliable date when everyone will use AI first.',
     sources: ['goal'],
@@ -532,6 +541,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: '2028 · Work',
+    guide: 'layers=helper',
     from: 'Mexico',
     to: 'United States',
     short: 'By 2028, a small shop could use AI to sell across a language barrier.',
@@ -541,6 +551,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Billionaires',
+    guide: 'layers=helper',
     from: 'United States',
     to: 'Japan',
     short: 'A billionaire funds robots abroad. Who gets the savings?',
@@ -550,6 +561,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Middle income',
+    guide: 'layers=brain',
     from: 'Philippines',
     to: 'Bahrain',
     short: 'A worker moving to Bahrain uses AI to translate a job offer.',
@@ -559,6 +571,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Low income',
+    guide: 'layers=app',
     from: 'Bangladesh',
     to: 'India',
     short: 'A family shares a phone. A voice service helps them check a payment.',
@@ -568,6 +581,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Local culture',
+    guide: 'settings',
     from: 'Bahrain',
     to: 'Indonesia',
     short: 'A family asks for a service that respects their faith and language.',
@@ -577,6 +591,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Autism & ADHD',
+    guide: 'settings',
     from: 'Canada',
     to: 'United Kingdom',
     short: 'A student moves abroad with a simple checklist and quiet reminders.',
@@ -586,6 +601,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: '2035 · Services',
+    guide: 'layers=helper',
     from: 'Kenya',
     to: 'United Kingdom',
     short: 'By 2035, a nurse moving abroad could ask AI to prepare her paperwork.',
@@ -595,6 +611,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'War zones',
+    guide: 'layers=place',
     from: 'Sudan',
     to: 'Egypt',
     short: 'A displaced family loses internet access. A staffed aid desk still works.',
@@ -604,6 +621,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Remote villages',
+    guide: 'layers=place',
     from: 'Peru',
     to: 'Brazil',
     short: 'A solar-powered community centre shares offline AI lessons.',
@@ -613,6 +631,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Income & prices',
+    guide: 'costs',
     from: 'Australia',
     to: 'Marshall Islands',
     short: 'Could a basic payment grow when everyday costs stay high?',
@@ -622,6 +641,7 @@ export const JOURNEYS = [
   {
     state: 'What if',
     topic: 'Everyone',
+    guide: 'steps',
     short: 'Even by 2040, some people could still need cash, paper and local help.',
     details: '2040 is a thought experiment, 14 years after 2026. AI might be the first place many people go for work, education and public services. War, costs, language barriers or personal choice could keep others offline. No date guarantees access for everyone.',
     sources: [],

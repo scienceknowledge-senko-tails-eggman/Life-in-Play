@@ -1,11 +1,12 @@
 /*
  * Explore — AI Guide parts
- * What it does: Small pieces that every tab of the AI Guide uses: prices, dates, difficulty, layer labels and lists.
+ * What it does: Small pieces that every tab of the AI Guide uses: prices, dates, difficulty, layer labels, lists and links to the map.
  * Branch: main
- * Connects to: ./page-parts.js, ./ai-guide.js, ../shared/i18n.js
+ * Connects to: ./page-parts.js, ./ai-guide.js, ../atlas/atlas-stories.js, ../atlas/atlas-tabs.js, ../shared/i18n.js
  */
 import { appLanguage, t } from './i18n.js';
 import { makeElement, makePicture } from './page-parts.js';
+import { JOURNEYS } from './atlas-stories.js';
 
 // "nu-latn" keeps the digits 0 to 9 in every language, so prices look the same as on the official pages.
 const NUMBER_LOCALE = appLanguage === 'en' ? 'en-US' : `${appLanguage}-u-nu-latn`;
@@ -56,3 +57,16 @@ export function outsideLink(address, words) {
   link.rel = 'noopener noreferrer';
   return link;
 }
+
+/** A link to the story on the world map that shows this part of the guide in real life, like "layers=place" or "steps". */
+export function mapLink(guidePart) {
+  const story = JOURNEYS.find((journey) => journey.guide === guidePart);
+  const link = makeElement('a', undefined, 'ai-map-link');
+  link.href = '#map=' + guidePart.split('=').pop();
+  const words = makeElement('span');
+  words.append(makeElement('strong', t('See it on the world map')), makeElement('small', t(story.short)));
+  link.append(makePicture('🌍'), words);
+  return link;
+}
+
+export const hasMapStory = (guidePart) => JOURNEYS.some((journey) => journey.guide === guidePart);

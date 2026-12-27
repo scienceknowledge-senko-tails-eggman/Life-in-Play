@@ -12,7 +12,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 - Languages & Religion tabs (`uploads.html`). Both use `learning-games.js` (match, quiz, sentence building) and `learning-record.js` (progress saved only on the device).
   - Languages: `languages.js` (page), `language-activities.js` (games, letters, culture), `phrase-practice.js` (speak and write), `say-aloud.js` (voices), `language-practice.json` (words).
   - Religion: `religion.js` (page), `religion-activities.js` (shared ideas, festivals, quizzes), `religions.json` (traditions).
-- AI Guide (`ai.html`, `ai-guide.css`). `ai-guide.js` starts the page and its 5 tabs: `ai-layers.js`, `ai-compare.js`, `ai-settings.js`, `ai-steps.js`, `ai-costs.js`. `ai-facts.js` does the sums, `ai-record.js` saves on the device only, `ai-live.js` adds the automatic prices, and `ai-parts.js` has the shared pieces.
+- AI Guide (`ai-guide.css`), five tabs on the page [`site/atlas/atlas.html`](../atlas/AGENTS.md). `ai-guide.js` fills them: `ai-layers.js`, `ai-compare.js`, `ai-settings.js`, `ai-steps.js`, `ai-costs.js`. `ai-facts.js` does the sums, `ai-record.js` saves on the device only, `ai-live.js` adds the automatic prices, and `ai-parts.js` has the shared pieces. `ai.html` only brings old links to the new place.
   - Facts and prices: `ai-tools.json`. Lessons, settings and steps: `ai-lessons.json`. Words: `prototype/i18n/ai/`.
 
 ## Keep In Mind

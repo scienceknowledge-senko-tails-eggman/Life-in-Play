@@ -31,25 +31,25 @@ export function localizedLink(path) {
 }
 
 // A changed number makes browsers fetch the word lists again. boot-appearance.js uses the same one.
-const LIST_VERSION = '?v=translations-17';
+const LIST_VERSION = '?v=translations-18';
 const wordListAddress = (folder) => new URL('./i18n/' + folder + appLanguage + '.json' + LIST_VERSION, import.meta.url).href;
 
-// A big page can bring extra words, so other pages do not have to download them: <html data-more-words="ai/">.
+// A big page can bring extra words, so other pages do not have to download them: <html data-more-words="atlas/ ai/">.
 async function extraWords() {
-  const folder = document.documentElement.dataset.moreWords;
-  if (!folder) return {};
-  const response = await fetch(wordListAddress(folder)).catch(() => null);
-  return response?.ok ? response.json() : {};
+  const folders = (document.documentElement.dataset.moreWords || '').split(' ').filter(Boolean);
+  const lists = await Promise.all(folders.map(async (folder) => {
+    const response = await fetch(wordListAddress(folder)).catch(() => null);
+    return response?.ok ? response.json() : {};
+  }));
+  return Object.assign({}, ...lists);
 }
 
 let translations = {};
 if (appLanguage !== 'en') {
-  // Both lists download at the same time. A missing extra list never stops the main one.
+  // All lists download at the same time. A missing extra list never stops the main one.
   const extra = extraWords().catch(() => ({}));
   try {
-    // The World Atlas has its own, smaller word list: <html data-words="atlas/">.
-    const wordList = document.documentElement.dataset.words || '';
-    const href = wordListAddress(wordList);
+    const href = wordListAddress('');
     // boot-appearance.js has already started this download at the top of the page.
     const early = window.lcpcEarlyTranslation;
     const response = await (early?.address === href ? early.download : fetch(href));

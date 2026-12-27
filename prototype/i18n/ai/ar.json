@@ -35,12 +35,6 @@
   "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.": "يصل الاقتراح إلى هاتفك. اقرأه قبل الطبخ. قد يخطئ الذكاء الاصطناعي.",
   "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.": "هل ظهرت لك بالخطأ وصفة خاصة بشخص آخر؟ أغلقها وأخبر فريق الدعم في التطبيق. لا تشاركها.",
   "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs.": "يستمع إليك فريق الدعم، ويتحقق فريق الأمن مما حدث، ويصلح المطوّرون المشكلة. قد يتولى شخص واحد عدة مهام من هذه المهام.",
-  "What each AI is, what it costs, and how to start. One small thing at a time.": "ما هو كل ذكاء اصطناعي، وكم يكلّف، وكيف تبدأ. شيء صغير واحد في كل مرة.",
-  "1. The 5 layers": "1. الطبقات الخمس",
-  "2. Compare": "2. المقارنة",
-  "3. Settings": "3. الإعدادات",
-  "4. My steps": "4. خطواتي",
-  "5. My costs": "5. نفقاتي",
   "You are here: {plan}": "أنت هنا: {plan}",
   "Step {number} of {all}: {step}": "الخطوة {number} من {all}: {step}",
   "{done} finished · {number} min left": "اكتمل {done} · بقي {number} دقيقة",
@@ -507,5 +501,6 @@
   "This price cannot be checked automatically. Our last check by hand: {date}.": "لا يمكن فحص هذا السعر تلقائيًا. آخر فحص يدوي لنا: {date}.",
   "⚠ This price may have changed. Look at the official page first.": "⚠ ربما تغيّر هذا السعر. انظر إلى الصفحة الرسمية أولًا.",
   "(checked by hand on {date})": "(فُحص يدويًا في {date})",
-  "New versions and prices appear here by themselves. Last check: {date}.": "تظهر الإصدارات والأسعار الجديدة هنا وحدها. آخر فحص: {date}."
+  "New versions and prices appear here by themselves. Last check: {date}.": "تظهر الإصدارات والأسعار الجديدة هنا وحدها. آخر فحص: {date}.",
+  "See it on the world map": "شاهدها على خريطة العالم"
 }

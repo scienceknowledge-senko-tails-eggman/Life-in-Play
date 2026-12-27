@@ -7,7 +7,7 @@
 import { t } from './i18n.js';
 import { makeButton, makeElement, moveFocusTo } from './page-parts.js';
 import { findOverlaps, monthlyTotal, yearlyTotal } from './ai-facts.js';
-import { money } from './ai-parts.js';
+import { mapLink, money } from './ai-parts.js';
 
 const OTHER = 'other';
 
@@ -122,6 +122,7 @@ export function showCosts(panel, { facts, memory }) {
     makeElement('h2', t('What does AI cost me?')),
     makeElement('p', t('Add only what you pay for. This list stays on your device. Nobody else can see it.')),
     addForm(), overview, field(t('My limit for each month, in dollars'), limit),
+    mapLink('costs'),
   );
   showOverview();
 }
