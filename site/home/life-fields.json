@@ -1,10 +1,4 @@
-/*
- * Home — Work behind a school lunch
- * What it does: Connects each field to a lesson that people can explore and remake.
- * Branch: main
- * Connects to: ./life.js, ../explore/lessons.json
- */
-export const fields = [
+[
   {
     "name": "Food and farming",
     "story": "Without growers there are no tomatoes. Robots could tend the beds. You might still grow the variety your grandmother loved.",
@@ -59,4 +53,4 @@ export const fields = [
     "topic": "philosophy",
     "title": "Strong or weak?"
   }
-];
+]

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { fields } from '../site/home/life-fields.js';
+import fields from '../site/home/life-fields.json' with { type: 'json' };
 
 const lessons = JSON.parse(readFileSync('site/explore/lessons.json', 'utf8'));
 
