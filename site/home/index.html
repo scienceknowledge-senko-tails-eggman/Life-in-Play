@@ -19,6 +19,8 @@
   <script src="./homepage-customizer.js" type="module"></script>
   <script src="./life.js" type="module"></script>
   <script src="./things.js" type="module"></script>
+  <link rel="stylesheet" href="./home-deck.css">
+  <script src="./home-deck.js" type="module"></script>
   <link rel="stylesheet" href="./usage-meter.css">
   <script src="./usage-meter.js" type="module"></script>
 </head>
@@ -39,11 +41,29 @@
     </div>
   </header>
 
+  <nav class="home-deck" aria-label="Main" hidden>
+    <a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg><span>Start</span></a>
+    <a href="#all-things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All things</span></a>
+    <a href="#daily-life"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V11Q2 12 2 3 12 3 12 11M12 16Q12 6 22 6 22 16 12 16"/></svg><span>Daily life</span></a>
+    <a href="#votes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6 4 4 7-8M6 11H4l-2 6v4h20v-4l-2-6h-2M2 17h20"/></svg><span>Votes</span></a>
+    <a href="#plan-usage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg><span>Free plans</span></a>
+  </nav>
+
   <div class="space-panes" id="space-panes" hidden></div>
 
   <main class="shell" id="main" tabindex="-1">
     <div id="library">
-      <div class="homepage-controls-bar" id="homepage-controls-bar"></div>
+      <details class="home-options">
+        <summary><span>Edit main page</span> · <span>Account</span></summary>
+        <div class="homepage-controls-bar" id="homepage-controls-bar"></div>
+        <footer class="shell site-footer">
+          <span>Life in Play</span>
+          <a href="./#town-square">Town Square</a>
+          <a href="./island.html">Island</a>
+          <a href="./feedback.html">Feedback</a>
+          <a href="./account.html">Account</a>
+        </footer>
+      </details>
       <div id="homepage-preview-slot"></div>
 
       <section class="start" data-home-section="hero" aria-labelledby="library-title">
@@ -52,44 +72,47 @@
           <p>Open one thing, or two side by side. Everything you open keeps running.</p>
         </div>
         <a class="space-continue" id="space-continue" href="./" hidden><strong>Continue</strong><small></small></a>
+        <div id="open-work" hidden>
+          <h2>Open things</h2>
+          <div id="work-list"></div>
+        </div>
         <div class="start-choices">
           <div class="star-things">
+            <svg class="home-landscape" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="evening" x2="0" y2="1">
+                  <stop stop-color="#252257"/><stop offset=".53" stop-color="#685bad"/><stop offset="1" stop-color="#ffac81"/>
+                </linearGradient>
+                <linearGradient id="lake" x2="0" y2="1">
+                  <stop stop-color="#78dedb"/><stop offset="1" stop-color="#284c84"/>
+                </linearGradient>
+                <pattern id="stars" width="131" height="89" patternUnits="userSpaceOnUse">
+                  <circle cx="14" cy="21" r="1.7" fill="#ffe9aa"/><circle cx="86" cy="45" r="1" fill="#fff"/>
+                  <path d="M49 66v8m-4-4h8" stroke="#fff" opacity=".6"/>
+                </pattern>
+                <g id="pine"><path d="M0 0l-16 36h8l-15 31h46L8 36h8Z" fill="#15385b"/><path d="M0 0v67h23L8 36h8Z" fill="#102747"/></g>
+              </defs>
+              <path fill="url(#evening)" d="M0 0h1000v340H0z"/>
+              <path fill="url(#stars)" d="M0 0h1000v210H0z"/>
+              <circle cx="500" cy="178" r="106" fill="#ffd294" opacity=".12"/>
+              <circle cx="500" cy="178" r="78" fill="#ffdf9b"/>
+              <path fill="#7766a2" d="M0 160 100 76 275 192 342 133 470 220 657 120 730 157 905 74 1000 148V290H0Z"/>
+              <path fill="#3a507f" d="M0 190 86 122 320 212 369 189 516 245 694 162 821 203 1000 126V310H0Z"/>
+              <path fill="url(#lake)" d="M0 237H1000V340H0Z"/>
+              <path class="home-ripples" stroke="#ffe1aa" stroke-width="4" stroke-linecap="round" d="M453 246h93m-70 11h48m-58 12h54m-25 15h41m-68 18h47"/>
+              <path fill="#197879" d="M0 164Q168 184 437 252L318 268 412 284 0 340ZM1000 165Q819 160 577 250L707 270 600 281 1000 338Z"/>
+              <path fill="#123252" d="M0 226Q217 247 456 340H0ZM1000 224Q780 252 548 340H1000Z"/>
+              <use href="#pine" x="29" y="176"/><use href="#pine" x="76" y="196"/><use href="#pine" x="928" y="185"/><use href="#pine" x="973" y="160"/>
+              <g class="home-balloon" transform="translate(500 63)">
+                <path d="M-11 22l5 18h12l5-18" stroke="#ffdfad" stroke-width="2" fill="none"/>
+                <path d="M-12 26C-62-43 62-43 12 26Z" fill="#ff8664"/>
+                <path d="M-5 26C-24-43 24-43 5 26Z" fill="#fff0ae"/>
+                <rect x="-7" y="38" width="14" height="10" rx="3" fill="#ffbe65"/>
+              </g>
+            </svg>
+
             <a class="star-thing" href="./atlas.html" data-star-thing="atlas.html"><span><strong>World Atlas</strong><small>See where goods, money, people and power go around the world.</small></span></a>
             <a class="star-thing" href="./ai.html" data-star-thing="ai.html"><span><strong>AI Guide</strong><small>See what each AI does and costs, and start in small steps.</small></span></a>
-          </div>
-          <div class="life" id="life" hidden>
-            <h2>What keeps a school lunch on the table?</h2>
-            <p>Imagine every task could be done by AI or robots and everyone had enough to live on. Work could be a choice. What would you keep doing for joy? This is a possibility, not a prediction.</p>
-            <p>One meal, nine kinds of work. Pick one to see what breaks without it.</p>
-            <div class="life-controls">
-              <label><span class="life-label">Choose a field</span><select id="life-field"></select></label>
-              <button type="button" id="life-next">Next field</button>
-            </div>
-            <div aria-live="polite" aria-atomic="true">
-              <p id="life-story"></p>
-              <a class="life-lesson" id="life-lesson"><img alt="" width="72" height="54"><strong></strong></a>
-            </div>
-            <div class="life-controls">
-              <a id="life-atlas">Explore with World Atlas</a>
-              <a id="life-create">Make your own version</a>
-            </div>
-            <p>Compare two countries in the Atlas. How could a change in prices affect this lunch? Add your idea to the lesson.</p>
-            <details>
-              <summary>What already happens?</summary>
-              <p>FarmBot plants seeds. Volunteers still grow food together in London. AlphaGo beat a champion in the game of Go. People still meet at clubs to play with friends.</p>
-              <div class="life-sources" data-i18n-skip>
-                <a href="https://software.farm.bot/v12/FarmBot-Software/how-to-guides/plant-your-first-garden">FarmBot</a>
-                <a href="https://www.walthamforest.gov.uk/health-and-wellbeing/support-and-community-services-your-area/our-pastures-community-garden">Our Pastures</a>
-                <a href="https://deepmind.google/research/alphago/">AlphaGo</a>
-                <a href="https://www.britgo.org/play.html">British Go Association</a>
-              </div>
-            </details>
-            <details>
-              <summary>Can a beginner catch up?</summary>
-              <p>AI can explain a first step in your language. Starting is easier for some. Others lack access, interest or time to keep going. Age, culture, physical abilities and how you think can change what helps and how fast you learn.</p>
-              <p>An experienced baker might question an AI timer because the dough still feels dense. That clue tells them when to wait and when to ask a better question. A beginner can catch up or go further with practice and feedback. Two loaves can taste alike even when only one baker knows why the dough rose.</p>
-              <p>Either can fall behind by ignoring a useful tool or trusting it blindly. Tell AI the room is cold. Ask how that affects dough. Test a small batch and judge the result yourself.</p>
-            </details>
           </div>
         </div>
         <details class="life-pairs">
@@ -102,8 +125,49 @@
 
       <section class="homepage-shortcuts-section" id="homepage-shortcuts" data-home-section="shortcuts" aria-label="Your note" hidden></section>
 
+      <div class="life" id="life" hidden>
+        <h2>What keeps a school lunch on the table?</h2>
+        <p>Imagine every task could be done by AI or robots and everyone had enough to live on. Work could be a choice. What would you keep doing for joy? This is a possibility, not a prediction.</p>
+        <p>One meal, nine kinds of work. Pick one to see what breaks without it.</p>
+        <div class="life-controls">
+          <label><span class="life-label">Choose a field</span><select id="life-field"></select></label>
+          <button type="button" id="life-next">Next field</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="life-story"></p>
+          <a class="life-lesson" id="life-lesson"><img alt="" width="72" height="54"><strong></strong></a>
+        </div>
+        <div class="life-controls">
+          <a id="life-atlas">Explore with World Atlas</a>
+          <a id="life-create">Make your own version</a>
+        </div>
+        <p>Compare two countries in the Atlas. How could a change in prices affect this lunch? Add your idea to the lesson.</p>
+        <details>
+          <summary>What already happens?</summary>
+          <p>FarmBot plants seeds. Volunteers still grow food together in London. AlphaGo beat a champion in the game of Go. People still meet at clubs to play with friends.</p>
+          <div class="life-sources" data-i18n-skip>
+            <a href="https://software.farm.bot/v12/FarmBot-Software/how-to-guides/plant-your-first-garden">FarmBot</a>
+            <a href="https://www.walthamforest.gov.uk/health-and-wellbeing/support-and-community-services-your-area/our-pastures-community-garden">Our Pastures</a>
+            <a href="https://deepmind.google/research/alphago/">AlphaGo</a>
+            <a href="https://www.britgo.org/play.html">British Go Association</a>
+          </div>
+        </details>
+        <details>
+          <summary>Can a beginner catch up?</summary>
+          <p>AI can explain a first step in your language. Starting is easier for some. Others lack access, interest or time to keep going. Age, culture, physical abilities and how you think can change what helps and how fast you learn.</p>
+          <p>An experienced baker might question an AI timer because the dough still feels dense. That clue tells them when to wait and when to ask a better question. A beginner can catch up or go further with practice and feedback. Two loaves can taste alike even when only one baker knows why the dough rose.</p>
+          <p>Either can fall behind by ignoring a useful tool or trusting it blindly. Tell AI the room is cold. Ask how that affects dough. Test a small batch and judge the result yourself.</p>
+        </details>
+      </div>
       <section class="things" data-home-section="destinations" aria-labelledby="things-title">
-        <h2 id="things-title">All things</h2>
+        <div class="things-heading">
+          <h2 id="things-title">All things</h2>
+          <div id="things-pages" hidden>
+            <button type="button" aria-label="Previous" aria-controls="things-wall">‹</button>
+            <bdi aria-live="polite"></bdi>
+            <button type="button" aria-label="Next" aria-controls="things-wall">›</button>
+          </div>
+        </div>
         <div class="things-tags" role="group" aria-label="Show">
           <button type="button" class="chip" data-tag="" aria-pressed="true">All</button>
           <!-- Tags -->
@@ -153,21 +217,14 @@
           <ul class="town-square-links">
             <li><a href="https://github.com/scienceknowledge-senko-tails-eggman/Life-in-Play/deployments" target="_blank" rel="noopener noreferrer">Every deployment</a> to Vercel, with its status.</li>
             <li><a href="https://github.com/scienceknowledge-senko-tails-eggman/Life-in-Play/actions" target="_blank" rel="noopener noreferrer">Every automatic check and build</a> on GitHub.</li>
-            <li><a href="#plan-usage">The free plan usage meter</a> at the bottom of this page.</li>
+            <li><a href="#plan-usage">The free plan usage meter</a>.</li>
           </ul>
         </div>
       </section>
     </div>
   </main>
 
-  <aside class="shell usage-meter" id="plan-usage" aria-label="Free plan usage" data-usage-meter></aside>
+  <aside class="shell usage-meter" id="plan-usage" aria-label="Free plan usage" data-usage-meter><p>Loading…</p></aside>
 
-  <footer class="shell site-footer">
-    <span>Life in Play</span>
-    <a href="./#town-square">Town Square</a>
-    <a href="./island.html">Island</a>
-    <a href="./feedback.html">Feedback</a>
-    <a href="./account.html">Account</a>
-  </footer>
 </body>
 </html>

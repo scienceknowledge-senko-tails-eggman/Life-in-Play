@@ -104,6 +104,13 @@ export function fitRoom(space, room) {
   return { ...space, shown: inOpenOrder(space, [space.active, ...others]) };
 }
 
+// Pick exactly two open activities without closing the rest or changing their order.
+export function showPair(space, id) {
+  const shown = inOpenOrder(space, [space.active, id]);
+  if (shown.length !== 2) return space;
+  return { ...space, shown, active: id, view: 'beside', home: false };
+}
+
 export function goHome(space) {
   return { ...space, home: true };
 }

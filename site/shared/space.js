@@ -10,7 +10,7 @@ import { inSpace, SHOWN_CHANGED } from './pane.js';
 import { showPlace } from './presence.js';
 import {
   changeView, cleanAddress, closeThing, EMPTY_SPACE, fitRoom, goHome, isShown, linkTo, MAX_OPEN,
-  openThing, readHash, roomFor, showThing, spaceHash, thingKey,
+  openThing, readHash, roomFor, showPair, showThing, spaceHash, thingKey,
 } from './space-state.js';
 
 // workspace.js opens the list of things when it hears this.
@@ -119,6 +119,11 @@ function followLink(event, page) {
   if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
   const address = clean(link.href);
   if (!address || address.includes('#open=')) return;
+  if (address === 'index.html#plan-usage' && page === 'index.html' && link.ownerDocument !== document) {
+    event.preventDefault();
+    location.hash = 'plan-usage';
+    return;
+  }
   if (address === 'index.html') {
     event.preventDefault();
     change(goHome(space));
@@ -227,19 +232,56 @@ function connectDivider() {
 
 /* ---------- Drawing ---------- */
 
+// These controls use the existing frames. Opening their URLs again could reset a lesson or draft.
+function drawOpenWork() {
+  const list = document.getElementById('work-list');
+  if (!list) return;
+  list.parentElement.hidden = !space.things.length;
+  const active = space.things.find(thing => thing.id === space.active);
+  list.replaceChildren();
+  for (const thing of space.things) {
+    const row = document.createElement('div');
+    row.className = 'work-item';
+    row.toggleAttribute('data-last', thing.id === space.active);
+    const resume = makeButton(t('Show only {thing}', { thing: nameOf(thing) }), 'work-resume', () => {
+      change(showThing({ ...space, view: 'one' }, thing.id, roomFor(innerWidth)));
+      frames.get(thing.id).frame.focus();
+    });
+    resume.append(...nameParts(thing));
+    row.append(resume);
+    if (active === thing) {
+      const last = document.createElement('small');
+      last.textContent = t('Continue');
+      row.append(last);
+    } else if (active) {
+      const beside = makeButton(t('Side by side'), 'work-beside', () => {
+        change(showPair(space, thing.id));
+        frames.get(thing.id).frame.focus();
+      });
+      beside.textContent = t('Side by side');
+      beside.setAttribute('aria-label', nameOf(thing) + ' · ' + t('Side by side') + ' · ' + nameOf(active));
+      row.append(beside);
+    }
+    row.append(closeButton(thing, 'space-tab-close'));
+    list.append(row);
+  }
+}
+
 function drawTabs() {
+  drawOpenWork();
   tabs.replaceChildren(...space.things.map(thing => {
     const tab = document.createElement('div');
     tab.className = 'space-tab';
     const shown = isShown(space, thing.id);
     tab.toggleAttribute('data-shown', shown);
+    tab.toggleAttribute('data-current', thing.id === space.active);
     const button = makeButton(nameOf(thing), 'space-tab-name', () => change(showThing(space, thing.id, roomFor(innerWidth))));
     button.setAttribute('aria-pressed', String(shown));
     button.append(...nameParts(thing));
     tab.append(button, closeButton(thing, 'space-tab-close'));
     return tab;
   }));
-  tabs.querySelector('[data-shown]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  tabs.querySelector('[data-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 function drawPane(thing, place) {
@@ -298,6 +340,7 @@ function change(next, { addStep = true } = {}) {
   const hash = spaceHash(space);
   if (addStep && hash !== location.hash && (hash || location.hash.startsWith('#open='))) {
     history.pushState(null, '', hash || location.pathname + location.search);
+    if (!hash) window.dispatchEvent(new Event('space-home'));
   }
 }
 
@@ -404,12 +447,12 @@ function startSpace() {
   homeLink.addEventListener('click', event => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
-    change(goHome(space));
-    window.scrollTo(0, 0);
+    if (space.home) location.hash = 'start';
+    else change(goHome(space));
   });
   document.addEventListener('click', event => followLink(event, 'index.html'));
   window.addEventListener('popstate', applyHash);
-  window.addEventListener('hashchange', () => { if (readHash(location.hash)) applyHash(); });
+  window.addEventListener('hashchange', () => { if (readHash(location.hash) || !space.home) applyHash(); });
   window.addEventListener('resize', () => {
     const fitted = fitRoom(space, roomFor(innerWidth));
     if (fitted !== space) change(fitted, { addStep: false });
