@@ -14,11 +14,13 @@ import {
 
 const catalogue = JSON.parse(readFileSync('site/things.json', 'utf8'));
 const KEYS = catalogue.things.map(thing => thing.address);
-const PAGES = new Set(KEYS.map(address => address.split('#')[0]).concat('books.html'));
+// Like the build: every tab of Daily life is a page that belongs to one thing.
+const PARTS = Object.fromEntries(catalogue.things.flatMap(thing => (thing.tabs || []).map(tab => [tab.address.split('#')[0], thing.address])));
+const PAGES = new Set(KEYS.map(address => address.split('#')[0]).concat('books.html', Object.keys(PARTS)));
 const ORIGIN = 'https://example.test';
 
 function open(space, address, options, room = 2) {
-  return openThing(space, { address, key: thingKey(address, KEYS) }, room, options).space;
+  return openThing(space, { address, key: thingKey(address, KEYS, PARTS) }, room, options).space;
 }
 
 test('One thing at a time: the last one waits and nothing closes', () => {
@@ -152,9 +154,20 @@ test('the five Home shortcuts are local and keep the votes and usage links', () 
   const home = readFileSync('site/home/index.html', 'utf8');
   const deck = home.split('<nav class="home-deck"')[1].split('</nav>')[0];
   // Match the local destinations of the navigation links in reading order.
-  const links = [...deck.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(links, ['start', 'all-things', 'daily-life', 'votes', 'plan-usage']);
-  for (const name of links) assert.equal(readHash('#' + name), null);
+  const links = [...deck.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, ['#start', '#all-things', './life.html', '#votes', '#plan-usage']);
+  for (const name of ['start', 'all-things', 'votes', 'plan-usage']) assert.equal(readHash('#' + name), null);
+});
+
+test('The pages of Daily life are one thing, and two of them can still be side by side', () => {
+  for (const address of ['sessions.html#lesson-math', 'study.html#books', 'media.html#make']) {
+    assert.equal(thingKey(address, KEYS, PARTS), 'life.html');
+  }
+  const day = open(EMPTY_SPACE, 'life.html');
+  assert.equal(open(day, 'study.html#notes').things.length, 1, 'an ordinary link goes back to the open thing');
+  const pair = open(day, 'study.html#notes', { beside: true });
+  assert.equal(pair.shown.length, 2);
+  assert.equal(open(pair, 'study.html#books', { beside: true }).things.length, 2, 'the same page never opens twice');
 });
 
 test('Turning off Side by side in the picker keeps the other activities open', () => {

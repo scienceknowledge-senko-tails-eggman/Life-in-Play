@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Life in Play · Daily life</title>
+  <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="./accessibility.css">
+  <link rel="stylesheet" href="./language-tools.css">
+  <link rel="stylesheet" href="./posts.css">
+  <link rel="stylesheet" href="./life.css">
+  <script src="./accessibility.js" defer></script>
+  <script src="./life-tabs.js" type="module"></script>
+  <script src="./life.js" type="module"></script>
+  <script src="./life-lunch.js" type="module"></script>
+</head>
+<body>
+  <a href="#life-main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="./" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Life in Play</a>
+      <nav aria-label="Main"><a class="nav-link" href="./">Home</a></nav>
+      <details class="preferences">
+        <summary><span class="settings-icon" aria-hidden="true"></span>Accessibility</summary>
+        <div class="preferences-panel">
+          <label><input type="checkbox" data-accessibility="large-text"> Larger text</label>
+          <label><input type="checkbox" data-accessibility="high-contrast"> High contrast</label>
+        </div>
+      </details>
+    </div>
+  </header>
+
+
+  <main class="shell life-main" id="life-main" tabindex="-1">
+    <!-- Daily life tabs -->
+    <header class="life-head">
+      <h1>Daily life</h1>
+      <p>Try it on the screen. Then try it for real. What you do changes your home here.</p>
+    </header>
+
+    <div id="day" hidden>
+      <section class="life-today" aria-labelledby="today-title">
+        <div id="today-picture"></div>
+        <div aria-live="polite">
+          <h2 id="today-title">Today</h2>
+          <p class="today-name" id="today-name"></p>
+          <p id="today-need"></p>
+        </div>
+        <div class="life-buttons">
+          <a class="game-button is-main" id="today-screen">🎮 Try it on screen</a>
+          <a class="game-button" id="today-real"></a>
+          <button type="button" class="game-button" id="today-other">↻ Something else</button>
+        </div>
+      </section>
+
+      <div class="life-home-title">
+        <h2 id="home-title">My home</h2>
+        <p id="home-count"></p>
+      </div>
+      <div class="life-home" id="home" role="group" aria-labelledby="home-title">
+        <div class="life-sky" aria-hidden="true"><i></i></div>
+        <div class="life-roof" aria-hidden="true"></div>
+        <section class="life-room" data-room="quiet" aria-labelledby="room-quiet">
+          <h3 id="room-quiet">Quiet room</h3>
+          <div class="life-objects"></div>
+        </section>
+        <section class="life-room" data-room="living" aria-labelledby="room-living">
+          <h3 id="room-living">Living room</h3>
+          <div class="life-objects"></div>
+        </section>
+        <section class="life-room" data-room="kitchen" aria-labelledby="room-kitchen">
+          <h3 id="room-kitchen">Kitchen</h3>
+          <div class="life-objects"></div>
+        </section>
+        <section class="life-room" data-room="garden" aria-labelledby="room-garden">
+          <h3 id="room-garden">Garden</h3>
+          <div class="life-objects"></div>
+        </section>
+      </div>
+      <p class="life-note">Your results stay on this device. Nobody else can see them.</p>
+    </div>
+
+    <details class="life" id="life" hidden>
+      <summary>What keeps a school lunch on the table?</summary>
+      <p>Imagine every task could be done by AI or robots and everyone had enough to live on. Work could be a choice. What would you keep doing for joy? This is a possibility, not a prediction.</p>
+      <p>One meal, nine kinds of work. Pick one to see what breaks without it.</p>
+      <div class="life-controls">
+        <label><span class="life-label">Choose a field</span><select id="life-field"></select></label>
+        <button type="button" id="life-next">Next field</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="life-story"></p>
+        <a class="life-lesson" id="life-lesson"><img alt="" width="72" height="54"><strong></strong></a>
+      </div>
+      <div class="life-controls">
+        <a href="./atlas.html">Explore with World Atlas</a>
+        <a id="life-create">Make your own version</a>
+      </div>
+      <p>Compare two countries in the Atlas. How could a change in prices affect this lunch? Add your idea to the lesson.</p>
+      <details>
+        <summary>What already happens?</summary>
+        <p>FarmBot plants seeds. Volunteers still grow food together in London. AlphaGo beat a champion in the game of Go. People still meet at clubs to play with friends.</p>
+        <div class="life-sources" data-i18n-skip>
+          <a href="https://software.farm.bot/v12/FarmBot-Software/how-to-guides/plant-your-first-garden">FarmBot</a>
+          <a href="https://www.walthamforest.gov.uk/health-and-wellbeing/support-and-community-services-your-area/our-pastures-community-garden">Our Pastures</a>
+          <a href="https://deepmind.google/research/alphago/">AlphaGo</a>
+          <a href="https://www.britgo.org/play.html">British Go Association</a>
+        </div>
+      </details>
+      <details>
+        <summary>Can a beginner catch up?</summary>
+        <p>AI can explain a first step in your language. Starting is easier for some. Others lack access, interest or time to keep going. Age, culture, physical abilities and how you think can change what helps and how fast you learn.</p>
+        <p>An experienced baker might question an AI timer because the dough still feels dense. That clue tells them when to wait and when to ask a better question. A beginner can catch up or go further with practice and feedback. Two loaves can taste alike even when only one baker knows why the dough rose.</p>
+        <p>Either can fall behind by ignoring a useful tool or trusting it blindly. Tell AI the room is cold. Ask how that affects dough. Test a small batch and judge the result yourself.</p>
+      </details>
+    </details>
+  </main>
+</body>
+</html>

@@ -55,6 +55,15 @@ class WorkspaceNavigationTests(unittest.TestCase):
                 self.assertIn(thing["address"].split("#")[0], places[thing["folder"]]["pages"] + ["games/godot/index.html"])
                 self.assertIn(thing["folder"], places)
 
+    def test_every_daily_life_page_has_the_same_tabs(self):
+        tabs = next(thing["tabs"] for thing in build_hosted_assets.THINGS if thing["address"] == "life.html")
+        for name in {tab["address"].split("#")[0] for tab in tabs}:
+            with self.subTest(page=name):
+                row = build_hosted_assets.render_vercel(name).split('class="learn-hub-tabs life-tabs"')[1].split("</nav>")[0]
+                for tab in tabs:
+                    self.assertIn(f'href="./{tab["address"]}"', row)
+                    self.assertIn(f"<span>{tab['name']}</span>", row)
+
     def test_pages_opened_alone_lead_back_into_the_space(self):
         page = build_hosted_assets.render_vercel("music.html")
         bar = page.split('<div class="workspace-bar">')[1].split('<header')[0]

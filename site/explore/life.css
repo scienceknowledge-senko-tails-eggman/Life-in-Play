@@ -1,0 +1,145 @@
+/*
+ * Daily life
+ * What it does: Styles the shared row of tabs, the task of today, the small home and the task for real on a topic page.
+ * Branch: main
+ * Connects to: ./life.html, ./life-tabs.js, ./life-objects.js, ./real-task.js, ../shared/game-look.css
+ */
+
+/* ---------- The tabs on every Daily life page ---------- */
+/* The same width on all four pages, so the tabs never jump when people switch. */
+main.shell:has(> .life-tabs) { width: min(1240px, 100% - 20px); max-width: none; }
+.learn-hub-tabs.life-tabs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.life-tabs .learn-hub-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 46px; padding: 8px 16px; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.life-tabs .learn-hub-tab[aria-current] { border-color: var(--theme-accent); background: var(--theme-accent); color: var(--theme-accent-ink); }
+.life-tabs .learn-hub-tab:hover:not([aria-current]) { border-color: var(--theme-accent); background: var(--theme-tint); }
+
+/* ---------- Today ---------- */
+.life-head h1 { margin: 0; font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.1; }
+.life-head p { max-width: none; margin: 6px 0 18px; font-size: 1.08rem; }
+#day[hidden], .life[hidden] { display: none; }
+.life-today { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; padding: 16px 20px; border: 3px solid var(--theme-accent); border-radius: 22px; background: var(--theme-surface); color: var(--theme-surface-ink); }
+.life-today h2 { margin: 0; font-size: 1rem; }
+.life-today p { margin: 2px 0; color: inherit; }
+main .life-today .today-name { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 750; line-height: 1.2; }
+/* The drawings have dark lines, so they stand on a light tile in every theme. */
+:is(#today-picture, .real-task-head) .life-picture { box-sizing: border-box; padding: 12px; border-radius: 18px; background: #f3f0ff; }
+#today-picture .life-picture { width: clamp(84px, 11vw, 128px); }
+.life-buttons { display: grid; gap: 9px; min-width: 210px; }
+:is(.life-buttons, .real-task-buttons) .game-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; text-align: center; }
+
+/* ---------- The home ---------- */
+.life-home-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; margin: 26px 0 10px; }
+.life-home-title :is(h2, p) { margin: 0; }
+.life-home-title h2 { font-size: 1.45rem; }
+.life-home { --sky: linear-gradient(#8fd6ff, #dff4ff 62%); --window: #dff2ff; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .8fr); grid-template-areas: "roof roof sky" "quiet living garden" "kitchen kitchen garden"; padding: 14px 14px 0; border-radius: 26px; background: var(--sky); overflow: hidden; }
+.life-home[data-time="morning"] { --sky: linear-gradient(#ffd3b0, #fff0d8 62%); }
+.life-home[data-time="evening"] { --sky: linear-gradient(#7a5bb5, #ffb08a 66%); }
+.life-home[data-time="night"] { --sky: linear-gradient(#17163f, #3b3f86 70%); }
+.life-sky { grid-area: sky; min-height: 96px; }
+.life-sky i { position: absolute; inset-block-start: 20px; inset-inline-end: 12%; width: 62px; height: 62px; border-radius: 50%; background: #ffd34d; box-shadow: 0 0 0 12px #ffd34d44; }
+[data-time="night"] .life-sky i { background: #f5f3ff; box-shadow: 0 0 0 10px #f5f3ff22; }
+.life-roof { grid-area: roof; min-height: 96px; margin-inline: -4px; background: #7a4bff; clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
+.life-room { min-width: 0; padding: 12px; border: 4px solid #4a2f6b; background: var(--wall); color: #1d1540; }
+.life-room h3 { margin: 0 0 8px; font-size: 1.02rem; color: inherit; }
+.life-room[data-room="quiet"] { grid-area: quiet; --wall: #e6e0ff; }
+.life-room[data-room="living"] { grid-area: living; --wall: #ffe9cf; border-inline-start-width: 0; }
+.life-room[data-room="kitchen"] { grid-area: kitchen; --wall: #d9f3ec; border-block-start-width: 0; border-block-end-width: 8px; }
+.life-room[data-room="garden"] { grid-area: garden; align-self: end; border: 0; border-block-start: 14px solid #5fc16b; --wall: #9be08f; }
+.life-objects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+[data-room="kitchen"] .life-objects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.life-object { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 6px; border: 3px solid transparent; border-radius: 16px; background: #ffffffb8; color: #1d1540; text-align: center; text-decoration: none; line-height: 1.2; overflow-wrap: anywhere; }
+.life-object:is(:hover, :focus-visible) { border-color: #1d1540; background: #fff; }
+.life-object[data-planned] { border: 3px dashed #7a4bff; background: #fff; }
+.life-object .life-picture { width: min(100%, 92px); }
+.life-object :is(strong, small) { display: block; }
+.life-object strong { font-size: .97rem; }
+.life-object small { margin-block-start: 3px; font-size: .86rem; }
+.life-note { margin: 10px 0 22px; font-size: .95rem; }
+
+/* An object sleeps in grey until people tried it for real. Then "grows" follows their result. */
+.life-picture { display: block; aspect-ratio: 1; }
+.life-picture svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.life-picture[data-asleep] svg { filter: grayscale(1); opacity: .62; }
+.life-picture .grows { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s ease-out, opacity .5s; }
+.life-picture .is-tall { transform: scaleY(calc(.18 + .82 * var(--result))); }
+.life-picture .is-wide { transform: scaleX(calc(.12 + .88 * var(--result))); }
+.life-picture .is-lifted { transform: translateY(calc(24px * (1 - var(--result)))); }
+.life-picture .is-moving { transform: translateX(calc(-44px * var(--result))); }
+.life-picture .is-bright { opacity: calc(.12 + .88 * var(--result)); }
+.life-picture .is-tipping { transform-origin: 50% 0; transform: rotate(calc(-12deg + 24deg * var(--result))); }
+
+/* ---------- The task for real, on a topic page ---------- */
+.real-task { margin: 1rem 0; padding: clamp(1rem, 3vw, 1.6rem); border: 3px solid var(--theme-accent); border-radius: 22px; background: var(--theme-surface); color: var(--theme-surface-ink); scroll-margin-block-start: 90px; }
+.real-task :is(p, h2, h3) { margin: 0; color: inherit; }
+.real-task-head { display: flex; align-items: center; gap: 18px; }
+.real-task-head .life-picture { flex: none; width: clamp(96px, 16vw, 150px); }
+.real-task-head h2 { margin-block: 8px 10px; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.15; }
+.real-task-kind { font-weight: 650; }
+.real-task-steps { display: grid; gap: 10px; margin: 18px 0; padding: 0; list-style: none; counter-reset: step; }
+.real-task-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; font-size: 1.08rem; line-height: 1.45; counter-increment: step; }
+.real-task-steps li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--theme-tint); font-weight: 750; }
+.real-task-form { display: grid; gap: 14px; padding-block-start: 16px; border-block-start: 2px solid var(--line); }
+.real-task-form label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 14px; font-weight: 650; }
+.real-task-form output { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.real-task-form input { grid-column: 1 / -1; width: 100%; min-height: 34px; margin: 0; accent-color: var(--theme-accent); }
+.real-task-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.real-task-status:empty { display: none; }
+.real-task-outcome { display: grid; gap: 10px; margin-block-start: 16px; padding: 16px; border-radius: 16px; background: var(--theme-tint); }
+.real-task-outcome[hidden] { display: none; }
+.real-task-outcome p { max-width: 68ch; line-height: 1.55; }
+
+/* ---------- One school lunch: one field at a time, with room for longer labels and larger text ---------- */
+.life { min-width: 0; padding: 16px; background: var(--theme-surface); color: var(--theme-surface-ink); border: 2px solid var(--line); border-radius: 14px; }
+.life p { color: inherit; line-height: 1.5; margin: 8px 0; }
+.life-controls, .life-sources { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+.life-controls label { flex: 1 1 12rem; min-width: 0; }
+.life-label { display: block; margin-bottom: 4px; font-weight: 600; }
+.life-controls :is(select, button, a) { box-sizing: border-box; min-height: 44px; padding: 10px; font: inherit; font-weight: 600; color: inherit; border: 1px solid var(--line); background: var(--theme-tint); border-radius: 10px; }
+.life-controls select { width: 100%; }
+.life-controls :is(button, select), .life summary { cursor: pointer; }
+.life-lesson { display: flex; align-items: center; gap: 12px; color: inherit; margin: 10px 0; }
+.life-lesson img { border-radius: 8px; object-fit: cover; }
+.life-sources a { color: inherit; padding-block: 8px; }
+.life summary { padding-block: 12px; font-weight: 650; }
+.life details { border-top: 1px solid var(--line); margin-top: 6px; }
+.life > summary { font-size: 1.15rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .life-home { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "roof roof" "quiet living" "kitchen kitchen" "garden garden"; }
+  .life-sky { grid-area: roof; }
+  .life-room[data-room="garden"] { margin-inline: -14px; padding-inline: 26px; }
+  .life-today { grid-template-columns: auto minmax(0, 1fr); }
+  .life-buttons { grid-column: 1 / -1; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+}
+@media (max-width: 699px) {
+  .learn-hub-tabs.life-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .life-tabs .learn-hub-tab { flex-direction: column; gap: 2px; padding: 6px 3px; font-size: .88rem; text-align: center; overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) {
+  .life-home { grid-template-columns: minmax(0, 1fr); grid-template-areas: "roof" "quiet" "living" "kitchen" "garden"; }
+  .life-room[data-room="living"] { border-inline-start-width: 4px; border-block-width: 0 4px; }
+  [data-room="kitchen"] .life-objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .life-today { padding: 14px; gap: 10px 14px; }
+}
+@media (max-width: 319px) {
+  .learn-hub-tabs.life-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.life-today, .real-task-head) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .life-objects, [data-room="kitchen"] .life-objects { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Comfort settings ---------- */
+[data-high-contrast] :is(.life-today, .real-task, .life-object, .life-tabs .learn-hub-tab, .real-task-outcome) { border: 2px solid #111; background: #fff; color: #111; }
+[data-high-contrast] .life-tabs .learn-hub-tab[aria-current] { background: #111; color: #fff; }
+[data-high-contrast] main.shell:has(> .life-tabs) { padding-block-start: 20px; }
+[data-high-contrast] .life-room { --wall: #fff; border-color: #111; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion], [data-site-motion="off"]) {
+    & .life-object { transition: transform .16s; }
+    & .life-object:is(:hover, :focus-visible) { transform: translateY(-3px); }
+    & .life-object[data-just-changed] .life-picture { animation: object-wakes 1.1s ease-out; }
+    & :is(.life-today, .real-task-outcome) { animation: life-arrives .24s ease-out; }
+  }
+}
+@keyframes object-wakes { 0% { filter: grayscale(1); transform: scale(.7); } 45% { transform: scale(1.22) rotate(-6deg); } 70% { transform: scale(.94) rotate(4deg); } }
+@keyframes life-arrives { from { opacity: .4; translate: 0 8px; } }

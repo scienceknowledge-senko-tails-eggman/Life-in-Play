@@ -283,7 +283,7 @@ html[data-site-skin="world"]:not([data-high-contrast]) {
   /* Tabs, boxes to type in, and pop-up windows */
   & :is(.learn-hub-tabs, .town-square-tabs, .look-studio-tabs) { gap: 6px; }
   & :is(.learn-hub-tab, .look-studio-tab, .town-square-tabs button) { border: 2px solid var(--edge-deep); border-radius: 14px; background: var(--theme-surface); color: var(--theme-surface-ink); font-weight: 600; }
-  & :is(.learn-hub-tab, .look-studio-tab, .town-square-tabs button)[aria-selected="true"] { background: var(--theme-accent); color: var(--theme-accent-ink); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .28), inset 0 -4px 0 rgba(0, 0, 0, .24); }
+  & :is(.learn-hub-tab, .look-studio-tab, .town-square-tabs button):is([aria-selected="true"], [aria-current="page"]) { background: var(--theme-accent); color: var(--theme-accent-ink); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .28), inset 0 -4px 0 rgba(0, 0, 0, .24); }
   & main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea) { border-width: 2px; border-radius: 14px; }
   & dialog { border: 4px solid var(--theme-surface); border-radius: 28px; box-shadow: 0 0 0 4px var(--area), 0 12px 0 4px var(--area-deep), 0 30px 70px rgba(10, 6, 40, .5); }
   & dialog[open] { animation: dialog-pop .28s cubic-bezier(.3, 1.6, .5, 1); }

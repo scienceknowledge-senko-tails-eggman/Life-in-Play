@@ -22,7 +22,7 @@
     "home": {
       "name": "Home",
       "folder": "site/home",
-      "summary": "The home page: World Atlas, pairs that go well together and every thing in one list (site/things.json), then the Town Square (community votes, ideas, roadmap, stewards, realities, and run-your-own). Also the walkable 3D Island, feedback, account, and app downloads.",
+      "summary": "The home page: Daily life first, then World Atlas, the AI Guide, pairs that go well together and every thing in one list (site/things.json), then the Town Square (community votes, ideas, roadmap, stewards, realities, and run-your-own). Also the walkable 3D Island, feedback, account, and app downloads.",
       "pages": [
         "index.html",
         "island.html",
@@ -57,8 +57,9 @@
     "explore": {
       "name": "Explore",
       "folder": "site/explore",
-      "summary": "Explore (14 living 3D topics plus everything people share, with kind and subject filters), the AI Guide tabs in World Atlas & AI (5 layers of AI, prices, settings, small steps and costs; ai.html only leads there), live quizzes, Study & 3D Books (notebooks, whiteboards, 3D books), and Languages & Religion.",
+      "summary": "Daily life (life.html: one task for today, on the screen and for real, and a small home that grows with real results; its tabs also open Explore, quizzes, notes, 3D books and the Workshop), Explore (14 living 3D topics plus everything people share, with kind and subject filters), the AI Guide tabs in World Atlas & AI (5 layers of AI, prices, settings, small steps and costs; ai.html only leads there), live quizzes, Notes and 3D Books (notebooks, whiteboards, 3D books), and Languages & Religion.",
       "pages": [
+        "life.html",
         "sessions.html",
         "watch.html",
         "ai.html",
@@ -80,7 +81,7 @@
     "workshop": {
       "name": "Workshop",
       "folder": "site/workshop",
-      "summary": "The Workshop: one page for games, 3D books, whiteboards, topics, articles and Studio scenes (animation, video, photos, music), plus the Theme Library and Code, Terminal & AI (beginner Code Studio with live co-coding), and Cloud Apps (Linux, Windows and Android).",
+      "summary": "The Workshop (the Make things tab of Daily life): one page for games, 3D books, whiteboards, topics, articles and Studio scenes (animation, video, photos, music), plus the Theme Library and Code, Terminal & AI (beginner Code Studio with live co-coding), and Cloud Apps (Linux, Windows and Android).",
       "pages": [
         "media.html",
         "themes.html",

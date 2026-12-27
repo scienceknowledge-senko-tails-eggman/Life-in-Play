@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Life in Play · Study &amp; 3D Books</title>
+  <title>Life in Play · Notes and 3D Books</title>
   <link rel="stylesheet" href="./library.css">
   <link rel="stylesheet" href="./language-tools.css">
   <link rel="stylesheet" href="./learning-workspaces.css">
   <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./posts.css">
+  <link rel="stylesheet" href="./life.css">
   <link rel="stylesheet" href="./accessibility.css">
   <script src="./accessibility.js" defer></script>
+  <script src="./life-tabs.js" type="module"></script>
   <script src="./study.js" type="module"></script>
   <script src="./books.js" type="module"></script>
 </head>
@@ -29,12 +32,9 @@
     </div>
   </header>
   <main id="study-main" tabindex="-1" class="shell tools-shell">
-    <div class="learn-hub-tabs" role="tablist" aria-label="Study and books sections">
-      <button type="button" class="learn-hub-tab" role="tab" data-study-tab="study" aria-selected="true">Study Space</button>
-      <button type="button" class="learn-hub-tab" role="tab" data-study-tab="books" aria-selected="false">3D Books</button>
-    </div>
+    <!-- Daily life tabs -->
 
-    <div id="study-tab-panel" role="tabpanel">
+    <div id="study-tab-panel">
     <p class="tool-status" id="study-status" role="status"></p>
     <div id="study-home">
       <header class="tools-header">
@@ -111,7 +111,7 @@
     </div>
     </div>
 
-    <section id="books-tab-panel" role="tabpanel" hidden>
+    <section id="books-tab-panel" aria-label="3D Books" hidden>
       <header class="tools-header">
         <h1>3D books</h1>
         <p>Write a book, open a lesson, or turn a document into pages you can flip.</p>

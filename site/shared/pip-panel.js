@@ -11,8 +11,8 @@ const desktopMenu = { menu: 'File → Pip on Desktop' };
 const places = [
   ['World Atlas', 'atlas.html', ['atlas', 'world', 'country', 'map']],
   ['AI Guide', 'atlas.html#layers', ['ai', 'chatgpt', 'claude', 'gemini', 'robot']],
-  ['Explore', 'sessions.html', ['learn', 'study', 'quiz', 'book']],
-  ['Workshop', 'media.html', ['create', 'draw', 'art', 'make', 'code']],
+  ['Daily life', 'life.html', ['life', 'home', 'learn', 'study', 'quiz', 'book']],
+  ['Make things', 'media.html#make', ['create', 'draw', 'art', 'make', 'code']],
   ['Games', 'games.html', ['play', 'game', 'chess', 'bored']],
   ['Room Hub', 'community.html', ['chat', 'talk', 'friend', 'room']],
 ];

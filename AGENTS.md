@@ -18,10 +18,10 @@ Live site: [https://life-in-play.vercel.app/](https://life-in-play.vercel.app/).
 
 | Name | Folder | What lives here |
 | --- | --- | --- |
-| **Home** | `site/home/` | Home page (World Atlas, AI Guide, pairs, every thing, `Town Square` with `Votes`), `Island`, `Feedback`, `Account`, `Apps` downloads |
+| **Home** | `site/home/` | Home page (Daily life, World Atlas, AI Guide, pairs, every thing, `Town Square` with `Votes`), `Island`, `Feedback`, `Account`, `Apps` downloads |
 | **World Atlas** | `site/atlas/` | `World Atlas & AI`: a world map with stories and country facts, and the `AI Guide` tabs (scripts in `site/explore/`), in 7 languages |
-| **Explore** | `site/explore/` | `Explore` (14 living 3D topics + everything people share, with filters), `Live quizzes`, `Study & 3D Books`, `Languages & Religion`, `AI Guide` |
-| **Workshop** | `site/workshop/` | `Workshop` (one composer for games, 3D books, whiteboards, topics, articles and the built-in Studio for animation, video, photos and music), `Theme Library`, `Code, Terminal & AI`, `Cloud Apps` |
+| **Explore** | `site/explore/` | `Daily life`, the core: try it on screen, then for real (`life.html`). Its tabs open `Explore` (14 living 3D topics + everything people share), `Quizzes`, `Notes`, `3D Books`, and `Make things`. Also `Languages & Religion`, `AI Guide` |
+| **Workshop** | `site/workshop/` | `Make things`, a tab of Daily life (one composer for games, 3D books, whiteboards, topics, articles and the built-in Studio for animation, video, photos and music), `Theme Library`, `Code, Terminal & AI`, `Cloud Apps` |
 | **Games** | `site/games/` | `Games` (Chess, Block Battle, Sudoku, Solitaire, RetroArch, Ruffle, itch.io, Roblox, Godot), each its own thing in the list |
 | **Rooms** | `site/rooms/` | Unified `Community & 3D World` (open-world 3D walking + chat/voice/video rooms, helper rooms, live presence), `Listening Room`, `YouTube` |
 | **Shared** | `site/shared/` | The space (bar, panes, focus), menu, search, Look Studio/themes, API client, i18n, offline sync, accessibility |

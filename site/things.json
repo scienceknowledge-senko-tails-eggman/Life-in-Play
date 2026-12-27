@@ -8,11 +8,19 @@
     "world": "Real world"
   },
   "things": [
+    {
+      "address": "life.html", "icon": "life", "folder": "explore", "tags": ["calm", "world", "make", "people"],
+      "tabs": [
+        { "address": "life.html", "picture": "🏡", "name": "My day" },
+        { "address": "sessions.html#subjects", "picture": "🔭", "name": "Explore" },
+        { "address": "sessions.html#sessions", "picture": "⚡", "name": "Quizzes" },
+        { "address": "study.html#notes", "picture": "📝", "name": "Notes" },
+        { "address": "study.html#books", "picture": "📚", "name": "3D Books" },
+        { "address": "media.html#make", "picture": "🎨", "name": "Make things" }
+      ]
+    },
     { "address": "atlas.html", "icon": "atlas", "folder": "atlas", "tags": ["calm", "world"] },
-    { "address": "sessions.html", "icon": "explore", "folder": "explore", "tags": ["world", "people"] },
-    { "address": "study.html", "icon": "study", "folder": "explore", "tags": ["calm", "make"] },
     { "address": "uploads.html", "icon": "languages", "folder": "explore", "tags": ["calm", "world"] },
-    { "address": "media.html", "icon": "create", "folder": "workshop", "tags": ["make", "people"] },
     { "address": "community.html", "icon": "chat", "folder": "rooms", "tags": ["people"] },
     { "address": "music.html", "icon": "music", "folder": "rooms", "tags": ["calm", "people"] },
     { "address": "youtube.html", "icon": "video", "folder": "rooms", "tags": ["calm", "people"] },
@@ -37,8 +45,8 @@
   ],
   "pairs": [
     ["atlas.html", "community.html"],
-    ["study.html", "music.html"],
+    ["life.html", "music.html"],
     ["games.html#chess", "youtube.html"],
-    ["media.html", "sessions.html"]
+    ["life.html", "atlas.html"]
   ]
 }

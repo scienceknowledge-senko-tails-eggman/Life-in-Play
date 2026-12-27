@@ -97,8 +97,9 @@ function gameControls(root, act) {
 /*
  * Puts one world on the page.
  * `story` is three short sentences. `makeWorld` is only given for games people built themselves.
+ * `afterWin` adds a button to the end of a game: { label, press }.
  */
-export function createStage(root, { world = 'science', style, level = 'easy', story, makeWorld, levels = true, startWith = 'play', name, onLevel, onWin, onStory, onStyle } = {}) {
+export function createStage(root, { world = 'science', style, level = 'easy', story, makeWorld, levels = true, startWith = 'play', name, onLevel, onWin, afterWin, onStory, onStyle } = {}) {
   const place = TOPIC_WORLDS[world] || TOPIC_WORLDS.science;
   let currentStyle = style || place.style;
   let currentLevel = LEVELS.includes(level) ? level : 'easy';
@@ -194,7 +195,8 @@ export function createStage(root, { world = 'science', style, level = 'easy', st
         start();
       }, 'game-button');
       const next = levels && harder && makeButton(t('Next level: {level}', { level: t(LEVEL_NAMES[harder]) }) + ' →', () => setLevel(harder), 'game-button is-main');
-      controls.replaceChildren(...[next, again].filter(Boolean));
+      const follow = afterWin && makeButton(afterWin.label, afterWin.press, 'game-button is-main');
+      controls.replaceChildren(...[follow, next, again].filter(Boolean));
       return;
     }
     drawControls(game.controls());

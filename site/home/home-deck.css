@@ -28,11 +28,11 @@ html[data-site-layout="dock"][data-home-view]:not([data-focus-mode]) .workspace-
 }
 .home-deck svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; flex: none; }
 .home-deck a:hover { background: var(--theme-tint); }
-html:not([data-space-open]) .home-deck a[aria-current] { background: var(--theme-accent); color: var(--theme-accent-ink); }
+html:not([data-space-open]) .home-deck a[aria-current],
+html[data-open-thing="life.html"] .home-deck a[href="./life.html"] { background: var(--theme-accent); color: var(--theme-accent-ink); }
 .home-deck a:focus-visible, #work-list button:focus-visible, .star-things a:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }
 html[data-home-view]:not([data-home-view="start"]) #library > :is(.start, .homepage-shortcuts-section, .home-options),
 html[data-home-view]:not([data-home-view="all-things"]) #library > .things,
-html[data-home-view]:not([data-home-view="daily-life"]) #library > .life,
 html[data-home-view]:not([data-home-view="votes"]) #library > #town-square,
 html[data-home-view]:not([data-home-view="plan-usage"]) #plan-usage,
 html[data-home-view="plan-usage"] body > main,
@@ -40,13 +40,10 @@ html[data-home-view]:not([data-home-view="start"]) .site-footer { display: none;
 html[data-home-view] #library { gap: 14px; }
 .home-options { order: 10; }
 .home-options summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
-#library > .life { width: min(100%, 800px); box-sizing: border-box; justify-self: center; padding: clamp(14px, 3vw, 30px); }
-#library .life-lesson { background: var(--theme-tint); padding: 10px; border-radius: 16px; text-decoration: none; }
-#library .life-lesson img { width: min(36%, 180px); height: auto; }
 #library .start-choices { grid-template-columns: minmax(0, 1fr); }
 #library .star-things {
   isolation: isolate; position: relative; overflow: hidden; border-radius: 28px; align-items: center;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22%; padding: clamp(16px, 4vw, 48px);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 18px 22%; padding: clamp(16px, 3vw, 36px);
   min-height: clamp(245px, 35vh, 410px); box-sizing: border-box;
 }
 #library .home-landscape { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
@@ -57,6 +54,10 @@ html[data-home-view] #library { gap: 14px; }
 }
 #library .star-thing .place-icon { width: clamp(60px, 7vw, 100px); height: auto; aspect-ratio: 1; }
 #library .star-thing small { color: inherit; }
+/* Daily life is the centre of everything, so it comes first and gets the most room. */
+#library .star-thing.is-core { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); box-sizing: border-box; background: #ffffffee; color: #182032; border: 3px solid #ffd34d; }
+#library .star-thing.is-core .place-icon { width: clamp(76px, 10vw, 136px); }
+#library .star-thing.is-core strong { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
 #library .things-wall { grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr)); gap: 12px; }
 #library .thing { flex-direction: column; text-align: center; justify-content: center; padding: 14px 6px; border: 1px solid var(--line); border-radius: 20px; overflow-wrap: anywhere; }
 #library .thing .place-icon { width: 46px; height: 46px; }
@@ -81,7 +82,7 @@ html[data-home-view] #library { gap: 14px; }
 [data-home-view] #plan-usage { margin-block-start: 12px; box-sizing: border-box; }
 @media (max-width: 760px) {
   .home-deck a:not([hidden]) { flex-direction: column; gap: 4px; padding: 6px 2px; font-size: .8rem; }
-  #library .star-things { padding: 12px; gap: 5%; min-height: 228px; align-items: end; }
+  #library .star-things { padding: 12px; gap: 10px 5%; min-height: 228px; align-items: end; }
   #library .star-thing { padding: 12px 6px; min-height: 110px; align-content: center; }
   #library .star-thing strong { font-size: 1.1rem; }
   #library .star-thing small { display: none; }
@@ -102,7 +103,7 @@ html[data-home-view] #library { gap: 14px; }
   html:not([data-reduced-motion]):not([data-site-motion="off"]) {
     & .home-balloon { animation: balloon-rise 4s ease-in-out both; }
     & .home-ripples { animation: lake-light 2s ease-in-out 2; }
-    & :is(#library > section, #life, #plan-usage, .space-pane:not([hidden]), .things-wall .thing) { animation: arrive .22s ease-out; }
+    & :is(#library > section, #plan-usage, .space-pane:not([hidden]), .things-wall .thing) { animation: arrive .22s ease-out; }
     & :is(.star-thing, .thing, .home-deck a) { transition: transform .18s ease, background-color .18s ease; }
     & :is(.star-thing, .thing):is(:hover, :focus-visible) { transform: translateY(-3px); }
     & .home-deck a:active { transform: scale(.94); }
@@ -112,7 +113,8 @@ html[data-home-view] #library { gap: 14px; }
 @keyframes lake-light { 50% { opacity: .45; transform: translateX(6px); } }
 @keyframes arrive { from { opacity: .5; transform: translateY(6px); } }
 [data-high-contrast] #library .star-thing, [data-high-contrast] .home-deck { background: Canvas; color: CanvasText; border: 2px solid CanvasText; }
-html[data-high-contrast]:not([data-space-open]) .home-deck a[aria-current] { background: CanvasText; color: Canvas; }
+html[data-high-contrast]:not([data-space-open]) .home-deck a[aria-current],
+html[data-high-contrast][data-open-thing="life.html"] .home-deck a[href="./life.html"] { background: CanvasText; color: Canvas; }
 [data-home-view] .start .watch-shortcut { position: static; z-index: auto; margin-bottom: 8px; }
 [data-home-view] .work-item small { font-weight: 700; margin-inline: 4px; }
 [data-home-view] .start:has(#open-work:not([hidden])) .space-continue { display: none; }

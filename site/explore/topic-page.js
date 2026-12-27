@@ -1,8 +1,8 @@
 /*
  * Explore — Topic page
- * What it does: Shows one topic on one page: the living world, the idea, a quiz, a video and what others made.
+ * What it does: Shows one topic on one page: the living world, the same idea for real, a quiz, a video and what others made.
  * Branch: main
- * Connects to: ./library.js, ./learn-stage.js, ./post-viewer.js, ./lessons.json, ./learning-progress.js
+ * Connects to: ./library.js, ./learn-stage.js, ./real-task.js, ./post-viewer.js, ./lessons.json, ./learning-progress.js
  */
 import { request } from './api.js';
 import { createBookView } from './book-view.js';
@@ -11,6 +11,8 @@ import { createStage, makeButton, makeElement } from './learn-stage.js';
 import { lessonCompleted, markLessonProgress } from './learning-progress.js';
 import { postCard } from './post-card.js';
 import { createQuiz, showPost } from './post-viewer.js';
+import { showRealTask } from './real-task.js';
+import { readTries } from './real-tries.js';
 import { LEVELS } from './world-game.js';
 
 // Each part of a topic uses one of the saved progress records that already existed.
@@ -40,8 +42,10 @@ export function showTopic(root, lesson, { session }) {
   root.append(box);
 
   function showProgress() {
-    steps.replaceChildren(...PARTS.map(([format, name]) => {
-      const done = lessonCompleted(recordId(lesson, level), format);
+    const parts = PARTS.map(([format, name]) => [name, lessonCompleted(recordId(lesson, level), format)]);
+    // The real try comes right after the game. It stays on this device, so it is not part of the synced record.
+    parts.splice(2, 0, ['For real', Boolean(readTries()[lesson.id]?.results.length)]);
+    steps.replaceChildren(...parts.map(([name, done]) => {
       const step = makeElement('li', `${done ? '✓' : '○'} ${t(name)}`);
       step.classList.toggle('is-done', done);
       if (done) step.setAttribute('aria-label', t('{part}: done', { part: t(name) }));
@@ -101,9 +105,12 @@ export function showTopic(root, lesson, { session }) {
       showWords();
     },
     onWin: () => finish('activity'),
+    afterWin: { label: '✋ ' + t('Now for real'), press: () => realTask.goTo() },
     onStory: () => finish('video'),
   });
-  box.append(steps, cards);
+  box.append(steps);
+  const realTask = showRealTask(box, lesson.id, { finish: showProgress });
+  box.append(cards);
   showProgress();
   showWords();
 
@@ -120,6 +127,7 @@ export function showTopic(root, lesson, { session }) {
 
   return {
     showProgress,
+    goToRealTask: () => realTask.goTo(),
     destroy() {
       globalThis.speechSynthesis?.cancel();
       book?.destroy();

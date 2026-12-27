@@ -10,7 +10,7 @@ import { inSpace, SHOWN_CHANGED } from './pane.js';
 import { showPlace } from './presence.js';
 import {
   changeView, cleanAddress, closeThing, EMPTY_SPACE, fitRoom, goHome, isShown, linkTo, MAX_OPEN,
-  openThing, readHash, roomFor, showPair, showThing, spaceHash, thingKey,
+  openThing, pageOf, readHash, roomFor, showPair, showThing, spaceHash, thingKey,
 } from './space-state.js';
 
 // workspace.js opens the list of things when it hears this.
@@ -36,6 +36,14 @@ const menuLinks = [...document.querySelectorAll('#workspace-sidebar [data-thing]
 const knownKeys = menuLinks.map(link => link.dataset.thing);
 const pages = new Set((document.getElementById('workspace-sidebar')?.dataset.pages || '').split(' '));
 const homeTitle = document.title;
+// The pages of a thing with several parts, like { 'study.html': 'Notes' } for Daily life.
+const partNames = {};
+const partOf = {};
+for (const link of menuLinks) {
+  const parts = JSON.parse(link.dataset.parts || '{}');
+  Object.assign(partNames, parts);
+  for (const page of Object.keys(parts)) partOf[page] = link.dataset.thing;
+}
 
 const frames = new Map();
 let space = EMPTY_SPACE;
@@ -43,7 +51,7 @@ let viewBeforeFocus = null;
 let share = 50;
 
 const clean = address => cleanAddress(address, location.origin, pages);
-const pageOf = address => address.split(/[?#]/)[0];
+const keyOf = address => thingKey(address, knownKeys, partOf);
 const menuLinkFor = key => menuLinks.find(link => link.dataset.thing === key);
 
 function read(storage, key) {
@@ -57,6 +65,9 @@ function write(storage, key, value) {
 
 function nameOf(thing) {
   const link = menuLinkFor(thing.key);
+  // Two open parts of one thing need their own names.
+  const hasTwin = space.things.some(other => other !== thing && other.key === thing.key);
+  if (link && hasTwin) return t(partNames[pageOf(thing.address)] || link.dataset.label);
   if (link) return link.dataset.label;
   // Pages without their own menu entry, like "3D books", tell their name in the title.
   const title = innerDocument(thing.id)?.title || '';
@@ -102,7 +113,7 @@ function noteAddress(id) {
   const address = addressInFrame(id);
   const thing = space.things.find(item => item.id === id);
   if (!address || !thing || address === thing.address) return;
-  const key = thingKey(address, knownKeys);
+  const key = keyOf(address);
   space = { ...space, things: space.things.map(item => (item.id === id ? { ...item, address, key } : item)) };
   draw();
   if (!space.home) history.replaceState(null, '', spaceHash(space));
@@ -112,7 +123,10 @@ function isPlainClick(event) {
   return !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
-/** A link to another thing opens it as its own thing, so the page with the link stays open too. */
+/**
+ * A link to another thing opens it as its own thing, so the page with the link stays open too.
+ * Links between parts of one thing stay in its frame.
+ */
 function followLink(event, page) {
   if (!isPlainClick(event)) return;
   const link = event.target.closest?.('a[href]');
@@ -127,11 +141,13 @@ function followLink(event, page) {
   if (address === 'index.html') {
     event.preventDefault();
     change(goHome(space));
-  } else if (link.dataset.thing || pageOf(address) !== page) {
+  } else if (link.dataset.thing || !belongsTogether(pageOf(address), page)) {
     event.preventDefault();
     open(address);
   }
 }
+
+const belongsTogether = (page, other) => page === other || Boolean(partOf[page] && partOf[page] === partOf[other]);
 
 function passKeyOn(event) {
   const findsThings = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
@@ -324,6 +340,7 @@ function draw() {
   const active = space.things.find(thing => thing.id === space.active);
   document.title = isOpen && active ? `${nameOf(active)} · Life in Play` : homeTitle;
   showPlace(isOpen && active ? pageOf(active.address) : '');
+  root.dataset.openThing = isOpen && active ? active.key : '';
 }
 
 function save() {
@@ -350,15 +367,15 @@ function activate(id) {
 }
 
 function open(address, options) {
-  const key = thingKey(address, knownKeys);
+  const key = keyOf(address);
   if (menuLinkFor(key)?.hasAttribute('data-own-window')) {
     window.open('./' + address, '_blank', 'noopener');
     return;
   }
-  const wasOpen = space.things.find(thing => thing.key === key);
   const result = openThing(space, { address, key }, roomFor(innerWidth), options);
   notice.textContent = result.full ? t('You have {count} things open. Close one first.', { count: MAX_OPEN }) : '';
   if (result.full) return;
+  const wasOpen = space.things.some(thing => thing.id === result.id);
   change(result.space);
   const { frame } = frames.get(result.id);
   // A link can point to one place inside a thing that is open already, like one room.
@@ -379,7 +396,7 @@ function pressLink(address) {
 
 // A standalone page counts as the first choice. An empty Home has nothing to pair yet.
 export function pickerContext() {
-  if (!panes) return { key: thingKey(clean(location.href) || location.pathname.slice(1), knownKeys), beside: false };
+  if (!panes) return { key: keyOf(clean(location.href) || location.pathname.slice(1)), beside: false };
   const active = space.things.find(thing => thing.id === space.active);
   return { key: active?.key, beside: Boolean(active) && space.view === 'beside' };
 }
@@ -407,7 +424,7 @@ function applyHash() {
   if (!shown.length) return;
   let next = { ...space, view: 'one' };
   const add = address => {
-    next = openThing(next, { address, key: thingKey(address, knownKeys) }, roomFor(innerWidth)).space;
+    next = openThing(next, { address, key: keyOf(address) }, roomFor(innerWidth), { apart: true }).space;
   };
   asked.waiting.map(clean).filter(Boolean).forEach(add);
   add(shown[0]);
@@ -432,7 +449,7 @@ function offerToContinue() {
   const last = (read(localStorage, LAST_KEY) || []).map(address => clean(String(address))).filter(Boolean);
   if (!place || !last.length || space.things.length) return;
   place.href = linkTo(last);
-  const names = last.map(address => menuLinkFor(thingKey(address, knownKeys))?.dataset.label).filter(Boolean);
+  const names = last.map(address => menuLinkFor(keyOf(address))?.dataset.label).filter(Boolean);
   if (!names.length) return;
   place.querySelector('small').textContent = names.join(' + ');
   place.hidden = false;
@@ -444,7 +461,7 @@ function startSpace() {
   const saved = read(sessionStorage, WAITING_KEY);
   for (const address of saved?.waiting || []) {
     const target = clean(String(address));
-    if (target) space = openThing(space, { address: target, key: thingKey(target, knownKeys) }, roomFor(innerWidth)).space;
+    if (target) space = openThing(space, { address: target, key: keyOf(target) }, roomFor(innerWidth), { apart: true }).space;
   }
   space = { ...goHome(space), view: saved?.view === 'beside' ? 'beside' : 'one' };
   offerToContinue();
