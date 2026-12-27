@@ -248,3 +248,18 @@ html[data-in-space][data-experience="home"] #library > :not(#town-square) { disp
 [data-high-contrast] :is(.space-tab, .space-home, .space-pane, .workspace-bar .workspace-control) { border: 2px solid #111; background: #fff; color: #111; }
 [data-high-contrast] :is(.space-tab[data-shown], .space-home[aria-current], .workspace-bar .workspace-control[aria-pressed="true"]) { background: #111; color: #fff; }
 [data-high-contrast] .space-divider::before { background: #111; }
+
+/* Keep the same landmarks when the space fills up with tabs. */
+html[data-workspace-ready]:not([data-high-contrast]) .workspace-bar #workspace-jump {
+  border-radius: .9rem;
+  background: var(--theme-accent, Highlight) !important;
+  color: var(--theme-accent-ink, HighlightText);
+}
+#workspace-jump > span:first-child { font: 700 1.35rem/1 system-ui, sans-serif; }
+html[data-workspace-ready] .workspace-bar #workspace-topbar {
+  border-radius: .9rem;
+  border-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+}
+@media (min-width: 360px) {
+  .workspace-bar:has(.space-tabs:empty) :is(.space-open-words, .workspace-tools-btn > span:last-child) { display: inline; }
+}

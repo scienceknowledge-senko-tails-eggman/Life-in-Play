@@ -149,3 +149,14 @@ test('the five Home shortcuts are local and keep the votes and usage links', () 
   assert.deepEqual(links, ['start', 'all-things', 'daily-life', 'votes', 'plan-usage']);
   for (const name of links) assert.equal(readHash('#' + name), null);
 });
+
+test('Turning off Side by side in the picker keeps the other activities open', () => {
+  const first = open(EMPTY_SPACE, 'atlas.html');
+  const pair = open(first, 'ai.html', { beside: true });
+  const linked = open(pair, 'music.html');
+  assert.equal(linked.shown.length, 2);
+  const single = open(linked, 'atlas.html', { beside: false });
+  assert.equal(single.view, 'one');
+  assert.deepEqual(single.shown, first.shown);
+  assert.deepEqual(single.things, linked.things);
+});
