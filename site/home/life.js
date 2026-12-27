@@ -2,11 +2,11 @@
  * Home — One meal, many fields
  * What it does: Keeps the lesson, map pair and Workshop starting point on the same topic.
  * Branch: main
- * Connects to: ./index.html, ./life-fields.js, ../shared/space-state.js
+ * Connects to: ./index.html, ./life-fields.json, ../shared/space-state.js
  */
 import { t } from './i18n.js';
 import { linkTo } from './space-state.js';
-import { fields } from './life-fields.js';
+import fields from './life-fields.json' with { type: 'json' };
 
 const picker = document.getElementById('life-field');
 const lesson = document.getElementById('life-lesson');
