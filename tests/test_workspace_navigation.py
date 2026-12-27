@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build_hosted_assets
+import people
 
 
 class WorkspaceNavigationTests(unittest.TestCase):
@@ -54,6 +55,15 @@ class WorkspaceNavigationTests(unittest.TestCase):
                 self.assertIn(f'<symbol id="{thing["icon"]}"', icons)
                 self.assertIn(thing["address"].split("#")[0], places[thing["folder"]]["pages"] + ["games/godot/index.html"])
                 self.assertIn(thing["folder"], places)
+
+    def test_people_can_be_seen_online_on_every_thing(self):
+        # The server only accepts the pages it knows. presence.js uses other names for these two.
+        names = {"index": "home", "games/godot/index": "godot"}
+        for thing in build_hosted_assets.THINGS:
+            for part in [thing, *thing.get("tabs", [])]:
+                page = part["address"].split("#")[0].removesuffix(".html")
+                with self.subTest(page=page):
+                    self.assertIn(names.get(page, page), people.SECTIONS)
 
     def test_every_daily_life_page_has_the_same_tabs(self):
         tabs = next(thing["tabs"] for thing in build_hosted_assets.THINGS if thing["address"] == "life.html")

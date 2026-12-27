@@ -87,7 +87,7 @@ DEVICE_BROWSERS = frozenset({
     "vivaldi", "opera", "zen", "tor", "samsung", "chromium", "cli", "web", "",
 })
 SECTIONS = frozenset({
-    "home", "games", "commons", "community", "computer", "feedback", "languages",
+    "home", "life", "games", "commons", "community", "computer", "feedback", "languages",
     "media", "religion", "sessions", "study", "task", "themes", "uploads", "godot", "account", "books", "dashboards",
     "terminal", "youtube", "music", "cli", "downloads", "atlas", "island",
 })
