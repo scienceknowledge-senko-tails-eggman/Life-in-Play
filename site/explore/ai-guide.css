@@ -143,3 +143,32 @@ main .tool-button { min-height: 44px; padding: 8px 16px; }
 [data-high-contrast] :is(.ai-layer, .ai-setting, .ai-card, .ai-step, .ai-plan-card, .ai-size, .ai-beside, .ai-table-frame, .ai-step-dot, .ai-number, .ai-resume) { border: 2px solid #111; background: #fff; color: #111; }
 [data-high-contrast] .ai-bar::before { background: #111; }
 [data-high-contrast] main .tool-button { border: 2px solid #111; border-radius: 12px; background: #fff; color: #111; font-weight: 700; }
+
+/* Mirror the drawing so the first stop stays above the first button in Arabic. */
+.ai-kitchen-story { padding: 16px; border: 2px solid var(--line); border-radius: 16px; background: var(--theme-surface); color: var(--theme-surface-ink); }
+.ai-kitchen-story h2 { margin: 0; }
+main .ai-kitchen-story p { margin: 8px 0; max-width: 72ch; line-height: 1.55; color: inherit; }
+.ai-kitchen-story [aria-live] p:first-child { font-weight: 700; }
+.kitchen-scene { max-width: 680px; margin: 12px auto; background: #f3eee2; border-radius: 12px; }
+.kitchen-scene svg { display: block; width: 100%; }
+[dir="rtl"] .kitchen-scene svg { transform: scaleX(-1); }
+.kitchen-marker { transform: translateX(calc(var(--station) * 20%)); }
+.ai-kitchen-story .choice-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 680px; margin: 0 auto 14px; gap: 4px; }
+.ai-kitchen-story .choice-button { min-width: 0; min-height: 44px; padding: 6px; overflow-wrap: anywhere; justify-content: center; }
+.ai-kitchen-story [aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) {
+  .ai-kitchen-story .choice-row { display: flex; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]):not([data-site-motion="off"]) .kitchen-marker { transition: transform .45s ease-in-out; }
+}
+.kitchen-scene [data-stop] { transform-box: fill-box; transform-origin: center bottom; }
+.kitchen-scene .is-current { stroke-width: 5; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]):not([data-site-motion="off"]) .kitchen-scene .is-current {
+    animation: kitchen-step .55s ease-out;
+  }
+}
+@keyframes kitchen-step {
+  50% { transform: translateY(-3px) rotate(4deg); }
+}
