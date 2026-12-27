@@ -229,9 +229,15 @@ function startMeter() {
     try {
       renderMeter(root, await loadSummary());
     } catch {
-      // Keep the last good numbers. With none yet (offline, or a host without the usage API), stay hidden.
+      // Keep the last good numbers. A direct visit also needs a way to retry when offline.
       const updated = root.querySelector('.usage-updated');
       if (updated) updated.lastChild.textContent = t('Could not refresh · showing the last numbers');
+      else {
+        const retry = makeElement('button', 'usage-flip-button', 'Try again');
+        retry.type = 'button';
+        retry.addEventListener('click', refresh);
+        root.replaceChildren(makeElement('h2', '', 'Free plan usage'), makeElement('p', '', 'Live numbers are not connected right now.'), retry);
+      }
     }
   };
   const schedule = () => {

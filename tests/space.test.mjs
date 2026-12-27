@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   changeView, cleanAddress, closeThing, EMPTY_SPACE, fitRoom, goHome, isShown, linkTo, MAX_OPEN,
-  openThing, readHash, roomFor, showThing, spaceHash, thingKey,
+  openThing, readHash, roomFor, showPair, showThing, spaceHash, thingKey,
 } from '../site/shared/space-state.js';
 
 const catalogue = JSON.parse(readFileSync('site/things.json', 'utf8'));
@@ -123,4 +123,29 @@ test('Pairs use things from the list', () => {
     for (const address of pair) assert.ok(KEYS.includes(address), address);
   }
   for (const thing of catalogue.things) for (const tag of thing.tags) assert.ok(catalogue.tags[tag], tag);
+});
+
+test('Home pairs the chosen activity with the last one and leaves the other work intact', () => {
+  let space = open(EMPTY_SPACE, 'atlas.html');
+  space = open(space, 'sessions.html#lesson-farming');
+  space = open(space, 'index.html#votes');
+  const home = goHome(space);
+  const pair = showPair(home, 1);
+  assert.deepEqual(pair.shown, [1, 3]);
+  assert.equal(pair.active, 1);
+  assert.equal(pair.home, false);
+  assert.equal(pair.view, 'beside');
+  assert.equal(pair.things, home.things);
+  assert.equal(showPair(home, 3), home);
+  assert.equal(showPair(home, 99), home);
+  assert.equal(showThing(changeView(pair, 'one', 2), 2, 2).things[1].address, 'sessions.html#lesson-farming');
+});
+
+test('the five Home shortcuts are local and keep the votes and usage links', () => {
+  const home = readFileSync('site/home/index.html', 'utf8');
+  const deck = home.split('<nav class="home-deck"')[1].split('</nav>')[0];
+  // Match the local destinations of the navigation links in reading order.
+  const links = [...deck.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, ['start', 'all-things', 'daily-life', 'votes', 'plan-usage']);
+  for (const name of links) assert.equal(readHash('#' + name), null);
 });
