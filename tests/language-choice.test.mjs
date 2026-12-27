@@ -29,10 +29,10 @@ test('the early download at the top of the page picks the same language and file
   // The page and the early download must ask for the same version, like ?v=translations-16.
   const fileVersion = '.json' + read('i18n.js').match(/\?v=translations-\d+/)[0];
 
-  function downloadedFor({ linkLanguage, savedLanguage, deviceLanguages, words }) {
+  function downloadedFor({ linkLanguage, savedLanguage, deviceLanguages }) {
     const asked = [];
     runInNewContext(source, {
-      URL, URLSearchParams, window: {}, html: { dataset: words ? { words } : {} }, document: { currentScript: { hasAttribute: () => false } }, navigator: { languages: deviceLanguages }, read: () => savedLanguage ?? null,
+      URL, URLSearchParams, window: {}, navigator: { languages: deviceLanguages }, read: () => savedLanguage ?? null,
       location: { origin: 'https://site.test', search: linkLanguage ? '?lang=' + linkLanguage : '' },
       fetch: address => { asked.push(address); return Promise.resolve(); },
     });
@@ -49,5 +49,4 @@ test('the early download at the top of the page picks the same language and file
     const expected = language === 'en' ? [] : ['https://site.test/i18n/' + language + fileVersion];
     assert.deepEqual(downloadedFor(visit), expected, JSON.stringify(visit));
   }
-  assert.deepEqual(downloadedFor({ savedLanguage: 'ar', words: 'atlas/' }), ['https://site.test/i18n/atlas/ar' + fileVersion]);
 });

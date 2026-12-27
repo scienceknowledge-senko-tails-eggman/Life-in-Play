@@ -7,7 +7,7 @@
 import { t } from './i18n.js';
 import { makeButton, makeElement, makePicture, moveFocusTo } from './page-parts.js';
 import { doneSteps, minutesLeft, nextStep, stepIsDone, tickName } from './ai-facts.js';
-import { difficulty } from './ai-parts.js';
+import { difficulty, mapLink } from './ai-parts.js';
 
 const AREAS = [
   { id: 'personal', name: 'For yourself' },
@@ -40,7 +40,7 @@ export function makeSteps(panel, { lessons, memory, onChange }) {
     });
     const title = makeElement('h2', t('Choose one plan'));
     panel.replaceChildren(title,
-      makeElement('p', t('Every plan has 4 small steps. You can stop at any time. Everything you tick is saved on this device.')), ...groups);
+      makeElement('p', t('Every plan has 4 small steps. You can stop at any time. Everything you tick is saved on this device.')), ...groups, mapLink('steps'));
     onChange();
     return title;
   }

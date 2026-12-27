@@ -31,7 +31,7 @@ export function whenCardCloses(action) {
 
 export function openCard(markup) {
   for (const action of beforeOpening) action();
-  drawContent(byId('body'), markup);
+  drawContent(byId('card-content'), markup);
   card.showModal();
   card.scrollTop = 0;
 }
@@ -42,8 +42,13 @@ export function changeCard(markup) {
     openCard(markup);
     return;
   }
-  drawContent(byId('body'), markup);
+  drawContent(byId('card-content'), markup);
   card.scrollTop = 0;
+}
+
+/** A link to a part of the AI Guide, like "steps". Pressing it closes the card (see atlas.js). */
+export function guideLink(guidePart, words) {
+  return `<a class="tool-button atlas-guide-link" href="#${guidePart}">${words}</a>`;
 }
 
 export function closeCard() {

@@ -35,12 +35,6 @@
   "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.": "La sugerencia llega a tu teléfono. Léela antes de cocinar. La IA puede equivocarse.",
   "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.": "¿Ves por error una receta privada de otra persona? Ciérrala y avisa al equipo de ayuda. No la compartas.",
   "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs.": "El equipo de ayuda te escucha, el de seguridad investiga y quienes desarrollan la aplicación corrigen el problema. Una persona puede hacer varias de estas tareas.",
-  "What each AI is, what it costs, and how to start. One small thing at a time.": "Qué es cada IA, cuánto cuesta y cómo empezar. Una cosa pequeña cada vez.",
-  "1. The 5 layers": "1. Las 5 capas",
-  "2. Compare": "2. Comparar",
-  "3. Settings": "3. Ajustes",
-  "4. My steps": "4. Mis pasos",
-  "5. My costs": "5. Mis gastos",
   "You are here: {plan}": "Estás aquí: {plan}",
   "Step {number} of {all}: {step}": "Paso {number} de {all}: {step}",
   "{done} finished · {number} min left": "{done} terminados · quedan {number} min",
@@ -507,5 +501,6 @@
   "This price cannot be checked automatically. Our last check by hand: {date}.": "Este precio no se puede comprobar automáticamente. Nuestra última revisión a mano: {date}.",
   "⚠ This price may have changed. Look at the official page first.": "⚠ Este precio puede haber cambiado. Mira primero la página oficial.",
   "(checked by hand on {date})": "(revisado a mano el {date})",
-  "New versions and prices appear here by themselves. Last check: {date}.": "Las versiones y los precios nuevos aparecen aquí solos. Última comprobación: {date}."
+  "New versions and prices appear here by themselves. Last check: {date}.": "Las versiones y los precios nuevos aparecen aquí solos. Última comprobación: {date}.",
+  "See it on the world map": "Míralo en el mapa del mundo"
 }

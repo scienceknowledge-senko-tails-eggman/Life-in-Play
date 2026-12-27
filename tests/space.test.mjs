@@ -108,6 +108,13 @@ test('Links hold the shown things and refuse other websites', () => {
   assert.equal(cleanAddress('/games/godot/', ORIGIN, PAGES), 'games/godot/index.html');
 });
 
+test('Old links to the AI Guide open its tab in World Atlas & AI', () => {
+  assert.equal(cleanAddress('ai.html', ORIGIN, PAGES), 'atlas.html#layers');
+  assert.equal(cleanAddress('ai.html#costs', ORIGIN, PAGES), 'atlas.html#costs');
+  assert.equal(cleanAddress('ai.html?lang=es#steps', ORIGIN, PAGES), 'atlas.html?lang=es#steps');
+  assert.equal(thingKey('atlas.html#costs', KEYS), 'atlas.html', 'the map and the guide are one thing');
+});
+
 test('Every page belongs to one thing', () => {
   assert.equal(thingKey('games.html', KEYS), 'games.html#chess');
   assert.equal(thingKey('games.html?together=abc#sudoku', KEYS), 'games.html#sudoku');
@@ -152,7 +159,7 @@ test('the five Home shortcuts are local and keep the votes and usage links', () 
 
 test('Turning off Side by side in the picker keeps the other activities open', () => {
   const first = open(EMPTY_SPACE, 'atlas.html');
-  const pair = open(first, 'ai.html', { beside: true });
+  const pair = open(first, 'study.html', { beside: true });
   const linked = open(pair, 'music.html');
   assert.equal(linked.shown.length, 2);
   const single = open(linked, 'atlas.html', { beside: false });

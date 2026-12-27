@@ -2,7 +2,7 @@
  * Tests — AI Guide
  * What it does: Checks the AI facts, the sums, the saved record, and that every text has a translation.
  * Branch: main
- * Connects to: api/ai-prices.mjs, site/explore/ai-*.js, site/explore/ai-*.json, site/explore/ai.html, prototype/i18n/ai/*.json
+ * Connects to: api/ai-prices.mjs, site/explore/ai-*.js, site/explore/ai-*.json, site/atlas/atlas.html, prototype/i18n/ai/*.json
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -215,7 +215,7 @@ test('the toaster example explains all three ideas in every guide language', () 
 test('every text of the guide is translated, and no old text is left in the word lists', () => {
   const scripts = readdirSync(new URL('../site/explore/', import.meta.url))
     .filter((name) => /^ai-.*\.js$/.test(name)).map((name) => read('site/explore/' + name)).join('\n');
-  const page = read('site/explore/ai.html').split('<main')[1];
+  const page = read('site/atlas/atlas.html').split('id="guide-panels"')[1].split('<dialog')[0];
   const texts = new Set([...Object.values(guide.jobs), ...Object.values(guide.brainChoice)]);
   for (const { good, care } of guide.tools) texts.add(good).add(care);
   for (const line of kitchenWords(lessons.kitchen)) texts.add(line);

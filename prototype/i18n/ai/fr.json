@@ -35,12 +35,6 @@
   "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.": "La suggestion arrive sur votre téléphone. Lisez-la avant de cuisiner. L’IA peut se tromper.",
   "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.": "Vous voyez par erreur une recette privée de quelqu’un d’autre ? Fermez-la et prévenez le service d’aide. Ne la partagez pas.",
   "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs.": "Le service d’aide vous écoute, l’équipe de sécurité enquête et les développeurs corrigent le problème. Une personne peut remplir plusieurs de ces rôles.",
-  "What each AI is, what it costs, and how to start. One small thing at a time.": "Ce qu’est chaque IA, ce qu’elle coûte et comment commencer. Une petite chose à la fois.",
-  "1. The 5 layers": "1. Les 5 couches",
-  "2. Compare": "2. Comparer",
-  "3. Settings": "3. Réglages",
-  "4. My steps": "4. Mes étapes",
-  "5. My costs": "5. Mes dépenses",
   "You are here: {plan}": "Vous êtes ici : {plan}",
   "Step {number} of {all}: {step}": "Étape {number} sur {all} : {step}",
   "{done} finished · {number} min left": "{done} terminées · encore {number} min",
@@ -507,5 +501,6 @@
   "This price cannot be checked automatically. Our last check by hand: {date}.": "Ce prix ne peut pas être vérifié automatiquement. Notre dernière vérification à la main : {date}.",
   "⚠ This price may have changed. Look at the official page first.": "⚠ Ce prix a peut-être changé. Regardez d’abord la page officielle.",
   "(checked by hand on {date})": "(vérifié à la main le {date})",
-  "New versions and prices appear here by themselves. Last check: {date}.": "Les nouvelles versions et les nouveaux prix apparaissent ici tout seuls. Dernière vérification : {date}."
+  "New versions and prices appear here by themselves. Last check: {date}.": "Les nouvelles versions et les nouveaux prix apparaissent ici tout seuls. Dernière vérification : {date}.",
+  "See it on the world map": "À voir sur la carte du monde"
 }

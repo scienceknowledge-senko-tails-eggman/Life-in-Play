@@ -35,12 +35,6 @@
   "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.": "A sugestão chega ao celular. Leia antes de cozinhar. A IA pode errar.",
   "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.": "Apareceu por engano uma receita privada de outra pessoa? Feche a receita e avise a equipe de suporte. Não compartilhe.",
   "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs.": "O suporte escuta, a equipe de segurança investiga e quem desenvolve o aplicativo corrige o problema. Uma pessoa pode fazer vários desses trabalhos.",
-  "What each AI is, what it costs, and how to start. One small thing at a time.": "O que é cada IA, quanto custa e como começar. Uma coisa pequena de cada vez.",
-  "1. The 5 layers": "1. As 5 camadas",
-  "2. Compare": "2. Comparar",
-  "3. Settings": "3. Ajustes",
-  "4. My steps": "4. Meus passos",
-  "5. My costs": "5. Meus gastos",
   "You are here: {plan}": "Você está aqui: {plan}",
   "Step {number} of {all}: {step}": "Passo {number} de {all}: {step}",
   "{done} finished · {number} min left": "{done} concluídos · faltam {number} min",
@@ -507,5 +501,6 @@
   "This price cannot be checked automatically. Our last check by hand: {date}.": "Este preço não pode ser verificado automaticamente. Nossa última verificação manual: {date}.",
   "⚠ This price may have changed. Look at the official page first.": "⚠ Este preço pode ter mudado. Olhe primeiro a página oficial.",
   "(checked by hand on {date})": "(verificado manualmente em {date})",
-  "New versions and prices appear here by themselves. Last check: {date}.": "Novas versões e novos preços aparecem aqui sozinhos. Última verificação: {date}."
+  "New versions and prices appear here by themselves. Last check: {date}.": "Novas versões e novos preços aparecem aqui sozinhos. Última verificação: {date}.",
+  "See it on the world map": "Veja no mapa do mundo"
 }

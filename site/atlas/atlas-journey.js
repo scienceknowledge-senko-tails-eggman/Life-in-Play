@@ -1,12 +1,13 @@
 /*
  * World Atlas — Map stories
- * What it does: Plays the story steps on the map: money news by month, an income example, AI journeys and country reports.
+ * What it does: Plays five stories on the map, step by step: AI journeys, country reports, money by month, an income example and a carer’s story.
  * Branch: main
- * Connects to: ./atlas.html, ./atlas-stories.js, ./atlas-card.js, ./atlas-format.js, ../shared/motion.js, ../shared/i18n.js
+ * Connects to: ./atlas.html, ./atlas-stories.js, ./atlas-tabs.js, ./atlas-card.js, ./atlas-format.js, ../shared/motion.js, ../shared/i18n.js
  */
 import { byId, changeCard, closeCard, drawContent, openCard, sourceLink, whenCardCloses, whenCardOpens } from './atlas-card.js';
 import { monthName, worldTime } from './atlas-format.js';
 import { CARER_STORY, HEADLINES, INCOME_STEPS, JOURNEYS, MONTHS, SOURCES } from './atlas-stories.js';
+import { whenPartOpens } from './atlas-tabs.js';
 import { t } from './i18n.js';
 import { motionIsReduced } from './motion.js';
 
@@ -81,16 +82,20 @@ const REPORT_COLOURS = {
   'Space weather': '#185699', 'Pole drift': COLOURS.purple, 'Ride prices': '#ae4800',
 };
 
+// The five stories, in the order they play.
+const STORIES = [
+  { kind: 'journey', name: t('AI journeys') }, { kind: 'report', name: t('Country reports') }, { kind: 'month', name: t('Money by month') },
+  { kind: 'income', name: t('Income example') }, { kind: 'carer', name: t('A carer’s story') },
+];
 const STEPS = [
+  ...JOURNEYS.map((item, number) => ({ kind: 'journey', item, number, words: item.short, colour: JOURNEY_COLOURS[item.state] || COLOURS.green })),
+  ...HEADLINES.map((item, number) => ({ kind: 'report', item, number, words: item.short, colour: REPORT_COLOURS[item.topic] || '#086b61' })),
   ...MONTHS.map((item, number) => ({ kind: 'month', item, number, words: item.short, colour: MONTH_COLOURS[item.state] || COLOURS.blue })),
   ...INCOME_STEPS.map((words, number) => ({ kind: 'income', number, words, ...INCOME_LINES[number] })),
   ...CARER_STORY.map((item, number) => ({ kind: 'carer', item, number, words: item.short, colour: COLOURS[item.colour] })),
-  ...JOURNEYS.map((item, number) => ({ kind: 'journey', item, number, words: item.short, colour: JOURNEY_COLOURS[item.state] || COLOURS.green })),
-  ...HEADLINES.map((item, number) => ({ kind: 'report', item, number, words: item.short, colour: REPORT_COLOURS[item.topic] || '#086b61' })),
 ];
-// The AI journeys play first. The money steps before them come at the end of the round.
-const FIRST_JOURNEY = STEPS.findIndex((step) => step.kind === 'journey');
-const FIRST_REPORT = STEPS.findIndex((step) => step.kind === 'report');
+const firstStepOf = (kind) => STEPS.findIndex((step) => step.kind === kind);
+const stepsOf = (kind) => STEPS.filter((step) => step.kind === kind);
 
 const world = byId('world');
 const route = byId('route');
@@ -101,10 +106,12 @@ let places = {};
 // The last values we saw. Fresh ones come from NOAA (the US weather service) when the page can reach it.
 let spaceWeather = { date: new Date('2026-12-26T09:06:00Z'), S: 0, G: 0, R: 0 };
 let moving = !motionIsReduced();
+// The story waits while the map is behind another tab, scrolled away, or in a waiting thing of the space.
+let onScreen = false;
 let playAfterCard = false;
 let frame = 0;
 let lastFrameTime = 0;
-let elapsed = FIRST_JOURNEY * STEP_LENGTH_MS;
+let elapsed = 0;
 let shownStep = -1;
 
 function picture(name) {
@@ -129,11 +136,11 @@ function drawLayer(markup) {
 }
 
 function nameTag(x, y, words, colour, width = 340) {
-  return `<g transform="translate(${x} ${y})"><rect x="${-width / 2}" y="-29" width="${width}" height="58" rx="20" fill="${colour}"/><text data-room="${width - 24}" fill="white" text-anchor="middle" font-weight="650" font-size="34" y="12">${words}</text></g>`;
+  return `<g transform="translate(${x} ${y})"><g class="map-sign"><rect x="${-width / 2}" y="-29" width="${width}" height="58" rx="20" fill="${colour}"/><text data-room="${width - 24}" fill="white" text-anchor="middle" font-weight="650" font-size="34" y="12">${words}</text></g></g>`;
 }
 
 function badge(x, y, words, colour, size = 37) {
-  return `<g transform="translate(${x} ${y})"><rect x="-207" y="-36" width="414" height="72" rx="24" fill="white" stroke="${colour}" stroke-width="3"/><text data-room="386" y="12" font-size="${size}" text-anchor="middle" font-weight="700" fill="${colour}">${words}</text></g>`;
+  return `<g transform="translate(${x} ${y})"><g class="map-sign"><rect x="-207" y="-36" width="414" height="72" rx="24" fill="white" stroke="${colour}" stroke-width="3"/><text data-room="386" y="12" font-size="${size}" text-anchor="middle" font-weight="700" fill="${colour}">${words}</text></g></g>`;
 }
 
 function pin(x, y, colour) {
@@ -167,8 +174,6 @@ function drawRoute() {
 }
 drawRoute();
 const drawnLines = LINES.map((_, number) => byId('edge' + number));
-const lineLengths = drawnLines.map((line) => line.getTotalLength());
-drawContent(byId('progress'), '<i></i>'.repeat(STEPS.length));
 
 function dotPicture(colour) {
   if (colour === COLOURS.blue) return 'M-7 0L-2 5L7 -5';
@@ -176,7 +181,7 @@ function dotPicture(colour) {
 }
 
 function drawIncomeStep({ number, lines, colour }) {
-  byId('period').textContent = t('Income example') + ' ↗';
+  byId('period').textContent = t('Example');
   drawContent(byId('key'), incomeKey);
   shrinkLongWords(route);
   drawnLines.forEach((line, index) => line.setAttribute('stroke', lines.includes(index) ? colour : '#97a8bc'));
@@ -185,6 +190,7 @@ function drawIncomeStep({ number, lines, colour }) {
     const lit = onTheWay || (number === INCOME_STEPS.length - 1 && PAID_AGAIN.includes(index));
     const station = byId('station' + index);
     const circle = station.querySelector('circle');
+    station.classList.toggle('is-lit', lit);
     station.setAttribute('color', lit ? colour : '#344761');
     circle.setAttribute('stroke', lit ? colour : '#8b9cad');
     circle.setAttribute('r', lit ? 37 : 32);
@@ -203,16 +209,15 @@ function monthPicture(number, side, colour) {
 }
 
 function drawMonth({ item, number, colour }) {
-  byId('period').textContent = `${monthName(number)} · ${t(item.state)} ↗`;
-  drawContent(byId('key'), `<span style="color:#475569">${t('Monthly snapshots · Tap date for source')}</span>`);
+  byId('period').textContent = `${monthName(number)} · ${t(item.state)}`;
   const joined = SEPARATE_MONTHS.includes(number) ? '' : `<path d="M260 210H820" stroke="${colour}" stroke-width="6" stroke-dasharray="12 10"/>`;
-  const signs = item.signs.map((words, side) => `<g transform="translate(${260 + side * 560} 210)"><circle r="54" fill="white" stroke="${colour}" stroke-width="6"/><g color="${colour}" transform="scale(2.8) translate(-12 -12)">${picture(monthPicture(number, side, colour))}</g><text data-room="470" y="105" fill="#122136" stroke="white" stroke-width="8" paint-order="stroke" text-anchor="middle" font-size="39" font-weight="700">${t(words)}</text></g>`);
+  const signs = item.signs.map((words, side) => `<g transform="translate(${260 + side * 560} 210)"><circle r="54" fill="white" stroke="${colour}" stroke-width="6"/><g color="${colour}" transform="scale(2.8) translate(-12 -12)">${picture(monthPicture(number, side, colour))}</g><text data-room="470" y="105" class="map-words" text-anchor="middle" font-size="39" font-weight="700">${t(words)}</text></g>`);
   drawLayer(`${joined}${signs.join('')}<circle id="marker" cy="210" fill="${colour}" stroke="white" stroke-width="5" r="20"/>`);
 }
 
 function drawCarerStory({ item, number, colour }) {
   byId('period').textContent = `${t(item.title)} · ${t('Example')}`;
-  byId('key').textContent = t('Imagined household · Tap the title for details');
+  byId('key').textContent = t('Imagined household');
   const signs = item.signs.map((words, side) => `<g transform="translate(${side ? 750 : 330} 121)"><circle r="48" stroke="${colour}" stroke-width="5" fill="white"/><g color="${colour}" transform="scale(2.5) translate(-12 -12)">${picture(item.icons[side])}</g><text data-room="380" y="98" text-anchor="middle" font-size="37" font-weight="700" fill="#13233b">${t(words)}</text></g>`);
   const bars = [
     { words: t('Costs'), amount: item.cost, fill: '#ca6813', y: 280 }, { words: t('Income'), amount: item.pay, fill: COLOURS.green, y: 342 },
@@ -229,7 +234,7 @@ function drawCarerStory({ item, number, colour }) {
 /* A journey for the whole world has no countries, so it shows signs instead of a line. */
 function drawWorldJourney({ item, colour }) {
   if (item.state === '2026') {
-    drawLayer(`${nameTag(540, 142, t('Internet access · 2026'), colour, 530)}<rect x="180" y="212" width="720" height="38" rx="18" fill="#af5418"/><rect x="180" y="212" width="547" height="38" rx="18" fill="${COLOURS.green}"/>${nameTag(347, 313, t('76% online'), colour)}${nameTag(733, 313, t('24% offline'), colour)}`);
+    drawLayer(`${nameTag(540, 142, t('Internet access · 2026'), colour, 530)}<rect x="180" y="212" width="720" height="38" rx="18" fill="#af5418"/><rect x="180" y="212" width="547" height="38" rx="18" fill="${COLOURS.green}"/>${nameTag(290, 330, t('76% online'), colour)}${nameTag(790, 330, t('24% offline'), colour)}`);
     return;
   }
   const imagined = item.state === 'What if';
@@ -239,9 +244,8 @@ function drawWorldJourney({ item, colour }) {
 }
 
 function drawJourney(step) {
-  const { item, number, colour } = step;
+  const { item, colour } = step;
   byId('period').textContent = `${t(item.state)} · ${t(item.topic)}`;
-  byId('key').textContent = t('AI transition · {number} of {total} · Tap title for details', { number: number + 1, total: JOURNEYS.length });
   if (!item.from) {
     drawWorldJourney(step);
     return;
@@ -269,7 +273,7 @@ function spaceConditions() {
 
 function drawSpaceReport({ item, colour }) {
   if (item.topic === 'Pole drift') {
-    drawLayer(`${badge(525, 65, t('North · 33 km/year'), colour)}${badge(525, 363, t('South · 9 km/year'), colour)}<text data-room="1000" x="540" y="230" font-size="35" text-anchor="middle" fill="#101828" style="paint-order:stroke;stroke:white;stroke-width:9">${t('Average drift since 2025')}</text>`);
+    drawLayer(`${badge(525, 65, t('North · 33 km/year'), colour)}${badge(525, 363, t('South · 9 km/year'), colour)}<text data-room="1000" x="540" y="230" class="map-words" font-size="35" text-anchor="middle">${t('Average drift since 2025')}</text>`);
     return;
   }
   const { S, G, R, date } = spaceWeather;
@@ -281,31 +285,61 @@ function drawReport(step) {
   const isWeather = item.topic === 'Space weather';
   byId('period').textContent = `${isWeather ? 'NOAA' : monthName(item.month)} · ${t(item.topic)}`;
   if (isWeather) byId('key').textContent = worldTime(spaceWeather.date) + ' · NOAA';
-  else byId('key').textContent = item.topic === 'Ride prices' ? t('Already in use · Tap title for source') : t('Tap the title for details and sources');
+  else if (item.topic === 'Ride prices') byId('key').textContent = t('Already in use');
   if (item.place === 'Earth') {
     drawSpaceReport(step);
     return;
   }
   lightCountries([item.place], colour);
   const [x, y] = places[item.place];
-  const signX = x > 540 ? 240 : 840;
+  const signX = x > 540 ? 280 : 800;
   drawLayer(`<path d="M${x} ${y} L${signX} 255" stroke="${colour}" stroke-dasharray="8 9" stroke-width="4"/>${pin(x, y, colour)}<circle class="ping" cx="${x}" cy="${y}" r="26" fill="none" stroke="${colour}" stroke-width="5"/>${badge(signX, 255, t(item.place), colour)}`);
 }
 
 const DRAWINGS = { month: drawMonth, income: drawIncomeStep, carer: drawCarerStory, journey: drawJourney, report: drawReport };
 
-function drawStep(step, number) {
+function drawStories() {
+  const buttons = STORIES.map(({ kind, name }) => `<button type="button" class="chip" data-action="openStory" data-argument="${kind}">${name}</button>`);
+  drawContent(byId('chapters'), buttons.join(''));
+}
+
+/** Shows where people are: the open story, and one small bar for each of its steps. */
+function drawPosition({ kind, number, colour }) {
+  for (const button of byId('chapters').children) button.setAttribute('aria-pressed', String(button.dataset.argument === kind));
+  const { length } = stepsOf(kind);
+  byId('step-count').textContent = `${number + 1} / ${length}`;
+  const progress = byId('progress');
+  if (progress.children.length !== length) drawContent(progress, '<i></i>'.repeat(length));
+  progress.style.setProperty('--step-colour', colour);
+  Array.from(progress.children).forEach((bar, index) => {
+    bar.className = index === number ? 'is-now' : '';
+    bar.toggleAttribute('data-done', index < number);
+  });
+  byId('pick-report').hidden = kind !== 'report';
+}
+
+const GUIDE_PARTS = {
+  'layers=place': t('Where AI runs'), 'layers=brain': t('The brain of an AI'), 'layers=app': t('AI apps'), 'layers=helper': t('AI helpers'),
+  settings: t('AI settings'), steps: t('My steps'), costs: t('My costs'),
+};
+
+function drawGuideLink(guidePart) {
+  const link = byId('guide-link');
+  link.hidden = !guidePart;
+  if (!guidePart) return;
+  link.href = '#' + guidePart;
+  link.textContent = `🧠 ${t('Learn: {part}', { part: GUIDE_PARTS[guidePart] })}`;
+}
+
+function drawStep(step) {
   for (const country of world.querySelectorAll('.newsSpot')) country.classList.remove('newsSpot');
   drawContent(layer, '');
+  byId('key').textContent = '';
   route.style.display = step.kind === 'income' ? '' : 'none';
   DRAWINGS[step.kind](step);
   byId('caption').textContent = step.item?.topic === 'Space weather' ? spaceConditions() : t(step.words);
-  // The round starts with the journeys, so the first small bar belongs to the first journey.
-  const place = (number + STEPS.length - FIRST_JOURNEY) % STEPS.length;
-  Array.from(byId('progress').children).forEach((bar, index) => {
-    bar.style.background = index === place ? step.colour : '';
-    if (index < place) bar.style.background = '#8192a7';
-  });
+  drawPosition(step);
+  drawGuideLink(step.item?.guide);
 }
 
 /* The part that moves in every picture. "done" goes from 0 to 1 during one step. */
@@ -320,7 +354,8 @@ const MOVES = {
     lines.forEach((line, index) => {
       const part = Math.min(1, Math.max(0, (done - 0.09) / 0.81));
       // The dot starts and stops at the edge of a station, 39 units from its middle.
-      const point = drawnLines[line].getPointAtLength(39 + (lineLengths[line] - 78) * part);
+      const length = drawnLines[line].getTotalLength();
+      const point = drawnLines[line].getPointAtLength(39 + (length - 78) * part);
       const dot = byId('dot' + index);
       dot.setAttribute('transform', `translate(${point.x} ${point.y})`);
       dot.style.opacity = Math.min(1, done * 10, (1 - done) * 10);
@@ -350,13 +385,13 @@ function paint() {
   const step = STEPS[number];
   if (number !== shownStep) {
     shownStep = number;
-    drawStep(step, number);
+    drawStep(step);
   }
   MOVES[step.kind](step, (elapsed % STEP_LENGTH_MS) / STEP_LENGTH_MS);
 }
 
 function drawFrame(now) {
-  if (!moving) return;
+  if (!moving || !onScreen) return;
   if (lastFrameTime) elapsed += Math.min(LONGEST_FRAME_MS, now - lastFrameTime);
   lastFrameTime = now;
   paint();
@@ -367,8 +402,18 @@ function setMoving(shouldMove) {
   moving = shouldMove;
   cancelAnimationFrame(frame);
   lastFrameTime = 0;
-  byId('runFlow').textContent = moving ? `Ⅱ ${t('Pause')}` : `▶ ${t('Play')}`;
+  byId('play-story').textContent = moving ? `Ⅱ ${t('Pause')}` : `▶ ${t('Play')}`;
   if (moving) frame = requestAnimationFrame(drawFrame);
+}
+
+/** Drawing needs the real size of the words, so a map that was hidden draws its step again. */
+function followScreen([{ isIntersecting }]) {
+  if (onScreen === isIntersecting) return;
+  onScreen = isIntersecting;
+  if (!onScreen) return;
+  shownStep = -1;
+  paint();
+  setMoving(moving);
 }
 
 function showStep(number) {
@@ -410,15 +455,15 @@ function showDetails() {
   else openCard(DETAILS[step.kind](step));
 }
 
-const backToSpaceWeather = () => `<button type="button" data-action="spaceWeather">${t('Back')}</button>`;
+const backToSpaceWeather = () => `<button type="button" class="tool-button" data-action="spaceWeather">${t('Back')}</button>`;
 
 function showSpaceWeather() {
   changeCard(`<h2>${t('Space weather')}</h2><small>NOAA · ${worldTime(spaceWeather.date)}</small><p>${spaceConditions()}</p><small>${t('Zero means below storm level. Strong solar storms can affect radio and satellite navigation. Solar radiation here measures particles in space. It does not measure your personal exposure.')}</small>
-    <div class="brief"><button type="button" data-action="poles"><b>${t('Magnetic poles')}</b>${t('Drift and reversal')}</button><button type="button" data-action="effects"><b>${t('Life on Earth')}</b>${t('Sea, weather and clocks')}</button></div>${sourceLink('noaa', t('Latest NOAA report'))} · ${sourceLink('scales', t('Readings'))}`);
+    <div class="brief"><button type="button" class="tool-button" data-action="poles"><b>${t('Magnetic poles')}</b>${t('Drift and reversal')}</button><button type="button" class="tool-button" data-action="effects"><b>${t('Life on Earth')}</b>${t('Sea, weather and clocks')}</button></div>${sourceLink('noaa', t('Latest NOAA report'))} · ${sourceLink('scales', t('Readings'))}`);
 }
 
 function showPoles() {
-  changeCard(`<h2>${t('Moving magnetic poles')}</h2><small>${t('NOAA · December 2026 · Average since 2025')}</small><p>${t('North · 33 km per year')}</p><div class="bar"><i style="width:94%;background:${COLOURS.blue}"></i></div><p>${t('South · 9 km per year')}</p><div class="bar"><i style="width:26%;background:${COLOURS.purple}"></i></div>
+  changeCard(`<h2>${t('Moving magnetic poles')}</h2><small>${t('NOAA · December 2026 · Average since 2025')}</small><p>${t('North · 33 km per year')}</p><div class="fact-bar"><i style="width:94%;background:${COLOURS.blue}"></i></div><p>${t('South · 9 km per year')}</p><div class="fact-bar"><i style="width:26%;background:${COLOURS.purple}"></i></div>
     <p>${t('Speed tells us how fast a pole moves. Neither speed shows a sudden surge in this report. The model expects north to slow gradually.')}</p><p>${t('Earth’s field is weaker over part of the South Atlantic. The weak area has moved west. Drift alone cannot tell us when the poles will swap.')}</p>${sourceLink('x2', t('NOAA field report'))} · ${sourceLink('rev', t('USGS on reversals'))} ${backToSpaceWeather()}`);
 }
 
@@ -435,24 +480,30 @@ const REPORT_GROUPS = [
 
 function listReports() {
   const groups = REPORT_GROUPS.map(({ name, reports }) => {
-    const buttons = reports.map((number) => `<button type="button" style="padding:4px" data-action="countryReport" data-argument="${number}">${t(HEADLINES[number].place)}</button>`);
+    const buttons = reports.map((number) => `<button type="button" class="tool-button" data-action="countryReport" data-argument="${number}">${t(HEADLINES[number].place)}</button>`);
     return `<div><b>${name}</b>${buttons.join(' ')}</div>`;
   });
-  changeCard(`<button type="button" data-action="replayJourney">${t('Replay the AI journey')}</button><h2>${t('Country reports · 2026')}</h2><small>${t('Selected examples. Tap a place to see it on the map.')}</small><div class="brief">${groups.join('')}</div><small>${t('No report here confirms universal payments that automatically change every month with prices.')}</small>`);
+  changeCard(`<h2>${t('Country reports · 2026')}</h2><small>${t('Selected examples. Tap a place to see it on the map.')}</small><div class="brief">${groups.join('')}</div><small>${t('No report here confirms universal payments that automatically change every month with prices.')}</small>`);
 }
 
 function showReport(number) {
   playAfterCard = false;
   closeCard();
-  showStep(FIRST_REPORT + Number(number));
+  showStep(firstStepOf('report') + Number(number));
 }
 
-function replayJourney() {
-  playAfterCard = false;
-  closeCard();
-  elapsed = FIRST_JOURNEY * STEP_LENGTH_MS;
+function openStory(kind) {
+  elapsed = firstStepOf(kind) * STEP_LENGTH_MS;
   paint();
-  setMoving(!motionIsReduced());
+  setMoving(moving);
+}
+
+/** The AI Guide points to its story with one word, like "place" for "layers=place". */
+function showGuideStory(part) {
+  const number = JOURNEYS.findIndex(({ guide }) => guide?.split('=').pop() === part);
+  if (number < 0) return;
+  showStep(firstStepOf('journey') + number);
+  byId('pan').scrollIntoView({ block: 'center' });
 }
 
 function repaintSpaceWeather() {
@@ -483,12 +534,11 @@ function refreshSpaceWeather() {
 export function startJourney(countryPlaces) {
   // Number() makes sure that only numbers reach the drawings.
   places = Object.fromEntries(Object.entries(countryPlaces).map(([name, place]) => [name, place.map(Number)]));
-  byId('runFlow').onclick = () => setMoving(!moving);
-  byId('prev').onclick = () => showStep(shownStep - 1);
+  drawStories();
+  byId('play-story').onclick = () => setMoving(!moving);
+  byId('previous').onclick = () => showStep(shownStep - 1);
   byId('next').onclick = () => showStep(shownStep + 1);
-  byId('period').onclick = showDetails;
-  byId('news').onclick = listReports;
-  byId('space').onclick = showSpaceWeather;
+  byId('more').onclick = showDetails;
   document.addEventListener('visibilitychange', () => { lastFrameTime = 0; });
   whenCardOpens(() => {
     playAfterCard = moving;
@@ -500,11 +550,13 @@ export function startJourney(countryPlaces) {
   });
   paint();
   setMoving(moving);
+  new IntersectionObserver(followScreen).observe(byId('pan'));
+  whenPartOpens('map', showGuideStory);
   refreshSpaceWeather();
   setInterval(() => { if (!document.hidden) refreshSpaceWeather(); }, NEWS_EVERY_MS);
 }
 
 /** The buttons of this file. atlas.js runs the one named in data-action. */
 export const journeyActions = {
-  spaceWeather: showSpaceWeather, poles: showPoles, effects: showEffects, countryReport: showReport, replayJourney,
+  spaceWeather: showSpaceWeather, poles: showPoles, effects: showEffects, countryReport: showReport, listReports, openStory,
 };

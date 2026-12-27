@@ -5,6 +5,7 @@
  * Connects to: ./ai-guide.js, ./ai-lessons.json
  */
 import { t } from './i18n.js';
+import { mapLink } from './ai-parts.js';
 import { choiceRow, makeElement, makePicture } from './page-parts.js';
 
 const WHO_NEEDS_IT = {
@@ -51,5 +52,6 @@ export function showSettings(panel, { lessons }) {
     makeElement('h2', t('Settings are the knobs on the stove')),
     makeElement('p', t('You can use AI well without touching any of them. The most useful one comes first. The examples are made up.')),
     boxes,
+    mapLink('settings'),
   );
 }
