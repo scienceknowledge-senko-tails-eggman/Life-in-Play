@@ -54,9 +54,24 @@ export function kitchenStory(story) {
   const caption = makeElement('div');
   caption.setAttribute('aria-live', 'polite');
   caption.setAttribute('aria-atomic', 'true');
+  // Keep each reader’s choice of detail open when they switch tasks.
+  function addDetail(label, open = false) {
+    const detail = makeElement('details');
+    detail.open = open;
+    const body = makeElement('div');
+    detail.append(makeElement('summary', t(label)), body);
+    section.append(detail);
+    return body;
+  }
+
   const title = t(story.title);
   const choices = story.steps.map(({ id, name }, position) => ({ id, label: `${position + 1}. ${t(name)}` }));
   const controls = choiceRow(title, choices, showStep);
+
+  section.append(makeElement('h2', title), makeElement('p', t(story.intro)), scene, controls.row, caption);
+  const solution = addDetail(story.solutionLabel, true);
+  const background = addDetail(story.backgroundLabel);
+  const jobs = addDetail(story.jobsLabel);
 
   function showStep(id) {
     const position = story.steps.findIndex((step) => step.id === id);
@@ -64,10 +79,13 @@ export function kitchenStory(story) {
     controls.show(id);
     for (const drawing of drawings) drawing.classList.toggle('is-current', drawing.dataset.stop === id);
     scene.style.setProperty('--station', position);
-    caption.replaceChildren(makeElement('p', t(step.action)), makeElement('p', t(step.protect)), makeElement('p', t(step.people)));
+    caption.replaceChildren(makeElement('p', t(step.problem)));
+    solution.replaceChildren(makeElement('p', t(step.solution)));
+    background.replaceChildren(makeElement('p', t(step.action)), makeElement('p', t(step.protect)));
+    if (id === 'ask') background.append(makeElement('p', t(story.basics)));
+    jobs.replaceChildren(makeElement('p', t(step.people)));
   }
 
-  section.append(makeElement('h2', title), makeElement('p', t(story.intro)), scene, controls.row, caption);
   showStep(story.steps[0].id);
   return section;
 }
