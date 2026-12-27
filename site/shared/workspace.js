@@ -8,7 +8,7 @@
 import { buildGraphicsPanel } from './graphics-panel.js';
 import { localizeStatic, t } from './i18n.js';
 import { inSpace } from './pane.js';
-import { FOCUS_CHANGED, openAddress, PICK_THING } from './space.js';
+import { FOCUS_CHANGED, openAddress, pickerContext, PICK_THING } from './space.js';
 import { revealPanel } from './scroll-panel.js';
 import {
   applyCustomLook,
@@ -235,12 +235,38 @@ function toggleParty() {
 
 sections?.addEventListener('click', () => (current.sidebar ? closeSections() : openSections()));
 sidebarCloseButton?.addEventListener('click', () => closeSections());
+// Keep the original controls in place so page-specific actions and live updates still work.
+function groupTools() {
+  const heading = header?.querySelector('.workspace-tools-title');
+  if (!heading) return;
+  const groups = document.createElement('div');
+  groups.className = 'tool-groups';
+  groups.setAttribute('role', 'group');
+  groups.setAttribute('aria-label', t('Tools'));
+  for (const [group, label] of Object.entries({ general: 'General', appearance: 'Appearance', device: 'Device' })) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = t(label);
+    button.setAttribute('aria-pressed', String(group === 'general'));
+    button.addEventListener('click', () => {
+      header.dataset.group = group;
+      for (const choice of groups.children) choice.setAttribute('aria-pressed', String(choice === button));
+      header.scrollTop = 0;
+    });
+    groups.append(button);
+  }
+  header.dataset.group = 'general';
+  heading.after(groups);
+}
+
+groupTools();
+
 function setTools(open, returnFocus = false) {
   toolsOpen = open;
   renderWorkspaceNavigation();
   if (open && header) {
     header.scrollTop = 0;
-    lookButton?.focus({ preventScroll: true });
+    header.querySelector('.tool-groups [aria-pressed="true"]')?.focus({ preventScroll: true });
   } else if (returnFocus) topbar?.focus({ preventScroll: true });
 }
 
@@ -581,8 +607,6 @@ function collectFeatures() {
 }
 
 function createQuickJumpItem(item, selected, { onHover, onOpen }) {
-  const row = document.createElement('div');
-  row.className = 'quick-jump-row';
   const link = document.createElement('a');
   link.className = 'quick-jump-item';
   link.href = item.href;
@@ -599,24 +623,25 @@ function createQuickJumpItem(item, selected, { onHover, onOpen }) {
     event.preventDefault();
     // The page behind the dialog must not open the same link a second time.
     event.stopPropagation();
-    onOpen(item, false);
+    onOpen(item);
   });
-  row.append(link);
-  if (item.ownWindow) return row;
-  const besideButton = document.createElement('button');
-  besideButton.type = 'button';
-  besideButton.className = 'quick-jump-beside';
-  besideButton.textContent = t('Side by side');
-  besideButton.setAttribute('aria-label', t('Open {thing} side by side', { thing: item.label }));
-  besideButton.addEventListener('click', () => onOpen(item, true));
-  row.append(besideButton);
-  return row;
+  return link;
+}
+
+const ACTIVITIES_PER_PAGE = 6;
+
+function pickerButton(label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = t(label);
+  button.addEventListener('click', action);
+  return button;
 }
 
 function createQuickJumpDialog() {
   const items = collectFeatures();
   // `beside` is true when people asked for a second thing next to the first one.
-  const state = { tag: 'all', selectedIndex: 0, filtered: items.slice(), beside: false };
+  const state = { selectedIndex: 0, filtered: [], beside: false, first: null };
 
   const dialog = document.createElement('dialog');
   dialog.className = 'quick-jump-dialog';
@@ -631,44 +656,96 @@ function createQuickJumpDialog() {
   const input = document.createElement('input');
   input.type = 'search';
   input.className = 'quick-jump-input';
-  input.placeholder = 'Search pages and tools…';
+  input.placeholder = t('Search');
   input.setAttribute('aria-label', 'Search pages and tools');
   input.autocomplete = 'off';
 
-  const closeButton = document.createElement('button');
-  closeButton.type = 'button';
+  const closeButton = pickerButton('×', () => dialog.close());
+  closeButton.setAttribute('aria-label', t('Close'));
   closeButton.className = 'quick-jump-close';
-  closeButton.textContent = 'Esc';
-  closeButton.addEventListener('click', () => dialog.close());
-  head.append(input, closeButton);
+  head.append(title, closeButton);
 
-  const pills = document.createElement('div');
-  pills.className = 'quick-jump-pills';
-  const pillButtons = [];
+  const filter = document.createElement('select');
+  filter.setAttribute('aria-label', t('Filter'));
+  for (const [id, label] of Object.entries(TAG_LABELS)) filter.add(new Option(t(label), id));
+  const controls = document.createElement('div');
+  controls.className = 'picker-controls';
+  const besideButton = pickerButton('Side by side', () => chooseMode(!state.beside));
+  controls.append(input, filter, besideButton);
 
   const list = document.createElement('div');
   list.className = 'quick-jump-list';
+  const foot = document.createElement('div');
+  foot.className = 'quick-jump-foot';
+  const count = document.createElement('span');
+  count.setAttribute('role', 'status');
+  const previous = pickerButton('Previous', () => turnPage(-1));
+  const next = pickerButton('Next', () => turnPage(1));
+  for (const button of [previous, next]) {
+    button.setAttribute('aria-label', button.textContent);
+    button.className = 'picker-page';
+  }
+  const tools = pickerButton('Tools', () => {
+    dialog.close();
+    if (focusMode) setFocusMode(false);
+    setTools(true);
+  });
+  foot.append(previous, count, next, tools);
+  dialog.append(head, controls, list, foot);
+  localizeStatic(dialog);
+  document.body.append(dialog);
+
+  const pageNumber = () => Math.floor(state.selectedIndex / ACTIVITIES_PER_PAGE);
+  const pageCount = () => Math.ceil(state.filtered.length / ACTIVITIES_PER_PAGE);
+
+  function turnPage(direction) {
+    const pages = pageCount();
+    if (pages < 2) return;
+    state.selectedIndex = ((pageNumber() + direction + pages) % pages) * ACTIVITIES_PER_PAGE;
+    showPage();
+  }
 
   const highlightSelection = () => {
+    const start = pageNumber() * ACTIVITIES_PER_PAGE;
     const nodes = list.querySelectorAll('.quick-jump-item');
     nodes.forEach((node, index) => {
-      node.classList.toggle('is-selected', index === state.selectedIndex);
-      if (index === state.selectedIndex) node.scrollIntoView({ block: 'nearest' });
+      node.classList.toggle('is-selected', start + index === state.selectedIndex);
+      if (start + index === state.selectedIndex) node.scrollIntoView({ block: 'nearest' });
     });
   };
 
-  const openItem = (item, beside) => {
+  function openItem(item) {
     dialog.close();
-    openAddress(item.address, { beside: beside || state.beside });
-  };
+    openAddress(item.address, { beside: state.beside });
+  }
 
-  const renderResults = () => {
+  function chooseMode(beside) {
+    state.beside = beside;
+    besideButton.setAttribute('aria-pressed', String(beside));
+    title.textContent = t(beside ? 'Choose the second thing' : 'Open something');
+    if (beside && state.first) title.textContent = state.first.label + ' · ' + title.textContent;
+    dialog.setAttribute('aria-label', title.textContent);
+    renderResults();
+  }
+
+  function renderResults() {
     const term = input.value.trim().toLowerCase();
     state.filtered = items.filter(item => {
-      if (state.tag !== 'all' && !item.tags.includes(state.tag)) return false;
+      if (state.beside && (item.ownWindow || item === state.first)) return false;
+      if (filter.value !== 'all' && !item.tags.includes(filter.value)) return false;
       return !term || item.label.toLowerCase().includes(term) || item.keywords.includes(term);
     });
     state.selectedIndex = 0;
+    showPage();
+  }
+
+  function showPage() {
+    const pages = pageCount();
+    const start = pageNumber() * ACTIVITIES_PER_PAGE;
+    previous.hidden = pages < 2;
+    next.hidden = pages < 2;
+    list.classList.toggle('has-pages', pages > 1);
+    count.textContent = pages ? `${pageNumber() + 1} / ${pages}` : '';
     list.replaceChildren();
     if (!state.filtered.length) {
       const empty = document.createElement('p');
@@ -677,86 +754,50 @@ function createQuickJumpDialog() {
       list.append(empty);
       return;
     }
-    state.filtered.forEach((item, index) => {
+    state.filtered.slice(start, start + ACTIVITIES_PER_PAGE).forEach((item, index) => {
       const onHover = () => {
-        state.selectedIndex = index;
+        state.selectedIndex = start + index;
         highlightSelection();
       };
-      list.append(createQuickJumpItem(item, index === state.selectedIndex, { onHover, onOpen: openItem }));
+      list.append(createQuickJumpItem(item, start + index === state.selectedIndex, { onHover, onOpen: openItem }));
     });
-  };
-
-  for (const [id, text] of Object.entries(TAG_LABELS)) {
-    const pillButton = document.createElement('button');
-    pillButton.type = 'button';
-    pillButton.className = 'quick-jump-pill';
-    pillButton.dataset.tag = id;
-    pillButton.textContent = text;
-    pillButton.setAttribute('aria-pressed', String(id === 'all'));
-    pillButton.addEventListener('click', () => {
-      state.tag = id;
-      for (const button of pillButtons) button.setAttribute('aria-pressed', String(button.dataset.tag === id));
-      renderResults();
-      input.focus();
-    });
-    pillButtons.push(pillButton);
-    pills.append(pillButton);
   }
 
-  const foot = document.createElement('div');
-  foot.className = 'quick-jump-foot';
-  const actions = [
-    ['Colors & Layout', () => openLookStudio()],
-    ['Graphics & sound', () => openLookStudio('graphics')],
-    ['Work together', toggleParty],
-    ['Tools', () => setTools(true)],
-    ['Focus Mode', () => setFocusMode(!focusMode)],
-  ];
-  for (const [label, handler] of actions) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'quick-jump-action';
-    button.textContent = label;
-    button.addEventListener('click', () => {
-      dialog.close();
-      handler();
-    });
-    foot.append(button);
-  }
-
-  dialog.append(title, head, pills, list, foot);
-  localizeStatic(dialog);
-  document.body.append(dialog);
-
+  filter.addEventListener('change', renderResults);
   input.addEventListener('input', renderResults);
   input.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown' && state.filtered.length) {
+    if (!state.filtered.length || event.isComposing) return;
+    if (event.key === 'Enter') {
       event.preventDefault();
-      state.selectedIndex = (state.selectedIndex + 1) % state.filtered.length;
-      highlightSelection();
-    } else if (event.key === 'ArrowUp' && state.filtered.length) {
-      event.preventDefault();
-      state.selectedIndex = (state.selectedIndex - 1 + state.filtered.length) % state.filtered.length;
-      highlightSelection();
-    } else if (event.key === 'Enter' && state.filtered[state.selectedIndex]) {
-      event.preventDefault();
-      openItem(state.filtered[state.selectedIndex], false);
+      openItem(state.filtered[state.selectedIndex]);
+      return;
     }
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    const before = pageNumber();
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    const length = state.filtered.length;
+    state.selectedIndex = (state.selectedIndex + step + length) % length;
+    if (before !== pageNumber()) showPage();
+    highlightSelection();
   });
 
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
 
   dialog.openPalette = beside => {
     input.value = '';
-    state.tag = 'all';
-    state.beside = beside;
-    title.textContent = t(beside ? 'Choose the second thing' : 'Open something');
-    list.classList.toggle('is-choosing-second', beside);
-    for (const button of pillButtons) button.setAttribute('aria-pressed', String(button.dataset.tag === 'all'));
-    renderResults();
+    filter.value = 'all';
+    const context = pickerContext();
+    state.first = items.find(item => item.address === context.key);
+    besideButton.hidden = !context.key;
+    chooseMode(beside || context.beside);
     dialog.showModal();
+    dialog.scrollTop = 0;
     if (!isTouchOrCompact()) {
       input.focus({ preventScroll: true });
     }
@@ -765,6 +806,7 @@ function createQuickJumpDialog() {
 }
 
 function openQuickJump(beside = false) {
+  if (toolsOpen) setTools(false);
   if (!jumpDialog) jumpDialog = createQuickJumpDialog();
   jumpDialog.openPalette(beside);
 }

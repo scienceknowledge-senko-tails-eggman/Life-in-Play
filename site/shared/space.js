@@ -377,6 +377,13 @@ function pressLink(address) {
   link.remove();
 }
 
+// A standalone page counts as the first choice. An empty Home has nothing to pair yet.
+export function pickerContext() {
+  if (!panes) return { key: thingKey(clean(location.href) || location.pathname.slice(1), knownKeys), beside: false };
+  const active = space.things.find(thing => thing.id === space.active);
+  return { key: active?.key, beside: Boolean(active) && space.view === 'beside' };
+}
+
 /** Opens a thing from anywhere: inside the space, or from a page that people opened on its own. */
 export function openAddress(address, options) {
   const target = clean(address);

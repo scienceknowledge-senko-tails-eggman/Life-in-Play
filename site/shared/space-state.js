@@ -66,8 +66,11 @@ function inOpenOrder(space, ids) {
 }
 
 /** Opens a thing, or goes back to it when it is open already. `full` is true when too many things are open. */
-export function openThing(space, { address, key }, room, { beside = false } = {}) {
-  const start = beside && space.shown.length ? { ...space, view: 'beside' } : space;
+export function openThing(space, { address, key }, room, { beside } = {}) {
+  // Ordinary links keep the current view. The picker can explicitly switch back to one.
+  let start = space;
+  if (beside && space.shown.length) start = { ...space, view: 'beside' };
+  if (beside === false) start = { ...space, view: 'one' };
   const open = space.things.find(thing => thing.key === key);
   if (open) return { space: showThing(start, open.id, room), id: open.id, full: false };
   if (space.things.length >= MAX_OPEN) return { space, id: null, full: true };
