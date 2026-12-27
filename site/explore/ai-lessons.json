@@ -8,7 +8,7 @@
     "name": "Ask",
     "action": "Your phone is a small computer. It follows instructions. An app is a set of instructions that lets you do something, like ask the cook a question.",
     "protect": "Privacy starts here. The cook needs your ingredients. Leave out your name and address.",
-    "people": "Web and mobile developers build the place where you type, on a website or in a phone app."
+    "people": "Frontend developers build the parts you see and use on a website or phone app, like the box where you type and the Send button."
    },
    {
     "id": "send",
@@ -22,14 +22,14 @@
     "name": "Cook",
     "action": "The AI is like a cook who has seen many recipes. It uses patterns it learned to suggest tomato toast.",
     "protect": "A recipe might say “share all my notes”. The AI can mistake those words for your order. The app should ask you before sharing anything.",
-    "people": "AI developers test how the cook answers. App developers decide what the cook can actually do."
+    "people": "Backend developers build the part that takes your question to the AI cook and brings the answer back. AI developers test the answers. App developers set limits on what the cook can do."
    },
    {
     "id": "save",
     "name": "Save",
     "action": "Suppose you save the recipe. Your account is like your own shelf in a shared kitchen.",
     "protect": "Signing in helps the app know who you are. It still needs to check which shelves you may open.",
-    "people": "Platform engineers keep the shared kitchen running. App and security engineers check that each person can open only the right shelves."
+    "people": "Database engineers organise the recipe shelves so you can find your saved recipes again. Platform engineers keep the kitchen running. App and security engineers check who can open each shelf."
    },
    {
     "id": "check",

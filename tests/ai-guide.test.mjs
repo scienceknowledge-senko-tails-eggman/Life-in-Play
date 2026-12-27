@@ -187,6 +187,14 @@ test('the AI kitchen connects each task to protection and people in every langua
   }
 });
 
+test('the kitchen introduces each role where its work appears', () => {
+  const roles = { ask: 'Frontend developers', cook: 'Backend developers', save: 'Database engineers' };
+  for (const [id, role] of Object.entries(roles)) {
+    const step = lessons.kitchen.steps.find((item) => item.id === id);
+    assert.ok(step.people.includes(role), role);
+  }
+});
+
 test('the toaster example explains all three ideas in every guide language', () => {
   assert.deepEqual(lessons.toaster.map(({ name }) => name), ['Automation', 'Artificial intelligence (AI)', 'Machine learning']);
   for (const language of ['ar', 'es', 'fr', 'hi', 'pt', 'zh']) {
