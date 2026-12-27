@@ -7,6 +7,7 @@
 import { t } from './i18n.js';
 import { makeButton, makeElement, makePicture } from './page-parts.js';
 import { factList } from './ai-parts.js';
+import { kitchenStory } from './ai-kitchen.js';
 
 function layerBox(layer, number, openCompare) {
   const box = makeElement('details', undefined, 'ai-layer');
@@ -64,6 +65,7 @@ export function showLayers(panel, { lessons, facts, openCompare, openTab }) {
   boxes.append(...lessons.layers.map((layer, position) => layerBox(layer, position + 1, openCompare)));
   boxes.firstElementChild.open = true;
   panel.replaceChildren(
+    kitchenStory(lessons.kitchen),
     makeElement('h2', t('AI has 5 layers')),
     makeElement('p', t('Every AI name you hear belongs to one of these boxes. Think of a kitchen. Open one box at a time.')),
     boxes,

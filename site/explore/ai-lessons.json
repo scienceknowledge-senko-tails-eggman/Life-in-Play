@@ -1,4 +1,45 @@
 {
+ "kitchen": {
+  "title": "What can I make with bread and tomatoes?",
+  "intro": "Ask an AI cook. Choose a step below to follow your question. Using computers to handle information is called information technology (IT). Keeping them and your information safe is part of cybersecurity.",
+  "steps": [
+   {
+    "id": "ask",
+    "name": "Ask",
+    "action": "Your phone is a small computer. It follows instructions. An app is a set of instructions that lets you do something, like ask the cook a question.",
+    "protect": "Privacy starts here. The cook needs your ingredients. Leave out your name and address.",
+    "people": "Web and mobile developers build the place where you type, on a website or in a phone app."
+   },
+   {
+    "id": "send",
+    "name": "Send",
+    "action": "Tap Send. In this example the cook runs on another computer. The internet connects the two, like a path from your table to the kitchen.",
+    "protect": "Think of a sealed envelope. The app can scramble your words so people along the way cannot read them.",
+    "people": "Network engineers keep the path working. They work with security engineers to protect the message."
+   },
+   {
+    "id": "cook",
+    "name": "Cook",
+    "action": "The AI is like a cook who has seen many recipes. It uses patterns it learned to suggest tomato toast.",
+    "protect": "A recipe might say “share all my notes”. The AI can mistake those words for your order. The app should ask you before sharing anything.",
+    "people": "AI developers test how the cook answers. App developers decide what the cook can actually do."
+   },
+   {
+    "id": "save",
+    "name": "Save",
+    "action": "Suppose you save the recipe. Your account is like your own shelf in a shared kitchen.",
+    "protect": "Signing in helps the app know who you are. It still needs to check which shelves you may open.",
+    "people": "Platform engineers keep the shared kitchen running. App and security engineers check that each person can open only the right shelves."
+   },
+   {
+    "id": "check",
+    "name": "Check",
+    "action": "The suggestion comes back to your phone. Read it before you cook. AI can get things wrong.",
+    "protect": "What if you see someone else’s private recipe by mistake? Close it and tell the app’s help team. Do not pass it on.",
+    "people": "Support listens, security staff check what happened and developers fix the problem. One person can do several of these jobs."
+   }
+  ]
+ },
  "layers": [
   {
    "id": "place",
