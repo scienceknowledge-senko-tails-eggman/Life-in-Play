@@ -67,6 +67,8 @@ export function showLayers(panel, { lessons, facts, openCompare, openTab }) {
     makeElement('h2', t('AI has 5 layers')),
     makeElement('p', t('Every AI name you hear belongs to one of these boxes. Think of a kitchen. Open one box at a time.')),
     boxes,
+    makeElement('h2', t('How does the toaster know when to stop?')),
+    factList(lessons.toaster.map(({ name, what }) => [t(name), t(what)])),
     makeElement('h2', t('Same company, different things')),
     makeElement('p', t('These names sound alike, but they are not the same thing.')),
     familyTable(facts.families),
