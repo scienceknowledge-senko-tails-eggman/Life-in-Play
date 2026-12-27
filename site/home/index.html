@@ -17,6 +17,7 @@
   <script src="./governance.js" type="module"></script>
   <script src="./town-square.js" type="module"></script>
   <script src="./homepage-customizer.js" type="module"></script>
+  <script src="./life.js" type="module"></script>
   <script src="./things.js" type="module"></script>
   <link rel="stylesheet" href="./usage-meter.css">
   <script src="./usage-meter.js" type="module"></script>
@@ -56,11 +57,47 @@
             <a class="star-thing" href="./atlas.html" data-star-thing="atlas.html"><span><strong>World Atlas</strong><small>See where goods, money, people and power go around the world.</small></span></a>
             <a class="star-thing" href="./ai.html" data-star-thing="ai.html"><span><strong>AI Guide</strong><small>See what each AI does and costs, and start in small steps.</small></span></a>
           </div>
-          <div class="pairs">
-            <h2>Good together</h2>
-<!-- Pairs -->
+          <div class="life" id="life" hidden>
+            <h2>What keeps a school lunch on the table?</h2>
+            <p>Imagine every task could be done by AI or robots and everyone had enough to live on. Work could be a choice. What would you keep doing for joy? This is a possibility, not a prediction.</p>
+            <p>One meal, nine kinds of work. Pick one to see what breaks without it.</p>
+            <div class="life-controls">
+              <label><span class="life-label">Choose a field</span><select id="life-field"></select></label>
+              <button type="button" id="life-next">Next field</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="life-story"></p>
+              <a class="life-lesson" id="life-lesson"><img alt="" width="72" height="54"><strong></strong></a>
+            </div>
+            <div class="life-controls">
+              <a id="life-atlas">Explore with World Atlas</a>
+              <a id="life-create">Make your own version</a>
+            </div>
+            <p>Compare two countries in the Atlas. How could a change in prices affect this lunch? Add your idea to the lesson.</p>
+            <details>
+              <summary>What already happens?</summary>
+              <p>FarmBot plants seeds. Volunteers still grow food together in London. AlphaGo beat a champion in the game of Go. People still meet at clubs to play with friends.</p>
+              <div class="life-sources" data-i18n-skip>
+                <a href="https://software.farm.bot/v12/FarmBot-Software/how-to-guides/plant-your-first-garden">FarmBot</a>
+                <a href="https://www.walthamforest.gov.uk/health-and-wellbeing/support-and-community-services-your-area/our-pastures-community-garden">Our Pastures</a>
+                <a href="https://deepmind.google/research/alphago/">AlphaGo</a>
+                <a href="https://www.britgo.org/play.html">British Go Association</a>
+              </div>
+            </details>
+            <details>
+              <summary>Can a beginner catch up?</summary>
+              <p>AI can explain a first step in your language. Starting is easier for some. Others lack access, interest or time to keep going. Age, culture, physical abilities and how you think can change what helps and how fast you learn.</p>
+              <p>An experienced baker might question an AI timer because the dough still feels dense. That clue tells them when to wait and when to ask a better question. A beginner can catch up or go further with practice and feedback. Two loaves can taste alike even when only one baker knows why the dough rose.</p>
+              <p>Either can fall behind by ignoring a useful tool or trusting it blindly. Tell AI the room is cold. Ask how that affects dough. Test a small batch and judge the result yourself.</p>
+            </details>
           </div>
         </div>
+        <details class="life-pairs">
+          <summary>Good together</summary>
+          <div class="pairs">
+<!-- Pairs -->
+          </div>
+        </details>
       </section>
 
       <section class="homepage-shortcuts-section" id="homepage-shortcuts" data-home-section="shortcuts" aria-label="Your note" hidden></section>
