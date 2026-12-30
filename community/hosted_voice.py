@@ -18,7 +18,7 @@ from server import callable_room
 
 
 ACTIVITY_PAGES = frozenset({
-    "/", "/life.html", "/games.html", "/games/godot/", "/uploads.html", "/media.html", "/study.html",
+    "/", "/life.html", "/art.html", "/games.html", "/games/godot/", "/uploads.html", "/media.html", "/study.html",
     "/languages.html", "/religion.html", "/sessions.html", "/task.html", "/feedback.html", "/community.html",
     "/computer.html", "/themes.html", "/commons.html", "/account.html", "/books.html", "/youtube.html",
     "/music.html", "/terminal.html", "/downloads.html",

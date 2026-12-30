@@ -6,7 +6,7 @@
  */
 
 /* ---------- The tabs on every Daily life page ---------- */
-/* The same width on all four pages, so the tabs never jump when people switch. */
+/* The same width on every page, so the tabs never jump when people switch. */
 main.shell:has(> .life-tabs) { width: min(1240px, 100% - 20px); max-width: none; }
 .learn-hub-tabs.life-tabs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .life-tabs .learn-hub-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 46px; padding: 8px 16px; font-size: 1rem; font-weight: 600; text-decoration: none; }
@@ -113,14 +113,17 @@ main .life-today .today-name { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-we
   .life-buttons { grid-column: 1 / -1; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 }
 @media (max-width: 699px) {
-  .learn-hub-tabs.life-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .life-tabs .learn-hub-tab { flex-direction: column; gap: 2px; padding: 6px 3px; font-size: .88rem; text-align: center; overflow-wrap: anywhere; }
+  .learn-hub-tabs.life-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .life-tabs .learn-hub-tab { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .84rem; text-align: center; overflow-wrap: anywhere; }
 }
 @media (max-width: 560px) {
   .life-home { grid-template-columns: minmax(0, 1fr); grid-template-areas: "roof" "quiet" "living" "kitchen" "garden"; }
   .life-room[data-room="living"] { border-inline-start-width: 4px; border-block-width: 0 4px; }
   [data-room="kitchen"] .life-objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .life-today { padding: 14px; gap: 10px 14px; }
+}
+@media (max-width: 359px) {
+  .learn-hub-tabs.life-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 319px) {
   .learn-hub-tabs.life-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -12,7 +12,8 @@ const places = [
   ['World Atlas', 'atlas.html', ['atlas', 'world', 'country', 'map']],
   ['AI Guide', 'atlas.html#layers', ['ai', 'chatgpt', 'claude', 'gemini', 'robot']],
   ['Daily life', 'life.html', ['life', 'home', 'learn', 'study', 'quiz', 'book']],
-  ['Make things', 'media.html#make', ['create', 'draw', 'art', 'make', 'code']],
+  ['Art Quest', 'art.html', ['art', 'paint', 'photo', 'animation', 'film']],
+  ['Make things', 'media.html#make', ['create', 'draw', 'make', 'code']],
   ['Games', 'games.html', ['play', 'game', 'chess', 'bored']],
   ['Room Hub', 'community.html', ['chat', 'talk', 'friend', 'room']],
 ];

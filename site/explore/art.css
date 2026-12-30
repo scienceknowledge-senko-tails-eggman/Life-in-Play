@@ -1,0 +1,148 @@
+/*
+ * Art Quest
+ * What it does: Styles the game, the twelve tiles, and the four small steps of each kind of art.
+ * Branch: main
+ * Connects to: ./art.html, ./art.js, ./art-level.js, ./art-try.js, ./life.css, ../shared/game-look.css
+ */
+:is(#art-home, #art-level)[hidden] { display: none; }
+
+/* ---------- The picture: the game and everything people play with ---------- */
+.art-stage { position: relative; overflow: hidden; border: 4px solid #1d1540; border-radius: 22px; background: #1d1540; }
+.art-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 17px; }
+.art-canvas.is-pad { touch-action: none; cursor: crosshair; }
+.art-canvas:focus-visible { outline: 4px solid #ffd23d; outline-offset: -6px; }
+.art-start { position: absolute; inset: 0; width: max-content; height: max-content; margin: auto; min-height: 60px; padding: 12px 30px; font-size: 1.3rem; }
+.art-start[hidden] { display: none; }
+main .art-say { position: absolute; inset-block-start: 14px; inset-inline: 0; width: fit-content; max-width: min(78%, 560px); margin: 0 auto; padding: 10px 18px; border: 3px solid #1d1540; border-radius: 18px; background: #fff; color: #1d1540; font-size: clamp(.95rem, 1.6vw, 1.2rem); font-weight: 600; line-height: 1.35; text-align: center; }
+.art-say:empty { display: none; }
+
+/* ---------- The game and its tiles ---------- */
+.life-main .art-step .game-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 50px; padding: 10px 20px; }
+.art-world { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: 22px; }
+.art-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-block-start: 12px; }
+.art-keys { display: flex; gap: 8px; }
+.art-key { min-width: 62px; min-height: 54px; font-size: 1.3rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.art-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.art-buttons .chip, .art-level-top .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; text-decoration: none; }
+.art-buttons .chip:disabled { opacity: .5; }
+.art-photo-note:empty, .art-status:empty { display: none; }
+.art-photo-note { margin: 10px 0 0; }
+.art-world-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-block-end: 12px; }
+.art-world-top h2 { margin: 0; font-size: 1.25rem; }
+.art-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.art-tile { display: grid; grid-template-rows: 1fr auto; border: 2px solid var(--line); border-radius: 16px; background: var(--theme-surface); color: var(--theme-surface-ink); overflow: hidden; }
+.art-tile[data-on] { border-color: var(--theme-accent); background: var(--theme-tint); }
+.art-tile a { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 9px 5px 5px; color: inherit; text-align: center; text-decoration: none; line-height: 1.15; }
+.art-tile a:hover strong { text-decoration: underline; }
+.art-tile-picture { font-size: 1.7rem; line-height: 1.2; }
+.art-tile strong { display: block; font-size: .95rem; overflow-wrap: anywhere; }
+.art-tile small { display: block; font-size: .8rem; }
+.art-tile small:empty { display: none; }
+/* The switch looks like a real one: a ball that slides. */
+.art-tile-switch { display: grid; place-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.art-tile-switch::before { content: ""; box-sizing: border-box; width: 52px; height: 28px; border: 2px solid var(--theme-surface-ink); border-radius: 14px; background: radial-gradient(circle at 12px 50%, var(--theme-surface-ink) 8px, transparent 9px); }
+.art-tile-switch[aria-checked="true"]::before { border-color: var(--theme-accent); background: radial-gradient(circle at 36px 50%, var(--theme-accent-ink) 8px, transparent 9px) var(--theme-accent); }
+[dir="rtl"] .art-tile-switch::before { transform: scaleX(-1); }
+main .art-change { min-height: 1.5em; margin: 12px 0 0; font-size: 1.05rem; font-weight: 650; }
+.art-wish { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 24px 0 10px; padding: 16px 20px; border: 2px solid var(--line); border-radius: 18px; background: var(--theme-surface); color: var(--theme-surface-ink); font-size: 1.1rem; }
+.art-wish select { flex: 1 1 16rem; min-width: 0; min-height: 48px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--theme-tint); color: inherit; font: inherit; }
+
+/* ---------- One kind of art ---------- */
+.art-level-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.art-level-head { display: flex; align-items: center; gap: 18px; margin: 16px 0 14px; }
+.art-level-picture { flex: none; display: grid; place-items: center; width: 78px; height: 78px; border-radius: 20px; background: #f3f0ff; font-size: 2.6rem; }
+.art-level-head h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.1; }
+.art-level-head h1:focus { outline: none; }
+main .art-level-head p { max-width: 64ch; margin: 6px 0 0; font-size: 1.12rem; line-height: 1.45; }
+.choice-row.art-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 18px; overflow: visible; padding: 0; }
+.art-steps .choice-button { justify-content: center; min-width: 0; min-height: 52px; overflow-wrap: anywhere; line-height: 1.15; }
+#art-level .choice-button { color: var(--theme-surface-ink); background: var(--theme-surface); }
+#art-level .choice-button[aria-pressed="true"] { border-color: var(--theme-accent); background: var(--theme-tint); box-shadow: inset 0 0 0 2px var(--theme-accent); }
+#art-level .art-steps .choice-button[aria-pressed="true"] { background: var(--theme-accent); color: var(--theme-accent-ink); }
+main .art-hint { max-width: 70ch; margin: 0 0 12px; font-size: 1.08rem; }
+.art-step h2 { margin: 0 0 10px; font-size: 1.35rem; }
+.art-step h3 { margin: 6px 0 0; font-size: 1.1rem; }
+
+/* Beside the picture there is room for the choices, so people see what changes. */
+.art-try { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-content: start; gap: 0 22px; }
+.art-try > * { grid-column: 2; }
+.art-try > .art-stage { grid-column: 1; grid-row: 1 / span 12; align-self: start; }
+.art-try .choice-row { flex-wrap: wrap; margin: 10px 0; padding: 0; overflow: visible; }
+.art-try .choice-button { flex: 1 1 auto; min-height: 46px; padding: 6px 12px; }
+main .art-caption { min-height: 4.4em; margin: 0; font-size: 1.1rem; line-height: 1.45; }
+.art-caption strong { display: block; font-size: 1.25rem; }
+.art-play { justify-self: start; min-width: 150px; margin-block: 4px 8px; }
+.art-switches { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.art-switch { flex: 1 1 auto; min-height: 46px; padding: 6px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--theme-surface); color: var(--theme-surface-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.art-switch::before { content: "○ "; }
+.art-switch[aria-pressed="true"] { border-color: var(--theme-accent); background: var(--theme-accent); color: var(--theme-accent-ink); }
+.art-switch[aria-pressed="true"]::before { content: "● "; }
+.art-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; margin: 10px 0; font-weight: 650; }
+.art-slider input { grid-column: 1 / -1; width: 100%; min-height: 34px; margin: 0; accent-color: var(--theme-accent); }
+.art-slider output { font-variant-numeric: tabular-nums; }
+.art-colours .choice-button::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--dot); }
+.art-adds { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 20px 0; padding: 16px 20px; border: 3px solid var(--theme-accent); border-radius: 20px; background: var(--theme-surface); color: var(--theme-surface-ink); }
+.art-adds p { flex: 1 1 14rem; margin: 0; color: inherit; font-size: 1.08rem; }
+.art-adds .art-status { flex: 1 1 100%; font-weight: 650; }
+
+.art-question { margin: 0 0 26px; }
+.art-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.art-cards.is-small { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.art-card { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 2px solid var(--line); border-radius: 16px; background: var(--theme-surface); color: var(--theme-surface-ink); line-height: 1.4; }
+.art-question .art-card { align-items: flex-start; }
+.art-card :is(strong, span) { display: block; }
+.art-card strong { font-size: 1.1rem; }
+.art-card-picture { flex: none; font-size: 1.7rem; }
+main .art-tip { display: flex; align-items: flex-start; gap: 10px; max-width: none; margin: 10px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--theme-tint); color: var(--theme-surface-ink); line-height: 1.5; }
+
+.art-tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.art-task { padding: 18px 20px; border: 2px solid var(--line); border-radius: 20px; background: var(--theme-surface); color: var(--theme-surface-ink); }
+.art-task :is(p, h2) { margin: 0 0 8px; color: inherit; }
+.art-task-place { font-weight: 700; }
+.art-task ol { display: grid; gap: 10px; margin: 14px 0 18px; padding-inline-start: 1.5em; font-size: 1.06rem; line-height: 1.45; }
+main .art-task .art-apps { margin: 16px 0 0; }
+.art-apps a { display: inline-block; padding: 8px 6px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+  .art-world, .art-try { grid-template-columns: minmax(0, 1fr); }
+  .art-try > *, .art-try > .art-stage { grid-column: 1; grid-row: auto; }
+  .art-try > .art-stage { margin-block-end: 12px; }
+  main .art-caption { min-height: 0; margin-block-end: 8px; }
+  .art-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .art-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .choice-row.art-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .art-level-picture { width: 58px; height: 58px; font-size: 2rem; }
+  .art-under { justify-content: center; }
+  main .art-say { inset-block-start: 6px; max-width: 88%; padding: 6px 10px; border-width: 2px; font-size: .85rem; }
+}
+@media (max-width: 319px) {
+  .choice-row.art-steps { grid-template-columns: minmax(0, 1fr); }
+  .art-level-head { display: grid; }
+  /* On a watch, each art has the full width, so long names stay whole. */
+  .art-tiles { grid-template-columns: minmax(0, 1fr); }
+  .art-tile a { grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: center; gap: 2px 8px; text-align: start; }
+  .art-tile small { grid-column: 1 / -1; }
+  .art-keys { width: 100%; }
+  .art-key { flex: 1 1 0; min-width: 0; padding-inline: 0; }
+  .art-start { min-height: 0; padding: 6px 16px; font-size: 1rem; }
+  .art-try .choice-button { flex-basis: 100%; min-width: 0; }
+  .art-wish select { flex-basis: 100%; }
+}
+
+/* ---------- Comfort settings ---------- */
+[data-high-contrast] :is(.art-tile, .art-card, .art-task, .art-adds, .art-wish, .art-switch, .art-tip) { border: 2px solid #111; background: #fff; color: #111; }
+[data-high-contrast] .life-main :is(.game-button, .chip) { border: 2px solid #111; border-radius: 14px; background: #fff; color: #111; }
+[data-high-contrast] .art-switch[aria-pressed="true"], [data-high-contrast] #art-level .art-steps .choice-button[aria-pressed="true"] { background: #111; color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion], [data-site-motion="off"]) {
+    & .art-tile, & .art-tile-switch::before { transition: background-color .18s, border-color .18s, transform .16s; }
+    & .art-tile:hover { transform: translateY(-3px); }
+    & .art-tile[data-on] .art-tile-picture { animation: art-joins .4s ease-out; }
+    & .art-step { animation: art-arrives .22s ease-out; }
+  }
+}
+@keyframes art-joins { 50% { transform: scale(1.35) rotate(-8deg); } }
+@keyframes art-arrives { from { opacity: .4; translate: 0 8px; } }

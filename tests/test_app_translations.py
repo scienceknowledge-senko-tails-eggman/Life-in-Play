@@ -43,7 +43,8 @@ class AppTranslationTests(unittest.TestCase):
     def test_website_only_asks_for_words_it_can_translate(self):
         atlas_scripts = set((ROOT / "site/atlas").rglob("*.js"))
         ai_scripts = set((ROOT / "site/explore").glob("ai-*.js"))
-        missing = words_in(set((ROOT / "site").rglob("*.js")) - atlas_scripts - ai_scripts) - SITE["es"].keys()
+        art_scripts = set((ROOT / "site/explore").glob("art*.js"))
+        missing = words_in(set((ROOT / "site").rglob("*.js")) - atlas_scripts - ai_scripts - art_scripts) - SITE["es"].keys()
         # The name GitHub is the same in every language.
         self.assertEqual(missing - {"GitHub"}, set())
         # World Atlas has its own word lists.
@@ -52,6 +53,9 @@ class AppTranslationTests(unittest.TestCase):
         # The AI Guide adds its own words to the words of every page.
         ai_words = check_translations.load("es", check_translations.AI_FOLDER)
         self.assertEqual(words_in(ai_scripts) - ai_words.keys() - SITE["es"].keys(), set(), "Add these to prototype/i18n/ai/*.json")
+        # Art Quest does the same.
+        art_words = check_translations.load("es", check_translations.ART_FOLDER)
+        self.assertEqual(words_in(art_scripts) - art_words.keys() - SITE["es"].keys(), set(), "Add these to prototype/i18n/art/*.json")
 
     def test_messages_about_voting_and_speed_limits_are_translated(self):
         messages = set()

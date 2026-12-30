@@ -14,7 +14,7 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(check_translations.find_problems(), [], "Run: python3 tools/check_translations.py")
 
     def test_pages_with_their_own_words_are_complete_in_every_language(self):
-        for folder in (check_translations.ATLAS_FOLDER, check_translations.AI_FOLDER):
+        for folder in (check_translations.ATLAS_FOLDER, check_translations.AI_FOLDER, check_translations.ART_FOLDER):
             with self.subTest(folder.name):
                 catalogs = {language: check_translations.load(language, folder) for language in check_translations.LANGUAGES}
                 self.assertEqual(check_translations.find_problems(catalogs), [], "Run: python3 tools/check_translations.py")
