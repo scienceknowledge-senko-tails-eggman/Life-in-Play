@@ -84,8 +84,11 @@ export const SOUND_TRIES = {
   sound: {
     paint: paintSound, playButton: true,
     // The picture needs the finished sound, so the page waits for it.
-    async prepare({ choice, more }) {
+    async prepare(state) {
+      const { choice, more } = state;
       const buffer = await makeSound(choice, more);
+      // People already chose another sound while this one was made.
+      if (state.choice !== choice || state.more !== more) return 0;
       shown = { bars: loudnessBars(buffer), seconds: buffer.duration, buffer };
       return buffer.duration;
     },

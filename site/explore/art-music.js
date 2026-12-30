@@ -82,11 +82,7 @@ export function changeParts(partsOn) {
   for (const [name, { gain }] of playing.parts) gain.gain.setTargetAtTime(partsOn.has(name) ? 1 : 0, playing.out.currentTime, 0.03);
 }
 
-/** Plays a song in a loop. Returns the time when it started, for moving pictures. */
-export async function playSong(id, partsOn = new Set(PARTS)) {
-  stopSong();
-  const wish = latestWish;
-  if (musicIsOff()) return;
+async function startSong(id, partsOn, wish) {
   const out = openSpeaker();
   if (!finished.has(id)) finished.set(id, Promise.all(PARTS.map((part) => makePart(id, part))));
   const loops = await finished.get(id);
@@ -106,6 +102,13 @@ export async function playSong(id, partsOn = new Set(PARTS)) {
     return [name, { loop, gain }];
   }));
   playing = { id, out, start, volume, parts };
+}
+
+/** Plays a song in a loop. A song that cannot play never stops the page, and the next click tries it again. */
+export function playSong(id, partsOn = new Set(PARTS)) {
+  stopSong();
+  if (musicIsOff()) return;
+  startSong(id, partsOn, latestWish).catch(() => finished.delete(id));
 }
 
 /** How far the song is, from 0 to 1, or null when no sound plays. */

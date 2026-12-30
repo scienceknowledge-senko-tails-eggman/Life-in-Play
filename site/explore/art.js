@@ -100,4 +100,5 @@ window.addEventListener('hashchange', () => showPage(false));
 // The same page can be open twice, side by side.
 window.addEventListener('storage', () => { if (!byId('art-home').hidden) { Object.assign(memory.record, makeArtRecord(deviceStorage()).record); showGame(); } });
 showPage(true);
-document.fonts?.ready.then(() => { if (!byId('art-home').hidden) showGame(); });
+// The picture needs the letters of the site. Without them, it keeps the letters of the device.
+document.fonts?.ready.then(() => { if (!byId('art-home').hidden) showGame(); }).catch(() => {});

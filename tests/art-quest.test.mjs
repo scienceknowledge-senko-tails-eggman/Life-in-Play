@@ -94,6 +94,21 @@ test('everything people can choose has a sound or a picture', async (context) =>
   assert.doesNotThrow(() => paintWorld(page, { camera: 0, look: 'boxes' }));
 });
 
+test('a song that could not play once is tried again', async (context) => {
+  pretendBrowser();
+  let tries = 0;
+  globalThis.AudioContext = class { state = 'running'; };
+  globalThis.OfflineAudioContext = class { constructor() { tries++; throw new Error('no sound here'); } };
+  context.after(() => { delete globalThis.AudioContext; delete globalThis.OfflineAudioContext; });
+  const { musicIsOff, playSong } = await (await flatSite(context))('art-music.js');
+  assert.equal(musicIsOff(), false);
+  for (const expected of [PARTS.length, PARTS.length * 2]) {
+    playSong('rock');
+    await new Promise((resolve) => { setTimeout(resolve, 5); });
+    assert.equal(tries, expected);
+  }
+});
+
 test('the page remembers choices, and damaged data starts again', () => {
   const storage = fakeStorage();
   const saved = makeArtRecord(storage);
