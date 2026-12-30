@@ -49,6 +49,8 @@ export function makeTry(level) {
   let request = 0;
   // How long the picture moves before it stops by itself. Most of them never stop.
   let endsAt = Infinity;
+  // A sound can be ready after people left. Then it stays quiet.
+  let isClosed = false;
 
   function draw() {
     context.save();
@@ -108,13 +110,21 @@ export function makeTry(level) {
     bubble.textContent = words ? t(words) : '';
   }
 
-  async function changed(what, pressed) {
-    showCaption(pressed);
-    if (recipe.prepare) endsAt = await recipe.prepare(state);
+  function showChange(what) {
     if (recipe.playsAtOnce && what !== 'open') { start(); return; }
     if (what !== 'open') recipe.changed?.(state, what);
     if (recipe.film && what === 'choice') { start(); return; }
     if (!state.moving) draw();
+  }
+
+  function changed(what, pressed) {
+    showCaption(pressed);
+    if (!recipe.prepare) { showChange(what); return; }
+    recipe.prepare(state).then((length) => {
+      if (!length || isClosed) return;
+      endsAt = length;
+      showChange(what);
+    }).catch(draw);
   }
 
   const playButton = makeButton('', () => (state.moving ? hold() : start()), 'game-button is-main art-play');
@@ -168,10 +178,9 @@ export function makeTry(level) {
   }
 
   showPlayButton();
-  changed('open').then(() => {
-    if (recipe.moves && !motionIsReduced()) start();
-  });
+  changed('open');
+  if (recipe.moves && !motionIsReduced()) start();
   // Titles are painted into the picture, so they need the letters of the site first.
-  document.fonts?.ready.then(() => { if (!state.moving) draw(); });
-  return { node, stop() { cancelAnimationFrame(request); state.moving = false; recipe.stop?.(); } };
+  document.fonts?.ready.then(() => { if (!state.moving) draw(); }).catch(() => {});
+  return { node, stop() { isClosed = true; cancelAnimationFrame(request); state.moving = false; recipe.stop?.(); } };
 }
