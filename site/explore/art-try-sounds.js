@@ -14,7 +14,7 @@ const ROW_HEIGHT = VIEW.height / PARTS.length;
 const OFF_COLOUR = '#4a4870';
 
 /* ---------- Music: every note is a bar. Higher bars are higher notes. ---------- */
-function paintMusic(context, { choice, on, moving }, seconds) {
+function paintMusic(context, { choice, switchedOn, moving }, seconds) {
   context.fillStyle = '#1b1838';
   context.fillRect(0, 0, VIEW.width, VIEW.height);
   const place = songPlace() ?? (moving ? seconds % songSeconds(choice) / songSeconds(choice) : 0);
@@ -31,8 +31,8 @@ function paintMusic(context, { choice, on, moving }, seconds) {
     own.forEach((note, i) => {
       const start = note.start / STEPS_IN_SONG;
       const long = Math.max(0.008, note.long / STEPS_IN_SONG);
-      const sounds = moving && on.has(part) && place >= start && place < start + long;
-      context.fillStyle = on.has(part) ? PART_COLOURS[part] : OFF_COLOUR;
+      const sounds = moving && switchedOn.has(part) && place >= start && place < start + long;
+      context.fillStyle = switchedOn.has(part) ? PART_COLOURS[part] : OFF_COLOUR;
       if (sounds) context.fillStyle = '#ffffff';
       const height = sounds ? 20 : 14;
       context.fillRect(start * VIEW.width + 1, top + ROW_HEIGHT - 26 - (heights[i] - lowest) / range * (ROW_HEIGHT - 46), long * VIEW.width - 3, height);
@@ -73,11 +73,11 @@ function paintSound(context, { moving }, seconds) {
 export const SOUND_TRIES = {
   music: {
     paint: paintMusic, playButton: true,
-    start: ({ choice, on }) => playSong(choice, on),
-    changed({ choice, on, moving }, what) {
+    start: ({ choice, switchedOn }) => playSong(choice, switchedOn),
+    changed({ choice, switchedOn, moving }, what) {
       if (!moving) return;
-      if (what === 'switch') changeParts(on);
-      else playSong(choice, on);
+      if (what === 'switch') changeParts(switchedOn);
+      else playSong(choice, switchedOn);
     },
     stop: stopSong,
   },

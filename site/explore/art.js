@@ -15,7 +15,7 @@ import { makeElement, makePicture, moveFocusTo } from './page-parts.js';
 const byId = (id) => document.getElementById(id);
 const memory = makeArtRecord(deviceStorage());
 const flagPicture = new Image();
-const game = makeGame({ arts: () => memory.record.on, flag: () => (flagPicture.naturalWidth ? flagPicture : null) });
+const game = makeGame({ arts: () => memory.record.inGame, flag: () => (flagPicture.naturalWidth ? flagPicture : null) });
 let openPart = { stop() {} };
 
 /* ---------- The twelve tiles. Each one opens a kind of art, and has a switch for the game. ---------- */
@@ -32,7 +32,7 @@ const tiles = levels.map((level) => {
   button.setAttribute('role', 'switch');
   button.setAttribute('aria-label', t('{art} in the game', { art: t(level.name) }));
   button.addEventListener('click', () => {
-    const isOn = !memory.record.on.has(level.id);
+    const isOn = !memory.record.inGame.has(level.id);
     memory.putInGame(level.id, isOn);
     byId('art-change').textContent = isOn ? `${level.picture} ${t(level.adds)}` : '';
     showGame();
@@ -42,18 +42,18 @@ const tiles = levels.map((level) => {
 });
 
 function showGame() {
-  const { on, done, drawing } = memory.record;
+  const { inGame, done, drawing } = memory.record;
   if (flagPicture.getAttribute('src') !== drawing && drawing) flagPicture.src = drawing;
   for (const { level, tile, note, button } of tiles) {
-    const isOn = on.has(level.id);
+    const isOn = inGame.has(level.id);
     button.setAttribute('aria-checked', String(isOn));
     tile.toggleAttribute('data-on', isOn);
     const tried = ['hand', 'computer'].some((place) => done.has(`${level.id}:${place}`));
     note.textContent = tried ? t('✋ Done for real') : '';
   }
-  const inGame = levels.filter(({ id }) => on.has(id));
-  byId('art-count').textContent = t('{n} of {total} in your game', { n: inGame.length, total: levels.length });
-  game.refresh(inGame.map(({ name }) => t(name)));
+  const levelsInGame = levels.filter(({ id }) => inGame.has(id));
+  byId('art-count').textContent = t('{n} of {total} in your game', { n: levelsInGame.length, total: levels.length });
+  game.refresh(levelsInGame.map(({ name }) => t(name)));
 }
 flagPicture.addEventListener('load', showGame);
 

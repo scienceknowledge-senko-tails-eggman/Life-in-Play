@@ -22,14 +22,14 @@ export function readArtRecord(storage) {
   } catch {
     // Blocked or damaged storage starts an empty record.
   }
-  return { on: new Set(names(saved.on)), done: new Set(names(saved.done)), drawing: isDrawing(saved.drawing) ? saved.drawing : '' };
+  return { inGame: new Set(names(saved.inGame)), done: new Set(names(saved.done)), drawing: isDrawing(saved.drawing) ? saved.drawing : '' };
 }
 
 export function makeArtRecord(storage) {
   const record = readArtRecord(storage);
   const saveChange = makeSaver({
     record, storage, storageKey: STORAGE_KEY, read: readArtRecord,
-    pack: ({ on, done, drawing }) => ({ on: [...on], done: [...done], drawing }),
+    pack: ({ inGame, done, drawing }) => ({ inGame: [...inGame], done: [...done], drawing }),
   });
   const mark = (list, name, isOn) => saveChange(() => {
     if (isOn) record[list].add(name);
@@ -37,8 +37,8 @@ export function makeArtRecord(storage) {
   });
   return {
     record,
-    putInGame: (art, isOn) => mark('on', art, isOn),
-    putAllInGame: (arts) => saveChange(() => { record.on = new Set(arts); }),
+    putInGame: (art, isOn) => mark('inGame', art, isOn),
+    putAllInGame: (arts) => saveChange(() => { record.inGame = new Set(arts); }),
     markDone: (task, isDone) => mark('done', task, isDone),
     keepDrawing: (drawing) => saveChange(() => { record.drawing = isDrawing(drawing) ? drawing : ''; }),
   };

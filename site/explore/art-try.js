@@ -33,7 +33,7 @@ export function makeTry(level) {
   const recipe = TRIES[level.id];
   const state = {
     choice: choices[0]?.[0], more: more[0]?.[0],
-    on: new Set(STARTS_FULL.has(level.id) ? switches.map(([id]) => id) : []),
+    switchedOn: new Set(STARTS_FULL.has(level.id) ? switches.map(([id]) => id) : []),
     amount: slider?.[3] ?? 0, second: second?.[3] ?? 0, moving: false,
   };
   const node = makeElement('div', undefined, 'art-try');
@@ -142,13 +142,13 @@ export function makeTry(level) {
     for (const item of switches) {
       const [id, name] = item;
       const button = makeButton(t(name), () => {
-        const isOn = !state.on.has(id);
-        if (isOn) state.on.add(id);
-        else state.on.delete(id);
+        const isOn = !state.switchedOn.has(id);
+        if (isOn) state.switchedOn.add(id);
+        else state.switchedOn.delete(id);
         button.setAttribute('aria-pressed', String(isOn));
         changed('switch', item);
       }, 'art-switch');
-      button.setAttribute('aria-pressed', String(state.on.has(id)));
+      button.setAttribute('aria-pressed', String(state.switchedOn.has(id)));
       row.append(button);
     }
     node.append(row);
