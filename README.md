@@ -30,7 +30,7 @@ This site belongs to the people who use it, not to one person. It started from a
 
 ## The Town Square
 
-The Town Square is on the home page, right below the list of things. You can also open it next to something else. It has six tabs:
+The Town Square is on the home page (press **Votes**), and it is a tab of **Daily life**. It has six tabs:
 
 | Tab | What you can do |
 | --- | --- |
@@ -88,17 +88,17 @@ To add one: [run your own copy](docs/run-your-own.md), then open a pull request 
 
 The home page asks **What do you want to do?** and shows everything in one list. There are no sections to learn.
 
-- **World Atlas** and **AI Guide** are the big tiles at the top. They open the same page, at the map or at the guide.
+- **Daily life** is the big tile at the top. Its tabs stand in 4 small groups: **Today** (My day, Town Square, Island), **Learn** (Explore, Quizzes, Notes, 3D Books), **World** (World Atlas, AI Guide, Languages, Religion library), and **Create** (Make things, Art Quest). **Learn**, **World**, and **Create** also have their own door on the home page.
+- Four more things have tabs: **Room Hub** (Rooms, Listening Room, YouTube), **Retro & web games** (Retro consoles, Flash games, itch.io games), **Apps** (Download apps, Cloud Apps), and **Account & feedback**. The search finds every tab by its name.
 - **Good together** opens two things at once, like Chess and YouTube.
 - **All things** is the full list. Filter it with **Calm**, **Quick**, **With people**, **Make things**, or **Real world**.
 - **Continue** brings back what you had open last time.
-- The **Town Square** comes right after the list.
 
 ### One thing or many things
 
 - **One thing** shows a single thing, big and calm. The others wait, and nothing is lost.
 - **Side by side** shows two things at once, or three on a wide screen. Drag the line between them to change their size.
-- Everything you open keeps running. Music plays on while you play chess. You can have up to 8 things open.
+- Everything you open keeps running. Music plays on while you play chess, and a call goes on while you choose a song. You can have up to 8 things open.
 - Copy the address to share the same pair with a friend.
 
 ### The bar at the top
@@ -116,8 +116,8 @@ You can choose **Edit main page** to change what the home page shows. The **Isla
 
 ### See and learn
 
-- **World Atlas & AI:** One page for the map and the AI Guide. Focus on one tab, or keep the map open beside the guide. The map has short stories about how money, digital identity, and AI change daily life. Compare two countries. **AI and prices** compares three buyers and one seller. Its future budgets are made-up examples, not predictions. In 7 languages.
-- **Daily life:** The heart of the site. Try an idea on the screen, then try the same idea for real with things at home. Grow a bean, race two ice cubes, or build a paper bridge. Tell the page what happened, and your small home on the screen wakes up and grows. Your results stay on your device. **My day**, **Explore**, **Quizzes**, **Notes**, **3D Books**, **Art Quest**, and **Make things** are tabs of this one place.
+- **World Atlas & AI:** The map and the AI Guide, two tabs of Daily life. Focus on one, or keep the map open beside the guide. The map has short stories about how money, digital identity, and AI change daily life. Compare two countries. **AI and prices** compares three buyers and one seller. Its future budgets are made-up examples, not predictions. In 7 languages.
+- **Daily life:** The heart of the site. Try an idea on the screen, then try the same idea for real with things at home. Grow a bean, race two ice cubes, or build a paper bridge. Tell the page what happened, and your small home on the screen wakes up and grows. Your results stay on your device. Learning, the World Atlas, languages, the Town Square, the Island, and making things are tabs of this one place.
 - **Explore:** One place for everything to see, read, play, and hear. It has 14 topics, each a living 3D world with a short story, a game on 3 levels, a quick quiz, and a video. It also shows what people share: games, animations, videos, pictures, music, 3D books, whiteboards, articles, and posts. Choose one kind, several, or all of them, and filter by subject. Switch any 3D world between 8 art styles: realistic, cartoon, retro, pixel art, oil painting, pencil sketch, neon, and dream.
 - **Quizzes:** Start a quiz with friends. Choose **Casual** (your own pace) or **Competitive** (with a live scoreboard).
 - **Notes and 3D Books:** Make private notebooks and whiteboards. Invite a friend to edit with you. Turn a document into a 3D book you can flip through.

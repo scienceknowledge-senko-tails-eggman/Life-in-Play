@@ -89,15 +89,18 @@ test('every button of the atlas has something to do', () => {
   for (const name of used) assert.match(scripts, new RegExp(`\\b${name}(?:,|:|\\(| \\})`), name);
 });
 
-test('each tab opens its own panel, and only the map is open at the start', () => {
+test('each tab of the guide opens its own panel, and only the map is open at the start', () => {
   const tabs = [...page.matchAll(/aria-controls="([\w-]+)" data-tab="(\w+)"/g)].map(([, panel, name]) => [name, panel]);
-  assert.deepEqual(tabs.map(([name]) => name), ['map', 'layers', 'compare', 'settings', 'steps', 'costs']);
+  assert.deepEqual(tabs.map(([name]) => name), ['layers', 'compare', 'settings', 'steps', 'costs']);
   for (const [name, panel] of tabs) {
     assert.equal(panel, `panel-${name}`);
     const [tag] = page.match(new RegExp(`<section[^>]* id="${panel}"[^>]*>`));
     assert.match(tag, /role="tabpanel"/);
-    assert.equal(/ hidden/.test(tag), name !== 'map', name);
+    assert.match(tag, / hidden/, name);
   }
+  // The map opens from the tabs of Daily life, so it needs no second button here.
+  const [map] = page.match(/<section[^>]* id="panel-map"[^>]*>/);
+  assert.doesNotMatch(map, / hidden/);
 });
 
 test('every AI story leads to a part of the AI Guide that exists', () => {

@@ -9,16 +9,17 @@ import build_hosted_assets
 
 
 class AtlasEntryTest(unittest.TestCase):
-    def test_daily_life_atlas_and_ai_guide_are_the_stars_of_the_first_screen(self):
+    def test_daily_life_and_its_three_other_groups_are_the_stars_of_the_first_screen(self):
         home = build_hosted_assets.render_vercel("index.html")
         opening = home.split('class="start"')[1].split('class="things"')[0]
-        self.assertLess(opening.index("<strong>Daily life</strong>"), opening.index("<strong>World Atlas</strong>"))
         self.assertIn('class="star-thing is-core" href="./life.html"', opening)
-        # The Atlas and the guide live on one page: the map first, and the guide in its own tab.
-        for address, name in (("./atlas.html", "World Atlas"), ("./atlas.html#layers", "AI Guide")):
+        for address, name in (("./sessions.html#subjects", "Learn"), ("./atlas.html#map", "World"), ("./media.html#make", "Create")):
             with self.subTest(name):
                 self.assertIn(f'class="star-thing" href="{address}"', opening)
-                self.assertIn(f"<strong>{name}</strong>", opening)
+                self.assertLess(opening.index("<strong>Daily life</strong>"), opening.index(f"<strong>{name}</strong>"))
+        # The doors also tell what is behind them.
+        for name in ("World Atlas", "AI Guide", "Languages", "Art Quest"):
+            self.assertIn(f"<span>{name}</span>", opening)
         self.assertIn('data-tab="layers"', build_hosted_assets.render_vercel("atlas.html"))
         self.assertNotIn("data-star-thing=", home)
 

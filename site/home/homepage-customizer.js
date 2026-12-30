@@ -22,32 +22,33 @@ const SECTION_LABELS = {
 };
 
 // Each choice belongs to one or more entries of the wall, named by their address in site/things.json.
-// Some names are parts of a bigger thing, like "create" and "study" in Daily life. Saved home pages still use them.
+// Some names are parts of a bigger thing, like "atlas" and "study" in Daily life. Saved home pages still use them.
+// The first name of each thing is the one people see in the editor.
 const OPTION_CATALOG = {
-  atlas: { title: 'World Atlas & AI', things: ['atlas.html'] },
-  ai: { title: 'AI Guide', things: ['atlas.html'] },
   learn: { title: 'Daily life', things: ['life.html'] },
+  atlas: { title: 'World Atlas & AI', things: ['life.html'] },
+  ai: { title: 'AI Guide', things: ['life.html'] },
   games: { title: 'Games', things: ['games.html'] },
   chat: { title: 'Room Hub', things: ['community.html'] },
   commons: { title: '3D World Clubhouse', things: ['community.html'] },
   create: { title: 'Make things', things: ['life.html'] },
   study: { title: 'Notes', things: ['life.html'] },
-  uploads: { title: 'Languages & Religion', things: ['uploads.html'] },
-  languages: { title: 'Languages', things: ['uploads.html'] },
+  uploads: { title: 'Languages & Religion', things: ['life.html'] },
+  languages: { title: 'Languages', things: ['life.html'] },
   sessions: { title: 'Live quizzes', things: ['life.html'] },
-  music: { title: 'Listening Room', things: ['music.html'] },
-  youtube: { title: 'YouTube', things: ['youtube.html'] },
+  music: { title: 'Listening Room', things: ['community.html'] },
+  youtube: { title: 'YouTube', things: ['community.html'] },
   books: { title: '3D Books', things: ['life.html'] },
-  computer: { title: 'Cloud Apps', things: ['computer.html'] },
   terminal: { title: 'Code, Terminal & AI', things: ['terminal.html'] },
-  religion: { title: 'Religion Library', things: ['uploads.html'] },
+  religion: { title: 'Religion Library', things: ['life.html'] },
   themes: { title: 'Theme Library', things: ['themes.html'] },
-  feedback: { title: 'Feedback & Voting', things: ['feedback.html'] },
-  downloads: { title: 'Native Apps', things: ['downloads.html'] },
+  feedback: { title: 'Account & feedback', things: ['account.html'] },
+  downloads: { title: 'Apps', things: ['downloads.html'] },
+  computer: { title: 'Cloud Apps', things: ['downloads.html'] },
 };
 const isSameThing = (id, other) => OPTION_CATALOG[id].things[0] === OPTION_CATALOG[other].things[0];
 // People can always reach these, also when they hide everything else.
-const ALWAYS_SHOWN = new Set(['account.html', 'feedback.html', 'index.html#town-square']);
+const ALWAYS_SHOWN = new Set(['account.html']);
 
 const DEFAULT_CONFIG = {
   headline: '',

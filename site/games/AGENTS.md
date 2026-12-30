@@ -5,7 +5,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 ## What You Own Here
 
 - Games only (`games.html`, `games.js`, `games-table.js`, `game-room.js`, `block-battle-room.js`, `color-clash-room.js`, `color-clash-table.js`, `games/*`): Chess, Block Battle, Color Clash, Sudoku, Solitaire, RetroArch, Ruffle, itch.io, Roblox links and the Godot launcher.
-- Each game is its own thing in `site/things.json` (`games.html#chess`, `#block-battle`, `#color-clash`, `#sudoku`, `#solitaire`, `#retroarch`, `#flash`, `#itch`, `#roblox`, `games/godot/`). Keep those routes working when you add a game.
+- Each game is its own thing in `site/things.json` (`games.html#chess`, `#block-battle`, `#color-clash`, `#sudoku`, `#solitaire`, `#retroarch`, `#flash`, `#itch`, `#roblox`, `games/godot/`). Retro consoles, Flash games, and itch.io games are the tabs of one thing. Keep those routes working when you add a game.
 - `games.html` without a hash opens Chess. It is not in the list of things, because it would repeat Chess.
 - Block Battle: `games/block-battle-rules.js` (rules only, no page code), `games/block-battle-board.js` (drawing), `games/block-battle.js` (players and controls), and `block-battle-room.js` (online matches through `deploy/vercel/activity.js`).
 - Color Clash: `games/color-clash-rules.js` (rules only), `games/color-clash-cards.js` (card pictures and names), `color-clash-table.js` (3D table), `games/color-clash.js` (players and buttons), and `color-clash-room.js` (online matches).

@@ -1,0 +1,62 @@
+/*
+ * Shared Core — Tabs of one thing
+ * What it does: Styles the tabs at the top of every page that belongs to a bigger thing, like Daily life or Room Hub.
+ * Branch: main
+ * Connects to: ./thing-tabs.js, ../../tools/build_hosted_assets.py, ./game-look.css
+ */
+.thing-tabs { display: grid; gap: 8px; margin: 0 0 18px; }
+.thing-tabs[hidden], .thing-tabs .thing-row[hidden] { display: none; }
+/* The same width on every page, so the tabs never jump when people switch. */
+main.shell:has(> .thing-tabs:not([data-shared-page])) { width: min(1240px, 100% - 20px); max-width: none; }
+[data-in-space] main > .thing-tabs[data-shared-page] { padding-block-start: 14px; }
+/* A link to Town Square scrolls to it. The tabs above it stay in view. */
+[data-in-space] #town-square { scroll-margin-block-start: 260px; }
+/* On the island the tabs stand on the sky, so they get their own calm background. */
+body > .thing-tabs {
+  position: relative; z-index: 2; box-sizing: border-box; width: min(1240px, 100% - 20px); margin: 10px auto 0; padding: 10px 14px;
+  border-radius: 20px; background: var(--theme-surface, #fff); color: var(--theme-surface-ink, #182032);
+}
+
+.thing-tabs .learn-hub-tabs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.thing-tabs .learn-hub-tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
+  min-height: 46px; padding: 8px 16px; font-size: 1rem; font-weight: 600; text-decoration: none;
+}
+.thing-tabs .learn-hub-tab[aria-current] { border-color: var(--theme-accent); background: var(--theme-accent); color: var(--theme-accent-ink); }
+.thing-tabs .learn-hub-tab:hover:not([aria-current]) { border-color: var(--theme-accent); background: var(--theme-tint); }
+
+/* The groups stand on one quiet line, so people see two clear steps: first the group, then the tab. */
+.thing-tabs .thing-groups { gap: 0; border-block-end: 3px solid var(--line, #d8e1f0); }
+.thing-tabs .thing-groups .learn-hub-tab.thing-group {
+  flex: 0 1 auto; margin-block-end: -3px; padding-inline: 18px; border: 0; border-block-end: 5px solid transparent;
+  border-radius: 12px 12px 0 0; background: none; box-shadow: none; color: inherit; font-size: 1.08rem;
+}
+.thing-tabs .thing-groups .learn-hub-tab.thing-group[aria-current] { border-color: var(--theme-accent); background: var(--theme-tint); color: var(--theme-tint-ink, inherit); font-weight: 700; }
+
+/* In the menu, the tabs of a thing wait until people search for them. */
+.playground-sidebar .nav-link[hidden] { display: none !important; }
+
+/* The home page and the games page hold more things. Outside the space they show their own menu. */
+html:not([data-in-space]) .thing-tabs[data-shared-page] { display: none; }
+
+@media (max-width: 699px) {
+  .thing-tabs { gap: 6px; margin-block-end: 14px; }
+  .thing-tabs .learn-hub-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .thing-tabs .learn-hub-tab { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .84rem; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+  .thing-tabs .thing-groups .learn-hub-tab.thing-group { padding-inline: 1px; font-size: .82rem; }
+}
+@media (max-width: 319px) {
+  .thing-tabs .thing-row { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thing-tabs .learn-hub-tab { min-height: 38px; padding: 4px 2px; }
+  /* A watch has room for the pictures of the groups. Screen readers still say the names. */
+  .thing-tabs .thing-group span + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .thing-tabs .thing-row span[aria-hidden] { display: none; }
+}
+
+[data-high-contrast] .thing-tabs .learn-hub-tab:nth-child(n) { border: 2px solid #111; border-radius: 8px; background: #fff; color: #111; }
+[data-high-contrast] .thing-tabs .learn-hub-tab:nth-child(n)[aria-current] { background: #111; color: #fff; }
+[data-high-contrast] main.shell:has(> .thing-tabs) { padding-block-start: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion], [data-site-motion="off"]) .thing-tabs .thing-row { animation: thing-row-arrives .2s ease-out; }
+}
+@keyframes thing-row-arrives { from { opacity: .4; transform: translateY(-4px); } }

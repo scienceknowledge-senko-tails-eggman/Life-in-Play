@@ -9,18 +9,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   changeView, cleanAddress, closeThing, EMPTY_SPACE, fitRoom, goHome, isShown, linkTo, MAX_OPEN,
-  openThing, readHash, roomFor, showPair, showThing, spaceHash, thingKey,
+  openThing, partKey, readHash, roomFor, showPair, showThing, spaceHash, thingKey, thingsOfParts,
 } from '../site/shared/space-state.js';
 
 const catalogue = JSON.parse(readFileSync('site/things.json', 'utf8'));
 const KEYS = catalogue.things.map(thing => thing.address);
-// Like the build: every tab of Daily life is a page that belongs to one thing.
-const PARTS = Object.fromEntries(catalogue.things.flatMap(thing => (thing.tabs || []).map(tab => [tab.address.split('#')[0], thing.address])));
+const tabsOf = thing => thing.tabs || (thing.groups || []).flatMap(group => group.tabs);
+const TABS = catalogue.things.flatMap(thing => tabsOf(thing).map(tab => ({ address: tab.address, thing: thing.address })));
+const PARTS = thingsOfParts(TABS, KEYS);
 const PAGES = new Set(KEYS.map(address => address.split('#')[0]).concat('books.html', Object.keys(PARTS)));
 const ORIGIN = 'https://example.test';
 
 function open(space, address, options, room = 2) {
-  return openThing(space, { address, key: thingKey(address, KEYS, PARTS) }, room, options).space;
+  const thing = { address, key: thingKey(address, KEYS, PARTS), part: partKey(address, PARTS) };
+  return openThing(space, thing, room, options).space;
 }
 
 test('One thing at a time: the last one waits and nothing closes', () => {
@@ -38,7 +40,7 @@ test('Side by side keeps the thing you use and lets another one wait', () => {
   space = open(space, 'community.html', { beside: true });
   assert.equal(space.view, 'beside');
   assert.deepEqual(space.shown, [1, 2]);
-  space = open(space, 'music.html');
+  space = open(space, 'games.html#chess');
   assert.deepEqual(space.shown, [2, 3], 'community was active, so the atlas waits');
   assert.equal(space.things.length, 3);
 });
@@ -62,7 +64,7 @@ test('Focus on one thing and back to side by side', () => {
 });
 
 test('Closing shows a neighbour, and closing the last thing goes home', () => {
-  let space = open(open(open(EMPTY_SPACE, 'atlas.html'), 'music.html'), 'study.html');
+  let space = open(open(open(EMPTY_SPACE, 'atlas.html'), 'music.html'), 'terminal.html');
   space = closeThing(space, 3);
   assert.deepEqual(space.shown, [2]);
   space = closeThing(space, 1);
@@ -82,7 +84,7 @@ test('Going home keeps every thing open', () => {
 test('A smaller window keeps the active thing', () => {
   let space = open(EMPTY_SPACE, 'atlas.html', {}, 3);
   space = open(space, 'music.html', { beside: true }, 3);
-  space = open(space, 'study.html', {}, 3);
+  space = open(space, 'terminal.html', {}, 3);
   assert.deepEqual(space.shown, [1, 2, 3]);
   assert.deepEqual(fitRoom(space, 2).shown, [1, 3]);
   assert.equal(roomFor(390), 2);
@@ -114,7 +116,7 @@ test('Old links to the AI Guide open its tab in World Atlas & AI', () => {
   assert.equal(cleanAddress('ai.html', ORIGIN, PAGES), 'atlas.html#layers');
   assert.equal(cleanAddress('ai.html#costs', ORIGIN, PAGES), 'atlas.html#costs');
   assert.equal(cleanAddress('ai.html?lang=es#steps', ORIGIN, PAGES), 'atlas.html?lang=es#steps');
-  assert.equal(thingKey('atlas.html#costs', KEYS), 'atlas.html', 'the map and the guide are one thing');
+  assert.equal(thingKey('atlas.html#costs', KEYS, PARTS), 'life.html', 'the guide is a tab of Daily life');
 });
 
 test('Every page belongs to one thing', () => {
@@ -122,22 +124,25 @@ test('Every page belongs to one thing', () => {
   assert.equal(thingKey('games.html?together=abc#sudoku', KEYS), 'games.html#sudoku');
   assert.equal(thingKey('games.html#retroarch=play', KEYS), 'games.html#retroarch');
   assert.equal(thingKey('community.html#room=one', KEYS), 'community.html');
-  assert.equal(thingKey('index.html#votes', KEYS), 'index.html#town-square');
+  assert.equal(thingKey('index.html#votes', KEYS, PARTS), 'life.html');
+  assert.equal(thingKey('games.html#sudoku', KEYS, PARTS), 'games.html#sudoku', 'a game stays its own thing');
+  assert.equal(thingKey('games.html#flash=one', KEYS, PARTS), 'games.html#retroarch');
+  assert.equal(thingKey('games.html', KEYS, PARTS), 'games.html#chess');
   assert.equal(thingKey('books.html', KEYS), 'books.html');
 });
 
 test('Pairs use things from the list', () => {
   for (const pair of catalogue.pairs) {
     assert.equal(pair.length, 2);
-    for (const address of pair) assert.ok(KEYS.includes(address), address);
+    for (const address of pair) assert.ok(KEYS.includes(address) || TABS.some(tab => tab.address === address), address);
   }
   for (const thing of catalogue.things) for (const tag of thing.tags) assert.ok(catalogue.tags[tag], tag);
 });
 
 test('Home pairs the chosen activity with the last one and leaves the other work intact', () => {
   let space = open(EMPTY_SPACE, 'atlas.html');
-  space = open(space, 'sessions.html#lesson-farming');
-  space = open(space, 'index.html#votes');
+  space = open(space, 'sessions.html#lesson-farming', { apart: true });
+  space = open(space, 'index.html#votes', { apart: true });
   const home = goHome(space);
   const pair = showPair(home, 1);
   assert.deepEqual(pair.shown, [1, 3]);
@@ -160,7 +165,7 @@ test('the five Home shortcuts are local and keep the votes and usage links', () 
 });
 
 test('The pages of Daily life are one thing, and two of them can still be side by side', () => {
-  for (const address of ['sessions.html#lesson-math', 'study.html#books', 'media.html#make']) {
+  for (const address of ['sessions.html#lesson-math', 'study.html#books', 'media.html#make', 'island.html', 'atlas.html', 'uploads.html#religion']) {
     assert.equal(thingKey(address, KEYS, PARTS), 'life.html');
   }
   const day = open(EMPTY_SPACE, 'life.html');
@@ -172,11 +177,46 @@ test('The pages of Daily life are one thing, and two of them can still be side b
 
 test('Turning off Side by side in the picker keeps the other activities open', () => {
   const first = open(EMPTY_SPACE, 'atlas.html');
-  const pair = open(first, 'study.html', { beside: true });
+  const pair = open(first, 'terminal.html', { beside: true });
   const linked = open(pair, 'music.html');
   assert.equal(linked.shown.length, 2);
   const single = open(linked, 'atlas.html', { beside: false });
   assert.equal(single.view, 'one');
   assert.deepEqual(single.shown, first.shown);
   assert.deepEqual(single.things, linked.things);
+});
+
+test('The twenty-four old things are fourteen now, and every old link still leads to one of them', () => {
+  assert.equal(KEYS.length, 14);
+  const homes = {
+    'life.html': ['atlas.html', 'uploads.html', 'island.html', 'index.html#town-square'],
+    'community.html': ['music.html', 'youtube.html'],
+    'games.html#retroarch': ['games.html#flash', 'games.html#itch'],
+    'downloads.html': ['computer.html'],
+    'account.html': ['feedback.html'],
+  };
+  for (const [thing, oldThings] of Object.entries(homes)) {
+    for (const address of oldThings) assert.equal(thingKey(address, KEYS, PARTS), thing, address);
+  }
+});
+
+test('Calls, music, web games and cloud computers keep running next to the other tabs of their thing', () => {
+  const keepOpen = catalogue.things.filter(thing => thing.keepOpen).map(thing => thing.address);
+  assert.deepEqual(keepOpen, ['community.html', 'games.html#retroarch', 'downloads.html']);
+  let space = open(EMPTY_SPACE, 'community.html#room=one');
+  space = open(space, 'music.html', { apart: true });
+  assert.deepEqual(space.things.map(thing => thing.address), ['community.html#room=one', 'music.html']);
+  space = open(space, 'community.html', { apart: true });
+  assert.equal(space.things.length, 2, 'going back finds the call that is still open');
+  assert.equal(space.active, 1);
+
+  let games = open(EMPTY_SPACE, 'games.html#retroarch');
+  games = open(games, 'games.html#flash', { apart: true });
+  assert.equal(games.things.length, 2, 'two web games share a page and are still two parts');
+});
+
+test('Daily life shows a few tabs at a time', () => {
+  const { groups } = catalogue.things.find(thing => thing.address === 'life.html');
+  assert.equal(groups.length, 4);
+  for (const { name, tabs } of groups) assert.ok(tabs.length <= 4, name);
 });

@@ -287,16 +287,23 @@ partyButton?.addEventListener('click', toggleParty);
 activityPanel?.addEventListener('toggle', syncPartyButton);
 shade?.addEventListener('click', () => closeSections());
 
+const isThingHidden = address => Boolean(sidebar.querySelector(`[data-thing="${address}"]`)?.hidden);
+
 /* Live menu filter */
 function filterSidebar(query) {
   if (!sidebar) return;
   const term = query.trim().toLowerCase();
   let visibleCount = 0;
+  const hasTerm = link => `${link.dataset.label || link.textContent} ${link.dataset.keywords}`.toLowerCase().includes(term);
   for (const link of sidebar.querySelectorAll('[data-thing]')) {
-    const words = `${link.dataset.label || link.textContent} ${link.dataset.keywords}`.toLowerCase();
-    const matches = !term || words.includes(term);
+    const matches = !term || hasTerm(link);
     link.classList.toggle('is-search-hidden', !matches);
     if (matches && !link.hidden) visibleCount += 1;
+  }
+  // The tabs of a thing only show up in a search. People who hid the thing do not see its tabs either.
+  for (const link of sidebar.querySelectorAll('[data-part]')) {
+    link.hidden = !term || !hasTerm(link) || isThingHidden(link.dataset.partOf);
+    if (!link.hidden) visibleCount += 1;
   }
   if (sidebarEmpty) sidebarEmpty.hidden = visibleCount > 0;
 }
@@ -594,9 +601,11 @@ let jumpDialog = null;
 
 function collectFeatures() {
   if (!sidebar) return [];
-  return [...sidebar.querySelectorAll('[data-thing]')].map(link => ({
+  return [...sidebar.querySelectorAll('[data-thing], [data-part]')].map(link => ({
     label: link.dataset.label || link.textContent.trim(),
-    address: link.dataset.thing,
+    address: link.dataset.thing || link.dataset.part,
+    // A tab of a bigger thing, like World Atlas in Daily life. It only shows up in a search.
+    isPart: link.hasAttribute('data-part'),
     href: link.getAttribute('href'),
     folder: link.dataset.folder,
     tags: link.dataset.tags.split(' '),
@@ -716,7 +725,7 @@ function createQuickJumpDialog() {
 
   function openItem(item) {
     dialog.close();
-    openAddress(item.address, { beside: state.beside });
+    openAddress(item.address, { beside: state.beside, apart: item.isPart || undefined });
   }
 
   function chooseMode(beside) {
@@ -732,6 +741,7 @@ function createQuickJumpDialog() {
     const term = input.value.trim().toLowerCase();
     state.filtered = items.filter(item => {
       if (state.beside && (item.ownWindow || item === state.first)) return false;
+      if (item.isPart && !term) return false;
       if (filter.value !== 'all' && !item.tags.includes(filter.value)) return false;
       return !term || item.label.toLowerCase().includes(term) || item.keywords.includes(term);
     });

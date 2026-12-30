@@ -60,6 +60,8 @@
 .thing:is([hidden], [data-filtered]) { display: none; }
 .thing .place-icon { width: 36px; height: 36px; }
 
+.thing-inside { font-size: .84rem; font-weight: 500; line-height: 1.35; }
+
 /* The "Edit main page" window can make the start of the page smaller. */
 #library[data-hero-style="compact"] .star-thing { padding: 14px 18px; }
 #library[data-hero-style="compact"] .star-thing .place-icon { width: 54px; height: 54px; }

@@ -2,10 +2,11 @@
  * Games — Embedded web games
  * What it does: Opens RetroArch, Ruffle, itch.io and other web games in the embed panel.
  * Branch: main
- * Connects to: ../games.html, ../fullscreen.js
+ * Connects to: ../games.html, ../fullscreen.js, ../pane.js
  */
 import { fullscreenControl } from '../fullscreen.js';
 import { t } from '../i18n.js';
+import { inSpace } from '../pane.js';
 
 const section = document.querySelector('#web-tools');
 const player = document.querySelector('#game-embed-panel');
@@ -36,7 +37,7 @@ function unload(returnFocus) {
   activeButton = null;
 }
 
-function load(button) {
+function load(button, { staysAtTop = false } = {}) {
   if (activeButton === button) {
     unload(true);
     return;
@@ -57,8 +58,8 @@ function load(button) {
   button.setAttribute('aria-expanded', 'true');
   activeButton = button;
   mount.replaceChildren(frame);
-  player.scrollIntoView({ block: 'nearest' });
-  heading.focus();
+  if (!staysAtTop) player.scrollIntoView({ block: 'nearest' });
+  heading.focus({ preventScroll: staysAtTop });
 }
 
 for (const button of tabs) button.addEventListener('click', () => load(button));
@@ -68,7 +69,8 @@ const routeEmbeds = { retroarch: 'retroarch', flash: 'ruffle', itch: 'itch-play'
 function openRouteEmbed() {
   const embedName = routeEmbeds[location.hash.slice(1)];
   const button = tabs.find(tab => tab.dataset.embed === embedName);
-  if (button && activeButton !== button) load(button);
+  // Inside the space, the tabs above the game must stay in view.
+  if (button && activeButton !== button) load(button, { staysAtTop: inSpace });
 }
 // A web game keeps running and playing sound while it is loaded, so leaving for another game closes it.
 const webGameRoutes = ['web-tools', 'roblox', ...Object.keys(routeEmbeds)];

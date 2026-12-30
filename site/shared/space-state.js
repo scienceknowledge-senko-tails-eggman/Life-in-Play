@@ -38,17 +38,40 @@ export function cleanAddress(address, origin, pages) {
 
 export const pageOf = (address) => address.split(/[?#]/)[0];
 
+/** The place an address points to, like "games.html#chess". A room invite after the name, like "#chess=code", is left out. */
+export function placeOf(address) {
+  const hash = address.includes('#') ? address.slice(address.indexOf('#')) : '';
+  return pageOf(address) + hash.split('=')[0];
+}
+
 /**
- * Two addresses with the same key are the same thing. Every game counts as its own thing.
- * `partOf` names the thing that a page belongs to, like { 'study.html': 'life.html' }.
+ * Names the thing that each place belongs to, like { 'study.html': 'life.html', 'games.html#flash': 'games.html#retroarch' }.
+ * `parts` holds the address of each tab and of its thing. A page that also holds other things, like games.html, gets no name of its own.
  */
+export function thingsOfParts(parts, knownKeys) {
+  const partOf = {};
+  for (const { address, thing } of parts) {
+    const page = pageOf(address);
+    partOf[address] = thing;
+    if (!knownKeys.some(key => key !== thing && pageOf(key) === page)) partOf[page] = thing;
+  }
+  return partOf;
+}
+
+/** Names the part of a thing that an address opens. Notes and 3D Books share one page, so they are one part. Retro consoles and Flash games are two. */
+export function partKey(address, partOf) {
+  const page = pageOf(address);
+  const place = placeOf(address);
+  return !Object.hasOwn(partOf, page) && Object.hasOwn(partOf, place) ? place : page;
+}
+
+/** Two addresses with the same key are the same thing. Every game counts as its own thing. `partOf` comes from thingsOfParts(). */
 export function thingKey(address, knownKeys, partOf = {}) {
   const page = pageOf(address);
+  const place = placeOf(address);
+  if (Object.hasOwn(partOf, place)) return partOf[place];
+  if (knownKeys.includes(place)) return place;
   if (Object.hasOwn(partOf, page)) return partOf[page];
-  const hash = address.includes('#') ? address.slice(address.indexOf('#')) : '';
-  // A room invite after the name, like "#chess=code", still belongs to chess.
-  const exact = page + hash.split('=')[0];
-  if (knownKeys.includes(exact)) return exact;
   if (knownKeys.includes(page)) return page;
   return knownKeys.find(key => key.startsWith(page + '#')) || page;
 }
@@ -77,20 +100,20 @@ function inOpenOrder(space, ids) {
 
 /**
  * Opens a thing, or goes back to it when it is open already. `full` is true when too many things are open.
- * With `apart`, two different pages of one thing can both be open, like a topic beside your notes.
+ * With `apart`, two different parts of one thing can both be open, like a topic beside your notes.
  */
-export function openThing(space, { address, key }, room, { beside, apart = beside } = {}) {
+export function openThing(space, { address, key, part = pageOf(address) }, room, { beside, apart = beside } = {}) {
   // Ordinary links keep the current view. The picker can explicitly switch back to one.
   let start = space;
   if (beside && space.shown.length) start = { ...space, view: 'beside' };
   if (beside === false) start = { ...space, view: 'one' };
-  const same = space.things.filter(thing => thing.key === key && (!apart || pageOf(thing.address) === pageOf(address)));
+  const same = space.things.filter(thing => thing.key === key && (!apart || thing.part === part));
   // When two parts of a thing are open, the one people use now is the right one.
   const open = same.find(thing => thing.id === space.active) || same[0];
   if (open) return { space: showThing(start, open.id, room), id: open.id, full: false };
   if (space.things.length >= MAX_OPEN) return { space, id: null, full: true };
   const id = space.nextId;
-  const added = { ...start, nextId: id + 1, things: [...space.things, { id, address, key }] };
+  const added = { ...start, nextId: id + 1, things: [...space.things, { id, address, key, part }] };
   return { space: showThing(added, id, room), id, full: false };
 }
 

@@ -2,7 +2,7 @@
  * World Atlas & AI — Tabs
  * What it does: Switches between the world map and the five parts of the AI Guide, and can keep the map open beside a part.
  * Branch: main
- * Connects to: ./atlas.html, ./atlas-journey.js, ../explore/ai-guide.js, ../explore/ai-parts.js
+ * Connects to: ./atlas.html, ../shared/thing-tabs.js, ./atlas-journey.js, ../explore/ai-guide.js, ../explore/ai-parts.js
  *
  * A link like "#layers=brain" opens a tab and one part of it, so the map and the guide can point to each other.
  */
@@ -12,8 +12,13 @@ const MAP = 'map';
 const SPACE_UNDER_TABS = 12;
 
 const tabs = [...document.querySelectorAll('[data-tab]')];
-const panels = new Map(tabs.map((tab) => [tab.dataset.tab, document.getElementById(tab.getAttribute('aria-controls'))]));
+// The tabs of Daily life open the map or the guide. This row only holds the parts of the guide.
+const panels = new Map([
+  [MAP, document.getElementById('panel-map')],
+  ...tabs.map((tab) => [tab.dataset.tab, document.getElementById(tab.getAttribute('aria-controls'))]),
+]);
 const tabRow = document.querySelector('.atlas-tabs');
+const guideTabs = tabRow.querySelector('[role="tablist"]');
 const guidePanels = document.getElementById('guide-panels');
 const besideButton = document.getElementById('map-beside');
 // The map and a part of the guide need about this much room together.
@@ -47,6 +52,8 @@ function showTab(name) {
     tab.tabIndex = isOpen ? 0 : -1;
   }
   guidePanels.hidden = name === MAP;
+  guideTabs.hidden = name === MAP;
+  tabRow.hidden = name === MAP && !hasRoomForBoth.matches;
   guidePanels.parentElement.toggleAttribute('data-map-beside', isBeside);
   besideButton.hidden = !hasRoomForBoth.matches;
   besideButton.setAttribute('aria-pressed', String(isBeside));

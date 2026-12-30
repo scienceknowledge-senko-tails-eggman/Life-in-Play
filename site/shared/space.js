@@ -10,7 +10,7 @@ import { inSpace, SHOWN_CHANGED } from './pane.js';
 import { showPlace } from './presence.js';
 import {
   changeView, cleanAddress, closeThing, EMPTY_SPACE, fitRoom, goHome, isShown, linkTo, MAX_OPEN,
-  openThing, pageOf, readHash, roomFor, showPair, showThing, spaceHash, thingKey,
+  openThing, pageOf, partKey, placeOf, readHash, roomFor, showPair, showThing, spaceHash, thingKey, thingsOfParts,
 } from './space-state.js';
 
 // workspace.js opens the list of things when it hears this.
@@ -36,14 +36,9 @@ const menuLinks = [...document.querySelectorAll('#workspace-sidebar [data-thing]
 const knownKeys = menuLinks.map(link => link.dataset.thing);
 const pages = new Set((document.getElementById('workspace-sidebar')?.dataset.pages || '').split(' '));
 const homeTitle = document.title;
-// The pages of a thing with several parts, like { 'study.html': 'Notes' } for Daily life.
-const partNames = {};
-const partOf = {};
-for (const link of menuLinks) {
-  const parts = JSON.parse(link.dataset.parts || '{}');
-  Object.assign(partNames, parts);
-  for (const page of Object.keys(parts)) partOf[page] = link.dataset.thing;
-}
+// The tabs of things with several parts, like "Notes" in Daily life. The menu keeps them hidden.
+const partLinks = [...document.querySelectorAll('#workspace-sidebar [data-part]')];
+const partOf = thingsOfParts(partLinks.map(link => ({ address: link.dataset.part, thing: link.dataset.partOf })), knownKeys);
 
 const frames = new Map();
 let space = EMPTY_SPACE;
@@ -52,7 +47,12 @@ let share = 50;
 
 const clean = address => cleanAddress(address, location.origin, pages);
 const keyOf = address => thingKey(address, knownKeys, partOf);
+const describe = address => ({ address, key: keyOf(address), part: partKey(address, partOf) });
 const menuLinkFor = key => menuLinks.find(link => link.dataset.thing === key);
+const partLinkFor = address => partLinks.find(link => link.dataset.part === placeOf(address))
+  || partLinks.find(link => pageOf(link.dataset.part) === pageOf(address));
+// Calls, music, web games and cloud computers stop when their page closes. The tabs of these things open next to each other instead.
+const keepsPartsOpen = key => Boolean(menuLinkFor(key)?.hasAttribute('data-keep-open'));
 
 function read(storage, key) {
   try { return JSON.parse(storage.getItem(key)); } catch { return null; }
@@ -63,11 +63,14 @@ function write(storage, key, value) {
 
 /* ---------- Names and small parts ---------- */
 
-function nameOf(thing) {
-  const link = menuLinkFor(thing.key);
-  // Two open parts of one thing need their own names.
+/** The link in the menu with the name and picture of an open thing. Two open parts of one thing each use their own. */
+function linkFor(thing) {
   const hasTwin = space.things.some(other => other !== thing && other.key === thing.key);
-  if (link && hasTwin) return t(partNames[pageOf(thing.address)] || link.dataset.label);
+  return (hasTwin && partLinkFor(thing.address)) || menuLinkFor(thing.key);
+}
+
+function nameOf(thing) {
+  const link = linkFor(thing);
   if (link) return link.dataset.label;
   // Pages without their own menu entry, like "3D books", tell their name in the title.
   const title = innerDocument(thing.id)?.title || '';
@@ -87,7 +90,7 @@ function makeButton(label, className, onPress) {
 function nameParts(thing) {
   const words = document.createElement('span');
   words.textContent = nameOf(thing);
-  const icon = menuLinkFor(thing.key)?.querySelector('.place-icon')?.cloneNode(true);
+  const icon = linkFor(thing)?.querySelector('.place-icon')?.cloneNode(true);
   return icon ? [icon, words] : [words];
 }
 
@@ -113,8 +116,7 @@ function noteAddress(id) {
   const address = addressInFrame(id);
   const thing = space.things.find(item => item.id === id);
   if (!address || !thing || address === thing.address) return;
-  const key = keyOf(address);
-  space = { ...space, things: space.things.map(item => (item.id === id ? { ...item, address, key } : item)) };
+  space = { ...space, things: space.things.map(item => (item.id === id ? { ...item, ...describe(address) } : item)) };
   draw();
   if (!space.home) history.replaceState(null, '', spaceHash(space));
 }
@@ -125,15 +127,16 @@ function isPlainClick(event) {
 
 /**
  * A link to another thing opens it as its own thing, so the page with the link stays open too.
- * Links between parts of one thing stay in its frame.
+ * Links between parts of one thing stay in its frame. `here` is the address of the page with the link.
  */
-function followLink(event, page) {
+function followLink(event, here) {
   if (!isPlainClick(event)) return;
   const link = event.target.closest?.('a[href]');
   if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
   const address = clean(link.href);
   if (!address || address.includes('#open=')) return;
-  if (address === 'index.html#plan-usage' && page === 'index.html' && link.ownerDocument !== document) {
+  const isInFrame = link.ownerDocument !== document;
+  if (address === 'index.html#plan-usage' && pageOf(here) === 'index.html' && isInFrame) {
     event.preventDefault();
     location.hash = 'plan-usage';
     return;
@@ -141,13 +144,22 @@ function followLink(event, page) {
   if (address === 'index.html') {
     event.preventDefault();
     change(goHome(space));
-  } else if (link.dataset.thing || !belongsTogether(pageOf(address), page)) {
+  } else if (link.dataset.part !== undefined) {
+    // People searched for this one tab, so it opens next to the tab that is open already.
+    event.preventDefault();
+    open(address, { apart: true });
+  } else if (link.dataset.thing || !(isInFrame ? staysInFrame(address, here) : pageOf(address) === pageOf(here))) {
     event.preventDefault();
     open(address);
   }
 }
 
-const belongsTogether = (page, other) => page === other || Boolean(partOf[page] && partOf[page] === partOf[other]);
+function staysInFrame(address, here) {
+  const target = describe(address);
+  const from = describe(here);
+  if (target.key === from.key && keepsPartsOpen(target.key)) return target.part === from.part;
+  return target.key === from.key || pageOf(address) === pageOf(here);
+}
 
 function passKeyOn(event) {
   const findsThings = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
@@ -163,7 +175,7 @@ function connectFrame(id) {
   if (!page) return;
   const inner = page.defaultView;
   inner.addEventListener('hashchange', () => noteAddress(id));
-  inner.addEventListener('click', event => followLink(event, pageOf(addressInFrame(id) || '')));
+  inner.addEventListener('click', event => followLink(event, addressInFrame(id) || ''));
   inner.addEventListener('keydown', passKeyOn);
   inner.addEventListener('focus', () => activate(id));
   tellFrame(id);
@@ -366,29 +378,34 @@ function activate(id) {
   change({ ...space, active: id }, { addStep: false });
 }
 
-function open(address, options) {
+function open(address, options = {}) {
   const key = keyOf(address);
   if (menuLinkFor(key)?.hasAttribute('data-own-window')) {
     window.open('./' + address, '_blank', 'noopener');
     return;
   }
-  const result = openThing(space, { address, key }, roomFor(innerWidth), options);
+  const apart = options.apart ?? (keepsPartsOpen(key) || undefined);
+  const result = openThing(space, describe(address), roomFor(innerWidth), { ...options, apart });
   notice.textContent = result.full ? t('You have {count} things open. Close one first.', { count: MAX_OPEN }) : '';
   if (result.full) return;
   const wasOpen = space.things.some(thing => thing.id === result.id);
   change(result.space);
   const { frame } = frames.get(result.id);
+  const openNow = addressInFrame(result.id) || '';
   // A link can point to one place inside a thing that is open already, like one room.
-  if (wasOpen && address !== key && address !== addressInFrame(result.id)) {
+  // The plain name of the open page changes nothing, because loading it again would end a call or a song.
+  const pointsElsewhere = pageOf(address) !== pageOf(openNow) || placeOf(address) !== pageOf(address);
+  if (wasOpen && address !== openNow && pointsElsewhere && (address !== key || options.apart)) {
     frame.contentWindow.location.assign('./' + address.replace(/^index\.html/, ''));
   }
   frame.focus();
 }
 
 // The outer page follows links from its frames, so a page inside the space opens things with a link.
-function pressLink(address) {
+function pressLink(address, isPart) {
   const link = document.createElement('a');
   link.href = './' + address;
+  if (isPart) link.dataset.part = address;
   document.body.append(link);
   link.click();
   link.remove();
@@ -405,7 +422,7 @@ export function pickerContext() {
 export function openAddress(address, options) {
   const target = clean(address);
   if (!target) location.assign(address);
-  else if (inSpace) pressLink(target);
+  else if (inSpace) pressLink(target, options?.apart);
   else if (panes) open(target, options);
   else if (menuLinkFor(target)?.hasAttribute('data-own-window')) location.assign('./' + target);
   else {
@@ -424,7 +441,7 @@ function applyHash() {
   if (!shown.length) return;
   let next = { ...space, view: 'one' };
   const add = address => {
-    next = openThing(next, { address, key: keyOf(address) }, roomFor(innerWidth), { apart: true }).space;
+    next = openThing(next, describe(address), roomFor(innerWidth), { apart: true }).space;
   };
   asked.waiting.map(clean).filter(Boolean).forEach(add);
   add(shown[0]);
@@ -449,7 +466,11 @@ function offerToContinue() {
   const last = (read(localStorage, LAST_KEY) || []).map(address => clean(String(address))).filter(Boolean);
   if (!place || !last.length || space.things.length) return;
   place.href = linkTo(last);
-  const names = last.map(address => menuLinkFor(keyOf(address))?.dataset.label).filter(Boolean);
+  const keys = last.map(keyOf);
+  const names = last.map((address, position) => {
+    const hasTwin = keys.indexOf(keys[position]) !== keys.lastIndexOf(keys[position]);
+    return ((hasTwin && partLinkFor(address)) || menuLinkFor(keys[position]))?.dataset.label;
+  }).filter(Boolean);
   if (!names.length) return;
   place.querySelector('small').textContent = names.join(' + ');
   place.hidden = false;
@@ -461,7 +482,7 @@ function startSpace() {
   const saved = read(sessionStorage, WAITING_KEY);
   for (const address of saved?.waiting || []) {
     const target = clean(String(address));
-    if (target) space = openThing(space, { address: target, key: keyOf(target) }, roomFor(innerWidth), { apart: true }).space;
+    if (target) space = openThing(space, describe(target), roomFor(innerWidth), { apart: true }).space;
   }
   space = { ...goHome(space), view: saved?.view === 'beside' ? 'beside' : 'one' };
   offerToContinue();
@@ -496,6 +517,6 @@ function startSpace() {
   });
 }
 
-for (const link of menuLinks) link.dataset.label ||= link.textContent.trim();
+for (const link of [...menuLinks, ...partLinks]) link.dataset.label ||= link.textContent.trim();
 for (const button of viewSwitch?.children || []) button.addEventListener('click', () => pressView(button.dataset.view));
 if (panes && bar) startSpace();

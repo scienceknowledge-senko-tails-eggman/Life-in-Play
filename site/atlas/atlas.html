@@ -31,13 +31,13 @@
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">
+    <!-- Tabs of this thing -->
     <header class="ai-intro">
       <h1>World Atlas &amp; AI</h1>
       <p>See how AI and money change lives around the world. Then try AI yourself, one small step at a time.</p>
     </header>
     <div class="atlas-tabs">
-      <div class="learn-hub-tabs ai-tabs" role="tablist" aria-label="World Atlas &amp; AI">
-        <button type="button" class="learn-hub-tab" role="tab" id="tab-map" aria-controls="panel-map" data-tab="map"><span aria-hidden="true">🌍</span><span>World map</span></button>
+      <div class="learn-hub-tabs ai-tabs" role="tablist" aria-label="AI Guide">
         <button type="button" class="learn-hub-tab" role="tab" id="tab-layers" aria-controls="panel-layers" data-tab="layers"><span aria-hidden="true">🧠</span><span>How AI works</span></button>
         <button type="button" class="learn-hub-tab" role="tab" id="tab-compare" aria-controls="panel-compare" data-tab="compare"><span aria-hidden="true">⚖️</span><span>Compare AI</span></button>
         <button type="button" class="learn-hub-tab" role="tab" id="tab-settings" aria-controls="panel-settings" data-tab="settings"><span aria-hidden="true">🎛️</span><span>AI settings</span></button>
@@ -48,7 +48,7 @@
     </div>
     <div id="ai-resume" class="ai-resume" hidden></div>
     <div class="atlas-panels">
-      <section class="atlas" role="tabpanel" id="panel-map" aria-labelledby="tab-map">
+      <section class="atlas" id="panel-map" aria-label="World Atlas">
         <div class="atlas-parts">
         <div class="atlas-story">
           <div class="atlas-chapters" id="chapters" role="group" aria-label="Stories on the map"></div>

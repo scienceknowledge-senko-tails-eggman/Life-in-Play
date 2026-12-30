@@ -5,7 +5,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 ## What You Own Here
 
 - World Atlas & AI (`atlas.html`, `atlas.css` and the `atlas*.js` scripts). [`README.md`](README.md) says what each file does.
-- The five AI Guide tabs on this page belong to [`site/explore/`](../explore/AGENTS.md) (`ai-*`).
+- The tabs of Daily life open the map (`#map`) or the guide (`#layers`). The five AI Guide tabs on this page belong to [`site/explore/`](../explore/AGENTS.md) (`ai-*`).
 
 ## Rules for This Folder
 

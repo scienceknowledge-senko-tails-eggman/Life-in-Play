@@ -6,6 +6,7 @@
 import './access-tools.js';
 import './space.js';
 import './workspace.js';
+import './thing-tabs.js';
 import './presence.js';
 import './music.js';
 import './living-background.js';
