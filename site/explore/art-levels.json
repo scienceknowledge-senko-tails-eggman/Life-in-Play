@@ -1,0 +1,340 @@
+[
+  {
+    "id": "start", "picture": "🖍️", "name": "What is art?", "difficulty": 1,
+    "adds": "Your own drawing on a flag",
+    "what": "Art is making something so that other people see, hear or feel an idea.",
+    "computers": "Art is like IT. Networks, security and programming all belong to IT, but they are different jobs. Music, photos and 3D belong to art in the same way.",
+    "wants": ["Understand the words artists use", "Choose between real paint and a computer"],
+    "ways": ["Real materials: paper, paint, clay, an instrument. There is one original, and undo is hard.", "An app on a phone, a tablet or a laptop. Undo is easy, and a copy is as good as the original.", "A game mixes both. Many game pictures start on paper and are finished on a computer."],
+    "try": {
+      "hint": "Draw a flag on paper. Then switch to the screen and draw it again. What feels different?",
+      "choices": [["paper", "📄", "On paper", "The paint gets weaker, and a wrong line stays."], ["screen", "💻", "On a screen", "Undo works, the paint never ends, and you can copy your drawing."]]
+    },
+    "compare": [
+      { "question": "By hand, on a computer, or both?", "items": [["By hand", "You touch the material. It can run out, and the result takes up space."], ["On a computer", "You change numbers that look like paint. You can save, copy and send it."], ["Both", "You draw on paper, take a picture of it, and colour it on the computer."]], "tip": "It is like a real network cable and a network simulator. You learn the same idea with both." },
+      { "question": "Tool, technique, style or genre?", "items": [["Tool", "What you work with. A pencil or an app."], ["Technique", "How you do it. For example, with many small dots."], ["Style", "How it looks or sounds. For example, like a cartoon."], ["Genre", "Which family it belongs to. For example, science fiction."]], "tip": "Digital is a way to make art. Realistic is a style. You can make a realistic face with a pencil or with a computer." },
+      { "question": "Project file or finished file?", "items": [["Project file", "You can still change every part of it."], ["Finished file", "Everybody can open it, but its parts are glued together."]], "tip": "The project file is your source code. The finished file is the app you built from it. Always keep both." }
+    ],
+    "groups": [
+      { "name": "The big families", "kinds": [["👁️", "Visual art", "Art you look at, like paintings and photos"], ["👂", "Audio art", "Art you listen to, like music"], ["🎭", "Performing art", "People do it live, like dance and theatre"], ["📖", "Writing", "Stories, poems and scripts"], ["🪑", "Applied art", "Useful things that also look good, like furniture"], ["🎬", "Film and video", "Moving pictures and sound together"], ["🎮", "Interactive art", "It reacts to you, like a game"]] },
+      { "name": "Words artists use", "kinds": [["🧱", "Art medium", "What it is made of, like paint, clay or pixels"], ["🖼️", "Composition", "Where you put each part"], ["🔁", "Workflow", "The steps, in order"], ["📦", "Asset", "One ready part you can use again, like a picture of a tree"], ["🥞", "Layer", "A see-through sheet. You change one without touching the others"], ["📤", "Export", "Make the finished file"], ["⏳", "Rendering", "The computer works out the final picture or sound"], ["🗂️", "Portfolio", "Your best work, collected to show others"]] }
+    ],
+    "real": [
+      { "name": "Draw your hand", "minutes": 5, "need": "Paper and a pencil", "steps": ["Look at your hand for ten seconds.", "Draw it without rubbing anything out.", "Draw it again as a robot hand."] },
+      { "name": "Draw it on a screen", "minutes": 5, "need": "A phone, a tablet or a computer", "steps": ["Open any drawing app.", "Draw the same hand. Use undo at least once.", "Put both side by side. What was easier on paper? What was easier on the screen?"] }
+    ],
+    "apps": [["Krita", "https://krita.org"]]
+  },
+  {
+    "id": "story", "picture": "✍️", "name": "Stories", "difficulty": 1,
+    "adds": "A goal, words and an ending",
+    "what": "Writing is art made of words. It decides who is there, what they want and what is in the way.",
+    "computers": "A story is like the requirements of a project. It says what should happen before anybody builds it.",
+    "wants": ["Invent a story", "Write words that people remember"],
+    "ways": ["Pen and paper, or telling it out loud.", "A text app. You move sentences around without writing them again.", "The goal, the names of places, what people say, and what changes when you choose."],
+    "try": {
+      "hint": "The same moment, written in six ways. Pip finds a star.",
+      "choices": [["story", "📕", "Story", "It tells what happens and how it feels.", "The night was quiet. Then something small and warm landed next to Pip."], ["poem", "🌙", "Poem", "Few words, strong feeling, often with rhythm.", "A little light. A sleeping hill. The sky lost one. It glitters still."], ["script", "🎬", "Script", "What we see and who speaks. Actors and cameras follow it.", "Outside, night. A star falls. Pip jumps back. Pip, quietly: Are you lost?"], ["choice", "🌿", "Game choice", "You decide, and the story follows you.", "The star is shaking. Do you pick it up, or do you call for help?"], ["advert", "📣", "Advert", "It wants you to do something.", "Lost your light? Get a star. Tonight only!"], ["fact", "🔎", "Fact text", "It explains what is true.", "A falling star is not a star. It is a small piece of rock that glows in the air."]]
+    },
+    "compare": [
+      { "question": "Idea, story, script or storyboard?", "items": [["Idea", "One sentence. A robot wants to learn to swim."], ["Story", "What happens, from the beginning to the end."], ["Script", "Who says what, and what we see."], ["Storyboard", "Small drawings of each scene, like a comic. It is the plan for a film."]], "tip": "Each step takes more time than the one before. So change your mind early." },
+      { "question": "Fiction, non-fiction or copywriting?", "items": [["Fiction", "Made up. It can still feel true."], ["Non-fiction", "About real people and real things. The facts must be right."], ["Copywriting", "Short words that sell or invite."]], "tip": "Ask what the writer wants: to make you dream, to explain, or to make you click." }
+    ],
+    "groups": [
+      { "name": "Kinds of writing", "kinds": [["📕", "Novel", "A long story in a book"], ["📄", "Short story", "One moment or one idea, in a few pages"], ["🌙", "Poem", "Few words, strong feeling, often with rhythm."], ["🎬", "Screenplay", "The script of a film or a series"], ["🎭", "Theatre play", "The script for a theatre"], ["🎤", "Song lyrics", "The words of a song"], ["💬", "Comic", "A story in boxes, with pictures"], ["📣", "Copywriting", "Short words that sell or invite."]] },
+      { "name": "Writing for games", "kinds": [["🗺️", "Worldbuilding", "Inventing a place, its people and its past"], ["🗨️", "Dialogue", "What characters say to each other"], ["🧭", "Quest", "A goal with a reason"], ["🌿", "Branching story", "Your choice changes what happens next"], ["🏷️", "Item text", "Two short lines that make an object interesting"]] }
+    ],
+    "real": [
+      { "name": "A story in six boxes", "minutes": 10, "need": "Paper and a pen", "steps": ["Draw six boxes. In the first one, somebody wants something.", "In the next boxes, something is in the way. In the last one, show what changed.", "Show it to someone. Let them tell you the story back."] },
+      { "name": "Give a game character a voice", "minutes": 10, "need": "Any text app", "steps": ["Choose a shopkeeper, a cat or a broken robot.", "Write three short sentences they say when you meet them.", "Read them out loud. Cut every word you do not need."] }
+    ],
+    "apps": [["Twine", "https://twinery.org"]]
+  },
+  {
+    "id": "draw", "picture": "✏️", "name": "Drawing and painting", "difficulty": 2,
+    "adds": "Real shapes instead of boxes",
+    "what": "You make a picture with lines, shapes and areas of colour.",
+    "computers": "A raster picture is a table of coloured dots. A vector picture is a small program that draws shapes.",
+    "wants": ["Draw a character", "Know which style I am looking at"],
+    "ways": ["Pencil, ink, watercolour, oil paint, spray paint, paper, thread.", "A drawing app with a mouse, a finger or a pen. The brushes only copy real ones, so nothing dries and nothing runs out.", "Characters, places, objects, and the first quick ideas."],
+    "try": {
+      "hint": "The same picture in nine styles. Only the look changes, not the story.",
+      "choices": [["sketch", "✏️", "Sketch", "Quick, rough lines. No colour yet."], ["cartoon", "😀", "Cartoon", "Thick outlines and simple, bright shapes."], ["flat", "🟦", "Flat", "No outlines and no shadows. Many apps look like this."], ["pixel", "👾", "Pixel art", "Small squares you can count. Like early games."], ["water", "💧", "Watercolour", "Soft, see-through colours that run into each other."], ["facets", "🔺", "Low poly", "Few flat faces, like folded paper."], ["neon", "🌃", "Cyberpunk", "Dark city, glowing lines."], ["one", "🟣", "One colour", "One colour, only lighter and darker."], ["shapes", "🔶", "Abstract", "Only shapes and colours. You decide what you see."]],
+      "switches": [["dots", "🔍 Zoom in on dots", "Raster: the picture is made of dots, so it gets blocky."], ["lines", "🔍 Zoom in on shapes", "Vector: the picture is made of shapes, so it stays sharp."]]
+    },
+    "compare": [
+      { "question": "Drawing, painting, illustration or concept art?", "items": [["Drawing", "Mostly lines."], ["Painting", "Mostly areas of colour."], ["Illustration", "A picture that explains something or tells a story."], ["Concept art", "Quick pictures to find out how something could look."]], "tip": "One person can do all four. The difference is the goal." },
+      { "question": "Raster, vector or 3D?", "items": [["Raster", "Many small dots called pixels. Good for photos. Zoom in and it gets blocky."], ["Vector", "Shapes made by maths. Good for logos and icons. Always sharp."], ["3D", "An object with width, height and depth. You can look at it from every side."]], "tip": "A photo is a JPG. A logo is an SVG. A 3D object is a GLB." },
+      { "question": "A way of working or a style?", "items": [["Way of working", "Pencil, oil paint, an app, 3D or AI."], ["Style", "Realistic, cartoon, anime or minimal."]], "tip": "You can mix any way of working with any style." }
+    ],
+    "groups": [
+      { "name": "By hand", "kinds": [["✏️", "Sketch", "A quick, rough drawing"], ["💧", "Watercolour", "See-through paint with a lot of water"], ["🛢️", "Oil paint", "Rich colour that dries slowly"], ["🎨", "Acrylic", "Strong colour that dries fast"], ["🥛", "Gouache", "Water paint that covers what is under it"], ["🖍️", "Pastel", "Soft coloured sticks"], ["🖋️", "Ink", "Dark lines you cannot rub out"], ["🥫", "Spray paint", "Colour from a can, often on walls"], ["🔖", "Printmaking", "Carve once, print many times"], ["✂️", "Collage", "Different pieces glued into one picture"], ["🪶", "Calligraphy", "Beautiful writing by hand"], ["🧵", "Textile art", "Pictures and patterns with thread and cloth"]] },
+      { "name": "On a computer", "kinds": [["🖌️", "Digital painting", "Painting with brushes in an app"], ["🔷", "Vector art", "Clean shapes that stay sharp at any size"], ["👾", "Pixel art", "Pictures built from small squares"], ["💡", "Concept art", "Quick pictures to find out how something could look."], ["🏔️", "Matte painting", "A huge painted background for a film"], ["🧮", "Generative art", "You write rules, and the computer draws"], ["🤖", "AI art", "You describe a picture, and an AI model makes it"]] },
+      { "name": "Styles", "kinds": [["🧑", "Realism", "Close to real life"], ["😀", "Cartoon", "Simple shapes, big feelings"], ["🌸", "Anime", "The look of Japanese animation"], ["💥", "Comic", "Strong outlines and drama"], ["🔶", "Abstract", "Shapes and colours that do not show a real thing"], ["⚪", "Minimalism", "As little as possible"], ["💭", "Surrealism", "Like a dream. Impossible things look normal"], ["🔺", "Low poly", "Few flat faces, like folded paper."], ["🏙️", "Isometric", "Seen from a corner above, like many city games"], ["📼", "Retro", "Looks like an older time"], ["🌃", "Cyberpunk", "Dark city, glowing lines."], ["🟣", "Monochrome", "One colour, lighter and darker"]] },
+      { "name": "Files", "kinds": [["🖼️", "PNG", "Perfect quality, and it can be see-through"], ["📷", "JPG", "Small photos. A little quality is lost"], ["🔷", "SVG", "Shapes. Always sharp"], ["🎞️", "GIF", "A tiny moving picture"], ["📁", "KRA", "The project file of Krita"]] }
+    ],
+    "real": [
+      { "name": "One cup, three styles", "minutes": 10, "need": "Paper, a pencil and a cup", "steps": ["Draw the cup with one line, without lifting the pencil.", "Draw it again as a cartoon with a face.", "Draw it once more, and only colour the shadows."] },
+      { "name": "A heart made of squares", "minutes": 10, "need": "Any drawing app for pixels", "steps": ["Make a picture that is 16 by 16 pixels.", "Fill in a heart, one square at a time.", "Zoom out. The squares turn into a picture."] }
+    ],
+    "apps": [["Krita", "https://krita.org"], ["Inkscape", "https://inkscape.org"]]
+  },
+  {
+    "id": "design", "picture": "🎨", "name": "Colour and design", "difficulty": 1,
+    "adds": "Colours and clear signs",
+    "what": "You arrange words, pictures and colours so that people understand them quickly.",
+    "computers": "Design is the part of an app that people see. It comes before the frontend code.",
+    "wants": ["Make a logo or a poster", "Design an app or a website"],
+    "ways": ["Scissors, coloured pencils, and notes on a wall.", "Design apps that line things up for you.", "Menus, buttons, hearts, maps, the logo, and the colours of each world."],
+    "try": {
+      "hint": "This start screen is a mess. Repair one thing at a time.",
+      "choices": [["mixed", "🌀", "No plan", "Every colour shouts. Nothing belongs together."], ["warm", "🔥", "Warm", "Red, orange and yellow feel close and active."], ["cool", "❄️", "Cool", "Blue, green and purple feel calm and far away."], ["opposite", "☯️", "Opposites", "Blue and orange make each other stronger."]],
+      "switches": [["contrast", "Contrast", "Light on dark. Now you can read it."], ["size", "Big and small", "The most important thing is the biggest."], ["line", "One line", "Everything starts at the same line."], ["space", "Empty space", "Eyes can rest between the parts."]]
+    },
+    "compare": [
+      { "question": "Graphic design, UI, UX or frontend?", "items": [["Graphic design", "The logo, the poster, the letters."], ["UI design", "What a screen looks like: buttons, colours, icons."], ["UX design", "How it feels to use: few steps, no confusion."], ["Frontend", "The code that makes the screen work."]], "tip": "Think of a login screen. One person makes the logo, UI draws the boxes, UX removes steps, frontend codes it, and backend checks the password." },
+      { "question": "RGB or CMYK?", "items": [["RGB", "Red, green and blue light. For screens."], ["CMYK", "Cyan, magenta, yellow and black ink. For paper."]], "tip": "The code #FF0000 is RGB too. It means full red, no green and no blue." },
+      { "question": "Hue, saturation or value?", "items": [["Hue", "Which colour it is: red, blue or green."], ["Saturation", "How strong the colour is."], ["Value", "How light or dark it is."]], "tip": "For easy reading, light and dark matter most." }
+    ],
+    "groups": [
+      { "name": "What you can design", "kinds": [["🔰", "Logo", "A small sign for a company or a team"], ["🧢", "Branding", "Logo, colours and words that always fit together"], ["🔤", "Typography", "Choosing letters and placing them well"], ["🪧", "Poster", "One big message on one page"], ["📦", "Packaging", "Boxes, bottles and bags"], ["📊", "Infographic", "Facts as a picture"], ["📱", "UI design", "What a screen looks like: buttons, colours, icons."], ["🌐", "Web design", "How a website looks"], ["🔔", "Icon", "A tiny picture instead of a word"], ["▶️", "Thumbnail", "The small picture that makes people click"]] },
+      { "name": "Rules that always help", "kinds": [["🌗", "Contrast", "Different things look clearly different"], ["📏", "Alignment", "Things share one line"], ["🔠", "Hierarchy", "You see the important thing first"], ["⬜", "White space", "Empty room around things"], ["🔂", "Repetition", "Same job, same look"], ["⚖️", "Balance", "No side feels too heavy"], ["🛤️", "Perspective", "Far things look smaller"]] },
+      { "name": "Colour", "kinds": [["🔥", "Warm colours", "Red, orange and yellow feel close and active."], ["❄️", "Cool colours", "Blue, green and purple feel calm and far away."], ["☯️", "Opposite colours", "Blue and orange make each other stronger."], ["🎨", "Palette", "The few colours you decide to use"], ["🌅", "Gradient", "One colour slowly becomes another"]] }
+    ],
+    "real": [
+      { "name": "Five colours from your room", "minutes": 5, "need": "Five small things", "steps": ["Find five things with colours that fit together.", "Put them in a row from dark to light.", "Take one away. Is it better or worse?"] },
+      { "name": "A poster with three parts", "minutes": 20, "need": "A free design app", "steps": ["Write one big line and one small line, and add one picture.", "Line them up on the same side.", "Look from two metres away. Can you still read the big line?"] }
+    ],
+    "apps": [["Penpot", "https://penpot.app"], ["Canva", "https://www.canva.com"]]
+  },
+  {
+    "id": "photo", "picture": "📷", "name": "Photos", "difficulty": 1,
+    "adds": "A camera that keeps a moment",
+    "what": "Photography catches light at one moment. Photo editing changes the picture later.",
+    "computers": "Taking the photo is input. Editing is processing. A RAW file is the data before anybody touched it.",
+    "wants": ["Take better pictures", "Repair or change a picture"],
+    "ways": ["A camera, light, and the place where you stand. Photos on film are made visible in a dark room.", "An editing app makes it brighter, cuts it, repairs it, or turns it into something new.", "Photo mode. And photos of real stone and wood become the surfaces of a game world."],
+    "try": {
+      "hint": "Choose one change. Move the first slider to make it stronger, and the second to compare with the first picture.",
+      "choices": [["crop", "✂️", "Crop", "Fix: cut away the edges, so the eye finds Pip."], ["light", "☀️", "Brightness", "Fix: make everything lighter."], ["contrast", "🌗", "Contrast", "Fix: dark gets darker, light gets lighter."], ["colour", "🌈", "Saturation", "Fix: make the colours stronger."], ["warm", "🌡️", "White balance", "Fix: move the colours from cold to warm."], ["remove", "🧽", "Object removal", "Repair: the tree is gone, as if it was never there."], ["grade", "🎞️", "Colour grading", "Invent: the same place, but now it feels like a film at night."], ["mars", "🪐", "New background", "Invent: Pip never was on Mars."], ["wings", "🦋", "Photo manipulation", "Invent: Pip gets wings."]],
+      "slider": ["How much", 0, 100, 70],
+      "second": ["Before and after", 0, 100, 50]
+    },
+    "compare": [
+      { "question": "Fix it, repair it or invent it?", "items": [["Fix", "Make the whole picture better: brighter, straighter, cut."], ["Repair", "Change one small part: remove a spot or a stranger."], ["Invent", "Show something that never happened: you on Mars."]], "tip": "Fixing is normal. When you invent something, tell people." },
+      { "question": "Colour correction or colour grading?", "items": [["Colour correction", "Make colours look right. Snow is white again."], ["Colour grading", "Make colours feel like something. Cold blue for a scary night."]], "tip": "First correct, then grade. It is the same with video." },
+      { "question": "Which camera setting does what?", "items": [["Aperture", "How wide the eye of the camera opens. Wide: more light and a soft background."], ["Shutter speed", "How long it looks. Short: sharp movement. Long: soft, flowing water."], ["ISO", "How much it boosts the light. High: brighter, but with grain."]], "tip": "Together they decide how bright the picture is. A phone chooses them for you." }
+    ],
+    "groups": [
+      { "name": "Kinds of photos", "kinds": [["🧑", "Portrait", "People and faces"], ["🏞️", "Landscape", "Mountains, sea and sky"], ["🚶", "Street", "Everyday life outside"], ["🦊", "Wildlife", "Animals where they live"], ["🐞", "Macro", "Tiny things, very close"], ["👟", "Product", "Things to sell"], ["⚽", "Sports", "Fast moments"], ["🏛️", "Architecture", "Buildings"], ["🍜", "Food", "Meals that look tasty"], ["🌌", "Night sky", "Stars and space"], ["📰", "Documentary", "Real events, as they were"], ["🚁", "Aerial", "From high above"]] },
+      { "name": "Fix", "kinds": [["✂️", "Crop", "Cut away the edges"], ["📐", "Straighten", "Turn a tilted picture"], ["☀️", "Brightness", "Lighter or darker"], ["🌗", "Contrast", "More distance between light and dark"], ["🌈", "Saturation", "Stronger or weaker colours"], ["🌡️", "White balance", "Take away a yellow or blue tint"], ["🔪", "Sharpening", "Clearer edges"], ["🌾", "Noise reduction", "Take away the grain"]] },
+      { "name": "Repair", "kinds": [["🩹", "Retouching", "Take away a small spot"], ["🧽", "Object removal", "Take away a thing or a stranger"], ["👯", "Cloning", "Copy one part over another"], ["🪄", "Background removal", "Keep only the person or the thing"], ["🕰️", "Restoration", "Bring back an old, torn photo"], ["🏢", "Perspective correction", "Make leaning buildings stand straight"], ["👀", "Red-eye correction", "Take the red flash out of eyes"]] },
+      { "name": "Invent", "kinds": [["🎞️", "Colour grading", "Give the picture a mood"], ["🧩", "Compositing", "Several pictures become one"], ["🦋", "Photo manipulation", "Change what is true in the picture"], ["👥", "Double exposure", "Two pictures on top of each other"], ["🪐", "Background replacement", "Put someone in another place"], ["🤖", "AI editing", "Describe the change in words"], ["🔎", "Upscaling", "Make a small picture bigger"]] },
+      { "name": "Files", "kinds": [["📷", "JPG", "Small photos. A little quality is lost"], ["🥚", "RAW", "Everything the camera saw. Big, and good for editing"], ["🌐", "WEBP", "Small pictures for websites"], ["📁", "PSD", "The project file of Photoshop"]] }
+    ],
+    "real": [
+      { "name": "One shoe, five photos", "minutes": 5, "need": "A phone or a camera", "steps": ["Choose one thing, like a shoe.", "Take it from above, from the floor, very close, from far away, and against the light.", "Keep only the best one. Why is it the best?"] },
+      { "name": "Rescue a dark photo", "minutes": 10, "need": "One of your photos that is too dark", "steps": ["Make it brighter until you see everything.", "Cut away what nobody needs to see.", "Compare it with the first one. Too much? Go half way back."] }
+    ],
+    "apps": [["Photopea", "https://www.photopea.com"], ["GIMP", "https://www.gimp.org"]]
+  },
+  {
+    "id": "music", "picture": "🎵", "name": "Music", "difficulty": 2,
+    "adds": "A song that plays with you",
+    "what": "Music is sound with a plan: high and low, long and short, loud and quiet.",
+    "computers": "A music app is like a code editor for songs. People call it a DAW. Tracks are your files, instruments are libraries, and export is the build.",
+    "wants": ["Make a song or a beat", "Hear what makes genres different"],
+    "ways": ["Your voice, your hands, a guitar, drums or a piano.", "You place notes on a grid, and the computer plays them with any instrument.", "The song follows you: calm when you explore, fast when there is danger. That is adaptive music."],
+    "try": {
+      "hint": "Choose a genre and press play. Then switch the parts off and on.",
+      "choices": [["classical", "🎻", "Classical", "Broken chords and a clear melody. No drums."], ["rock", "🎸", "Rock music", "Rough electric guitars and strong drums."], ["hiphop", "🎤", "Hip-hop", "A slow, heavy beat with room for rap."], ["jazz", "🎷", "Jazz", "The beat swings, and the bass walks."], ["reggae", "🌴", "Reggae", "The chords play between the beats."], ["arabic", "🪘", "Arabic music", "A hand drum and a melody with special steps."], ["house", "💃", "House music", "A deep drum on every beat. Made for dancing."], ["fast", "⚡", "Drum and bass", "Very fast drums over slow, deep bass."], ["ambient", "🌫️", "Ambient", "Long, soft sounds. Almost no beat."], ["chip", "👾", "Chiptune", "Simple waves, like an old game console."]],
+      "switches": [["drums", "🥁 Drums", "The beat: the pulse you tap your foot to."], ["bass", "🎚️ Bass", "The deep part you feel in your belly."], ["chords", "🎹 Chords", "Several notes at the same time. They make the mood."], ["melody", "🎶 Melody", "The part you hum."]]
+    },
+    "compare": [
+      { "question": "Beat, rhythm, melody or harmony?", "items": [["Beat", "The steady pulse. You tap your foot to it."], ["Rhythm", "The pattern of long and short sounds on top of the beat."], ["Melody", "The part you hum."], ["Harmony", "Notes that sound together and colour the melody."]], "tip": "Think of a walk. The beat is your steps. The melody is where you go. The harmony is the weather." },
+      { "question": "Genre or purpose?", "items": [["Genre", "How it sounds: rock, jazz or house."], ["Purpose", "What it is for: a film, an advert or a game."]], "tip": "One game can have classical, rock and electronic music." },
+      { "question": "Composing, producing, mixing or mastering?", "items": [["Composing", "Invent the notes."], ["Producing", "Decide how the whole song should sound."], ["Mixing", "Give every instrument the right loudness."], ["Mastering", "The last polish, so it sounds good on every speaker."]], "tip": "It is like software: write it, lead it, balance it, release it." }
+    ],
+    "groups": [
+      { "name": "The parts of music", "kinds": [["🎵", "Musical note", "One single sound"], ["↕️", "Pitch", "How high or low it is"], ["⏱️", "Tempo", "How fast it is. Counted in beats per minute, or BPM"], ["🎹", "Chord", "Several notes at the same time"], ["🎤", "Vocals", "The singing voice"], ["🔉", "Dynamics", "Loud parts and quiet parts"], ["🎺", "Timbre", "Why a flute and a guitar sound different on the same note"]] },
+      { "name": "Genres", "kinds": [["🍬", "Pop", "Easy to remember. Made for many people"], ["🎸", "Rock music", "Rough electric guitars and strong drums."], ["🤘", "Metal", "Heavier, faster and louder than rock"], ["🎤", "Hip-hop", "A beat, often with rap"], ["🗣️", "Rap", "Spoken words with rhythm and rhyme"], ["💜", "R&B and soul", "Smooth, warm singing with a lot of feeling"], ["🎷", "Jazz", "The players invent while they play"], ["🎙️", "Blues", "Sad and strong. Rock and jazz grew from it"], ["🕺", "Funk", "The bass makes you dance"], ["🌴", "Reggae", "Relaxed, from Jamaica"], ["🎻", "Classical", "Written down for piano, choir or orchestra"], ["🤠", "Country", "Stories with a guitar"], ["🪕", "Folk", "Old songs that people pass on"], ["🪘", "Arabic music", "Many styles. Some use notes between the piano keys"], ["💫", "K-pop", "Korean pop that mixes many genres, with dance"]] },
+      { "name": "Electronic genres", "kinds": [["💃", "House music", "A deep drum on every beat"], ["🏭", "Techno", "Like a machine. It repeats and slowly changes"], ["🌀", "Trance", "Long melodies that rise and rise"], ["💣", "Dubstep", "Heavy, shaking bass and a sudden drop"], ["⚡", "Drum and bass", "Very fast drums, deep bass"], ["🪤", "Trap", "Deep bass and very quick, ticking drums"], ["🌫️", "Ambient", "A mood without a beat"], ["☕", "Lo-fi", "Soft and a little dusty. Good for studying"], ["🌆", "Synthwave", "Sounds like the future, seen from 1985"], ["👾", "Chiptune", "Sounds like an old game console"], ["🔨", "Hardstyle", "Fast, with hard, rough kicks"], ["🏎️", "Phonk", "Dark, rough bass and old rap voices"]] },
+      { "name": "Music with a job", "kinds": [["🎞️", "Soundtrack", "All the music of a film or a game"], ["🦸", "Theme tune", "The melody of one person or one place"], ["🎚️", "Adaptive music", "It changes with what the player does"], ["🎺", "Trailer music", "It builds up until you want to see the film"], ["🔔", "Jingle", "A few notes for an advert"], ["🧘", "Meditation music", "It helps you to be calm"]] },
+      { "name": "Making a song", "kinds": [["📝", "Songwriting", "Words and melody"], ["🥁", "Beat making", "The rhythm under a song"], ["🧩", "Arrangement", "When each instrument starts and stops"], ["🎙️", "Recording", "Catch a voice or an instrument"], ["✂️", "Sampling", "Take a piece of a recording and use it again"], ["🔧", "Synthesis", "Build a sound from electricity"], ["🔄", "Remix of a song", "A new version of a song"], ["🎧", "DJing", "Play songs so they flow into each other"]] },
+      { "name": "Files", "kinds": [["🎧", "MP3", "Small. A little quality is lost"], ["🌊", "WAV", "Big. Nothing is lost"], ["📦", "FLAC", "Smaller than WAV, and nothing is lost"], ["🎼", "MIDI", "Only the notes, not the sound"]] }
+    ],
+    "real": [
+      { "name": "A beat in the kitchen", "minutes": 5, "need": "A pot, a spoon and your hands", "steps": ["Tap slowly with your foot: 1, 2, 3, 4. That is the beat.", "Hit the pot on 1 and 3. Clap on 2 and 4.", "Hum something on top. Now you have three tracks."] },
+      { "name": "Your first loop", "minutes": 20, "need": "A free music app", "steps": ["Put a drum on every beat.", "Add a bass with only two different notes.", "Repeat it four times. The last time, take something away."] }
+    ],
+    "apps": [["LMMS", "https://lmms.io"], ["GarageBand", "https://www.apple.com/mac/garageband/"]]
+  },
+  {
+    "id": "sound", "picture": "🔊", "name": "Sound effects", "difficulty": 2,
+    "adds": "Steps, jumps and star sounds",
+    "what": "Sound effects tell you what happened, even with closed eyes.",
+    "computers": "A sound effect is a file you add. An audio effect is a function you run on it. Echo of a step is a step in a big hall.",
+    "wants": ["Make sounds for a game or a video", "Clean a voice recording"],
+    "ways": ["Shake rice, and it sounds like rain. Knock two halves of a coconut, and it sounds like a horse. This is called Foley.", "Build sounds from simple waves, or record something and bend it.", "Every button, step and door answers you. Without sound, a jump feels weak."],
+    "try": {
+      "hint": "First choose a sound. Then choose what you do to it. The picture shows how loud it is over time.",
+      "choices": [["steps", "👣", "Steps", "Foley: everyday sounds, made again to fit the picture."], ["rain", "🌧️", "Rain", "Ambience: the background of a place."], ["button", "🔘", "Button", "Interface: a click that says, I heard you."], ["laser", "🛸", "Laser", "Science fiction: nobody ever heard a real one like this."], ["door", "🚪", "Door", "Impact: one thing hits another."], ["whoosh", "💨", "Whoosh", "Something moves past you, fast."], ["riser", "📈", "Riser", "It climbs and climbs. Something will happen."], ["boom", "💥", "Boom", "Deep and strong. You feel it more than you hear it."], ["glitch", "📺", "Glitch", "A broken machine."], ["boing", "🐸", "Boing", "Cartoon: funny, and never real."], ["monster", "👹", "Monster", "Creature: often a mix of real animals."], ["sting", "😱", "Stinger", "One short note for a surprise."]],
+      "moreName": "What do you do to it?",
+      "more": [["clean", "⚪", "Nothing", "The sound as it is."], ["echo", "🏔️", "Echo", "It comes back again and again."], ["hall", "⛪", "Reverb", "Now it is inside a big room."], ["phone", "☎️", "EQ like a phone", "Deep and high sounds are cut away."], ["deep", "🐘", "Lower pitch", "Slower and deeper. Small things sound huge."], ["high", "🐭", "Higher pitch", "Faster and higher. Big things sound tiny."], ["backwards", "⏪", "Reverse", "It plays from the end to the start."]]
+    },
+    "compare": [
+      { "question": "Sound effect or audio effect?", "items": [["Sound effect", "A sound you add: a step, a door, thunder. Also called SFX."], ["Audio effect", "Something you do to a sound: echo, deeper, backwards. Also called FX."]], "tip": "Add a step. Then add echo. Now somebody walks through a cave." },
+      { "question": "Foley, ambience or room tone?", "items": [["Foley", "Everyday sounds, made again by hand to fit the picture."], ["Ambience", "The background of a place: a street or a forest."], ["Room tone", "The quiet hum of an empty room. It hides the cuts."]], "tip": "Foley is about people. Ambience is about places." },
+      { "question": "Mono, stereo or surround?", "items": [["Mono", "One channel. Both ears hear the same."], ["Stereo", "Left and right are different."], ["Surround", "Speakers all around you. 5.1 means five speakers and one for deep bass."], ["Spatial audio", "Headphones make you believe that something is behind you."]], "tip": "In a game, sound tells you where somebody is." }
+    ],
+    "groups": [
+      { "name": "Sounds you add", "kinds": [["👣", "Foley", "Steps, clothes, keys, cups"], ["🌆", "Ambience", "The background of a place"], ["🍃", "Nature", "Wind, water, birds"], ["⚙️", "Machines", "Engines, fans, tools"], ["🔘", "Interface sounds", "Clicks and messages in apps"], ["🛸", "Science fiction", "Lasers, robots, spaceships"], ["🚪", "Impact", "One thing hits another"], ["💨", "Whoosh", "Something moves past you, fast."], ["📈", "Riser", "A sound that climbs before something happens"], ["💥", "Boom", "A deep, strong hit"], ["📺", "Glitch", "A broken machine."], ["😱", "Stinger", "One short note for a surprise."], ["🐸", "Cartoon sounds", "Boing, pop, slide whistle"], ["👹", "Creatures", "Monsters and animals"], ["👻", "Horror", "Whispers and scratching that make you nervous"], ["🏟️", "Crowds", "Many people together"]] },
+      { "name": "What you do to a sound", "kinds": [["🎚️", "EQ", "Turn deep, middle or high sounds up or down"], ["⛪", "Reverb", "The sound of a room around it"], ["🏔️", "Delay", "Echo that repeats"], ["🗜️", "Compression", "Loud and quiet parts come closer together"], ["🧱", "Limiter", "A wall that stops it from getting too loud"], ["🎸", "Distortion", "Rough and dirty, like a rock guitar"], ["↕️", "Pitch shift", "Higher or lower"], ["↔️", "Time stretch", "Longer or shorter, with the same pitch"], ["🧹", "Noise reduction", "Take away a hum or hiss"], ["👂", "Panning", "Move it to the left or right ear"], ["👯", "Chorus", "One voice sounds like several"], ["🤖", "Auto-Tune", "Pull a singing voice onto the right note"], ["🌅", "Fade", "Slowly louder or slowly quieter"], ["⏪", "Reverse", "Play it backwards"]] },
+      { "name": "Jobs with sound", "kinds": [["🔧", "Sound designer", "Invents sounds"], ["👣", "Foley artist", "Makes everyday sounds by hand"], ["🎙️", "Recording engineer", "Catches sound in good quality"], ["🎚️", "Mixing engineer", "Balances all sounds"], ["✂️", "Audio editor", "Cuts and cleans recordings"], ["🗣️", "Voice actor", "Gives a character a voice"]] }
+    ],
+    "real": [
+      { "name": "Rain without water", "minutes": 5, "need": "Rice, a box, paper and keys", "steps": ["Find something that sounds like rain, like fire and like a robot.", "Record each one with your phone.", "Play them to someone with closed eyes. What do they hear?"] },
+      { "name": "Your voice as a monster", "minutes": 10, "need": "A recorder and a sound app", "steps": ["Record one sentence: Who is there?", "Make it deeper and a little slower.", "Add echo. Then make another one for a tiny mouse."] }
+    ],
+    "apps": [["Audacity", "https://www.audacityteam.org"], ["Freesound", "https://freesound.org"]]
+  },
+  {
+    "id": "move", "picture": "🏃", "name": "Animation", "difficulty": 3,
+    "adds": "Pip runs and stars spin",
+    "what": "Many still pictures, shown quickly, look like movement.",
+    "computers": "You save a few points in time. They are called keyframes. The computer works out the values between them. That is interpolation.",
+    "wants": ["Make a character move", "Make letters or a logo move"],
+    "ways": ["A flip book, clay figures or paper puppets. One picture for each tiny move.", "You set a few positions, and the computer draws the ones between.", "Nobody knows what you will press. So a game has many short animations: stand, run, jump, land."],
+    "try": {
+      "hint": "Seven ways to make things move. Change the number of pictures per second.",
+      "choices": [["frames", "📚", "Frame by frame", "Every picture is drawn. The pale ones are the pictures before."], ["keys", "📍", "Keyframes", "You set three points. The computer fills the way between them."], ["puppet", "🦴", "Puppet", "The parts hang on bones, called a rig. You turn the bones."], ["clay", "🧸", "Stop motion", "A real thing, moved a little for each photo. It shakes a bit."], ["physics", "🏀", "Physics", "You give rules, like weight. The computer lets it fall."], ["letters", "🔤", "Motion graphics", "Words and shapes move, not characters."], ["capture", "🕴️", "Motion capture", "Dots on a real person move the drawn one."]],
+      "slider": ["Pictures per second", 2, 60, 24]
+    },
+    "compare": [
+      { "question": "Frame by frame or keyframes?", "items": [["Frame by frame", "Draw every picture. A lot of work, and full of life."], ["Keyframes", "Set the important moments. The computer does the rest."]], "tip": "Many people mix them: keyframes for the big move, drawings for the details." },
+      { "question": "Animation, motion graphics or motion capture?", "items": [["Animation", "Makes a character or a thing look alive."], ["Motion graphics", "Makes words, logos and charts move."], ["Motion capture", "Records how a real person moves."]], "tip": "Ask: is it alive, is it information, or is it recorded?" },
+      { "question": "How many pictures per second?", "items": [["12 FPS", "Looks made by hand."], ["24 FPS", "Looks like cinema."], ["60 FPS", "Looks smooth. Good for games."]], "tip": "FPS means frames per second. A frame is one picture." }
+    ],
+    "groups": [
+      { "name": "By hand", "kinds": [["📖", "Flip book", "Drawings on the corner of a pad"], ["✏️", "Traditional animation", "Every picture is drawn on paper"], ["🧸", "Stop motion", "Photos of real things, moved a little each time"], ["🧱", "Claymation", "Stop motion with clay"], ["✂️", "Cutout animation", "Flat paper parts that move"]] },
+      { "name": "On a computer", "kinds": [["🦴", "2D puppet", "Drawn parts on bones"], ["🧊", "3D animation", "3D objects move in a 3D space"], ["🔤", "Motion graphics", "Makes words, logos and charts move."], ["👾", "Pixel animation", "Pixel art that moves"], ["🖊️", "Whiteboard animation", "A hand draws and explains"], ["🌾", "Procedural animation", "Rules make the movement, like grass in the wind"], ["🏀", "Physics animation", "Falling, bouncing and breaking by rules"], ["🕴️", "Motion capture", "Records how a real person moves."]] },
+      { "name": "Tricks that bring it to life", "kinds": [["🥞", "Squash and stretch", "A ball gets flat when it lands"], ["🦘", "Anticipation", "Go down a little before you jump"], ["🛷", "Slow in, slow out", "Start and stop softly"], ["⏱️", "Timing", "Fast feels light. Slow feels heavy"], ["🎈", "Exaggeration", "A little more than real"]] }
+    ],
+    "real": [
+      { "name": "A flip book", "minutes": 10, "need": "Sticky notes and a pen", "steps": ["Draw a dot at the bottom of the last page.", "On each page before it, draw the dot a little higher.", "Flip the pages. Bigger gaps make it faster."] },
+      { "name": "Make a toy walk", "minutes": 20, "need": "A phone and a toy", "steps": ["Put the phone where it cannot move.", "Take a photo, move the toy a little, and take the next one. Do this 24 times.", "Look through the photos quickly."] }
+    ],
+    "apps": [["Pencil2D", "https://www.pencil2d.org"], ["Blender", "https://www.blender.org"]]
+  },
+  {
+    "id": "act", "picture": "🎭", "name": "Acting and dance", "difficulty": 2,
+    "adds": "A face, a voice and feelings",
+    "what": "People show a feeling or a story with their body and their voice.",
+    "computers": "The script is the code. The actor runs it, and every run is a little different.",
+    "wants": ["Show feelings without words", "Give a character my voice"],
+    "ways": ["Your body, your voice, a stage, a puppet.", "Microphones and cameras record you. Your voice and your moves go into a digital character.", "Actors give characters their voice, their face and their walk."],
+    "try": {
+      "hint": "Pip always says the same: I found it! Choose a feeling. Then take away the face, the body or the voice.",
+      "choices": [["happy", "😄", "Happy", "Arms up, eyes small, voice goes up."], ["sad", "😢", "Sad", "Head down, slow, voice goes down."], ["scared", "😨", "Scared", "Small body, big eyes, shaking voice."], ["angry", "😠", "Angry", "Wide stand, low and loud voice."], ["proud", "😌", "Proud", "Tall body, closed eyes, slow voice."], ["calm", "🙂", "Calm", "Nothing moves much. The voice stays level."]],
+      "switches": [["face", "🙂 Face", "Eyes and mouth."], ["body", "💃 Body", "Arms, legs and how tall you stand."], ["voice", "🗣️ Voice", "High or low, fast or slow."]]
+    },
+    "compare": [
+      { "question": "Theatre, film or voice acting?", "items": [["Theatre", "Live. Big moves, so the last row can see them."], ["Film", "The camera is close. A small look is enough."], ["Voice acting", "Nobody sees you. Everything must be in the voice."]], "tip": "The feeling is the same. The size is different." },
+      { "question": "Dance, mime or performance art?", "items": [["Dance", "Movement with rhythm."], ["Mime", "A story without words."], ["Performance art", "An artist does something live to make you think."]], "tip": "All three work in every language." }
+    ],
+    "groups": [
+      { "name": "On a stage", "kinds": [["🎭", "Acting", "Playing someone else"], ["💃", "Dance", "Movement with rhythm."], ["🎤", "Singing", "Music with your voice"], ["🎶", "Musical theatre", "Acting, singing and dancing together"], ["🤫", "Mime", "A story without words."], ["🧦", "Puppetry", "Giving life to a doll or a sock"], ["😂", "Stand-up comedy", "One person makes a room laugh"], ["🎩", "Magic", "Tricks that look impossible"]] },
+      { "name": "In games and films", "kinds": [["🗣️", "Voice acting", "Gives a character a voice"], ["🕴️", "Motion capture", "Records how a real person moves."], ["📖", "Narration", "A voice that tells the story"], ["🌍", "Dubbing", "A new voice in another language"], ["🤸", "Stunts", "Trained people do the dangerous parts"]] }
+    ],
+    "real": [
+      { "name": "One sentence, six feelings", "minutes": 5, "need": "A mirror or a friend", "steps": ["Say: I found it.", "Say it happy, sad, scared, angry, proud and calm.", "Now show each feeling without a word. Can someone guess it?"] },
+      { "name": "Two voices", "minutes": 10, "need": "The recorder on your phone", "steps": ["Choose two people from a story.", "Give each one a voice: fast or slow, high or low.", "Record a short talk between them and listen to it."] }
+    ],
+    "apps": [["Audacity", "https://www.audacityteam.org"]]
+  },
+  {
+    "id": "video", "picture": "🎬", "name": "Video", "difficulty": 2,
+    "adds": "An opening scene",
+    "what": "Video editing puts clips, sound and words in the right order, at the right moment.",
+    "computers": "A codec packs the video small, like a zip file. MP4 is the box around the picture and the sound.",
+    "wants": ["Cut a video", "Understand editing words"],
+    "ways": ["A camera, light, and a plan for each shot. Long ago, people cut film with scissors.", "You put clips on a timeline. You can cut them, and the original stays safe.", "Opening scenes, trailers, and the camera that follows you."],
+    "try": {
+      "hint": "Two shots, ten ways to go from one to the other. Watch the picture and the bars below it.",
+      "choices": [["hard", "✂️", "Hard cut", "One moment here, the next moment there. Most cuts are like this."], ["jump", "🐇", "Jump cut", "The same shot, but a piece of time is missing."], ["fade", "🌑", "Fade", "To black and back. Time has passed."], ["dissolve", "🌫️", "Dissolve", "One picture melts into the next."], ["wipe", "🧹", "Wipe", "The new picture pushes in from the side."], ["zoom", "🔍", "Zoom", "You fly into the next picture."], ["whip", "💨", "Whip pan", "The camera turns so fast that everything blurs."], ["match", "🌕", "Match cut", "The round sun becomes the round moon."], ["early", "J", "J-cut", "You hear the night before you see it."], ["late", "L", "L-cut", "You see the night, but you still hear the day."]],
+      "slider": ["Time", 0, 100, 0]
+    },
+    "compare": [
+      { "question": "Cut, transition or effect?", "items": [["Cut", "One shot stops and the next one starts."], ["Transition", "One shot slowly becomes the next."], ["Effect", "Something inside the shot changes."]], "tip": "Start with simple cuts. Most films use almost nothing else." },
+      { "question": "J-cut or L-cut?", "items": [["J-cut", "You hear the next scene before you see it."], ["L-cut", "You see the next scene, but still hear the last one."]], "tip": "Look at the letters. The foot of the J and the L is the sound that sticks out under the picture." },
+      { "question": "Resolution, frame rate or bitrate?", "items": [["Resolution", "How many dots one picture has. 1080p or 4K."], ["Frame rate", "How many pictures you see each second. 24, 30 or 60."], ["Bitrate", "How much data each second may use."]], "tip": "Blurry? Look at resolution and bitrate. Jerky? Look at the frame rate." }
+    ],
+    "groups": [
+      { "name": "Basic editing", "kinds": [["✂️", "Trim", "Make the start or the end shorter"], ["🔪", "Split", "One clip becomes two"], ["🖼️", "Crop", "Cut away the edges"], ["⏩", "Speed", "Faster, slower or frozen"], ["🤳", "Stabilisation", "Take away the shaking"], ["💬", "Subtitles", "Spoken words as text"], ["👄", "Synchronising", "Make the sound fit the lips"], ["⏪", "Reverse", "Play it backwards"]] },
+      { "name": "From shot to shot", "kinds": [["✂️", "Hard cut", "Straight to the next shot"], ["🐇", "Jump cut", "The same shot, but a piece of time is missing."], ["🌕", "Match cut", "Two shots with the same shape or move"], ["🌑", "Fade", "To black and back. Time has passed."], ["🌫️", "Dissolve", "One picture melts into the next."], ["🧹", "Wipe", "The new picture pushes in from the side."], ["💨", "Whip pan", "The camera turns so fast that everything blurs."], ["J", "J-cut", "The next sound comes first"], ["L", "L-cut", "The last sound stays longer"]] },
+      { "name": "Kinds of videos", "kinds": [["🎥", "Story film", "Scenes that tell a story"], ["🌍", "Documentary", "Real people and facts"], ["🧩", "Montage", "Many short moments in a row"], ["🎵", "Music video", "Pictures that follow a song"], ["🍿", "Trailer", "The best moments, without the ending"], ["👩‍🏫", "Tutorial", "Shows how to do something"], ["🎮", "Gaming video", "Play and the best moments"], ["🎙️", "Podcast", "A talk, cut so it flows"], ["📣", "Advert", "Wants to sell or invite"], ["📱", "Short clip", "Under a minute, for a phone held upright"], ["🎛️", "Multicam", "Switching between several cameras"]] },
+      { "name": "Advanced", "kinds": [["🎨", "Colour grading", "Give the picture a mood"], ["🟩", "Green screen", "Swap the green wall for another place"], ["🎭", "Masking", "Change only one part of the picture"], ["🎯", "Motion tracking", "A text or picture follows a moving thing"], ["✍️", "Rotoscoping", "Cut a moving person out, picture by picture"], ["🎢", "Speed ramp", "From fast to slow inside one shot"]] },
+      { "name": "Files", "kinds": [["📦", "MP4", "Works almost everywhere"], ["🍎", "MOV", "Often used by cameras and for editing"], ["🧳", "MKV", "Holds many languages and subtitles"], ["🌐", "WEBM", "For websites"], ["🗜️", "H.264", "Not a file, but the way it is packed"]] }
+    ],
+    "real": [
+      { "name": "A film without an app", "minutes": 20, "need": "A phone", "steps": ["Plan five shots: far, near, hands, face, far.", "Film them in this order, five seconds each.", "Watch them one after the other. Your film is ready."] },
+      { "name": "Thirty seconds", "minutes": 20, "need": "Five short clips and an editing app", "steps": ["Put them in order. Cut each one to six seconds.", "Add a song. Move the cuts onto the beat.", "Take out one clip. Is it better?"] }
+    ],
+    "apps": [["DaVinci Resolve", "https://www.blackmagicdesign.com/products/davinciresolve"], ["Kdenlive", "https://kdenlive.org"]]
+  },
+  {
+    "id": "model", "picture": "🧊", "name": "3D and sculpture", "difficulty": 3,
+    "adds": "Depth, sides and shadows",
+    "what": "You make an object that has a front, a back and sides.",
+    "computers": "A model is a list of points and triangles. A material says how light bounces off. Rendering turns it all into a picture.",
+    "wants": ["Build an object or a room", "Make something for a 3D printer"],
+    "ways": ["Clay, wood, stone, paper or metal.", "You pull points and faces on a screen, and look from every side.", "Every house, car and monster you can walk around. Fewer triangles make the game faster."],
+    "try": {
+      "hint": "Build a rocket in five steps. Turn it with the slider.",
+      "choices": [["points", "🔵", "1. Points", "Points in space, joined by lines."], ["faces", "📐", "2. Faces", "Flat faces between the points. This is the model."], ["smooth", "🥚", "3. More faces", "More and smaller faces look round, but cost more time."], ["paint", "🎨", "4. Colour", "Every part gets a colour and a material."], ["light", "💡", "5. Light", "Now you see which side is near. This is a render."]],
+      "slider": ["Turn", 0, 360, 30]
+    },
+    "compare": [
+      { "question": "Modelling or sculpting?", "items": [["Modelling", "Build with clean points and faces. Good for cars and houses."], ["Sculpting", "Push and pull it like clay. Good for faces and animals."]], "tip": "Like a building set and a piece of dough." },
+      { "question": "Texture, material or light?", "items": [["Texture", "A picture that covers the surface."], ["Material", "Is it metal, glass or cloth?"], ["Light", "Where it comes from and how strong it is."]], "tip": "Change only the light, and the same thing looks friendly or scary." },
+      { "question": "Model, rig or render?", "items": [["Model", "The shape."], ["Rig", "The bones inside, so it can move."], ["Render", "The finished picture."]], "tip": "Like a doll: its body, its joints, and a photo of it." }
+    ],
+    "groups": [
+      { "name": "By hand", "kinds": [["🗿", "Sculpture", "A shape from stone, clay or metal"], ["🏺", "Pottery", "Cups and pots from clay, baked hard"], ["🪵", "Carving", "Take away wood until the shape is left"], ["🦢", "Origami", "Fold paper, without glue"], ["🏠", "Model building", "Small houses, trains and landscapes"]] },
+      { "name": "Steps of a 3D object", "kinds": [["📐", "Modelling", "Build the shape"], ["🎁", "UV mapping", "Unfold the surface, like a cardboard box"], ["🖼️", "Texturing", "Paint the unfolded surface"], ["🪞", "Material", "Is it metal, glass or cloth?"], ["🦴", "Rigging", "Put bones inside"], ["💡", "Lighting", "Place the lamps and the sun"], ["🌊", "Simulation", "The computer works out water, cloth or smoke"], ["📸", "Rendering", "The computer makes the finished picture"]] },
+      { "name": "What people build", "kinds": [["🧝", "Characters", "People and creatures"], ["🏰", "Environments", "Cities, forests, rooms"], ["🤖", "Machines", "Cars, robots, tools"], ["🏢", "Buildings", "See a house before it is built"], ["🛋️", "Products", "Things for a shop window or a catalogue"], ["🎮", "Game objects", "Good looking, but light and fast"], ["🖨️", "3D prints", "Real things from a printer"]] },
+      { "name": "Files", "kinds": [["🧡", "BLEND", "The project file of Blender"], ["📦", "OBJ", "Only the shape"], ["🦴", "FBX", "The shape with bones and moves"], ["🌐", "GLB", "Everything in one file, for games and websites"], ["🖨️", "STL", "For 3D printers"]] }
+    ],
+    "real": [
+      { "name": "One animal, all sides", "minutes": 10, "need": "Clay, dough or paper", "steps": ["Make a small animal.", "Turn it a little every minute, and work on the side you see.", "Hold a lamp next to it. Watch what the shadow does."] },
+      { "name": "A table from five boxes", "minutes": 20, "need": "A free 3D app", "steps": ["Make one flat box for the top.", "Make one long box for a leg, and copy it three times.", "Turn the view. Does every leg touch the floor?"] }
+    ],
+    "apps": [["Tinkercad", "https://www.tinkercad.com"], ["Blender", "https://www.blender.org"]]
+  },
+  {
+    "id": "effects", "picture": "✨", "name": "Special effects", "difficulty": 3,
+    "adds": "Glow, sparkles and dust",
+    "what": "You add something that was not there: fire, magic, rain or a spaceship.",
+    "computers": "Effects are layers. Each one is worked out alone and then put on top of the others.",
+    "wants": ["Add magic to a video", "Put a person in front of another background"],
+    "ways": ["Fog machines, tiny houses, make-up and fake rain. These are practical effects.", "Sparks, smoke and light, added after filming.", "Sparkles when you win, dust when you land, light that shows you the way."],
+    "try": {
+      "hint": "One film scene, six jobs. Switch them on, one after the other.",
+      "switches": [["ship", "🛸 CGI", "The computer makes the spaceship. It never existed."], ["place", "🧩 Compositing", "The ship moves behind the hill and takes on the light of the sky. Now it belongs there."], ["smoke", "🌩️ VFX", "Smoke, dust and lightning that nobody filmed."], ["title", "🔤 Motion graphics", "The title slides in."], ["mood", "🎞️ Colour grading", "Everything gets the same cold, tense colour."], ["cut", "✂️ Editing", "The editor adds a second shot: Pip looks up."]]
+    },
+    "compare": [
+      { "question": "Editing, motion graphics, VFX or CGI?", "items": [["Editing", "Puts clips in order."], ["Motion graphics", "Makes words, logos and charts move."], ["VFX", "Adds something that was not there when you filmed."], ["CGI", "The picture itself comes from the computer."]], "tip": "A spaceship lands. CGI makes the ship. VFX adds the smoke. Editing decides when you see it." },
+      { "question": "Practical or digital effects?", "items": [["Practical", "Really there when you film."], ["Digital", "Added later on the computer."]], "tip": "Good films mix both: real dust and a digital monster." }
+    ],
+    "groups": [
+      { "name": "Kinds of effects", "kinds": [["🎇", "Particles", "Many tiny dots: sparks, snow, dust"], ["🧩", "Compositing", "Several pictures become one"], ["🟩", "Green screen", "Swap the green wall for another place"], ["🌊", "Simulation", "The computer works out water, cloth or smoke"], ["🏔️", "Matte painting", "A huge painted background for a film"], ["🔆", "Glow", "Light that spills over the edges"], ["📳", "Screen shake", "The picture shakes, so a hit feels strong"]] },
+      { "name": "Where art meets code", "kinds": [["⌨️", "Creative coding", "Programs that make art"], ["🌄", "Procedural art", "Rules build a whole world"], ["📊", "Data visualisation", "Numbers become pictures"], ["🎶", "Audio visuals", "Pictures that dance to music"], ["🥽", "Virtual reality", "You are inside another world"], ["📲", "Augmented reality", "Digital things stand in your real room"], ["💡", "Installation", "A room that reacts to you"]] },
+      { "name": "Who does what", "kinds": [["🔥", "VFX artist", "Makes fire, smoke and magic"], ["🧩", "Compositor", "Puts all layers together"], ["🎨", "Colourist", "Gives a film its colours"], ["🏃", "Animator", "Makes things move"], ["✂️", "Editor", "Decides what you see, and when"]] }
+    ],
+    "real": [
+      { "name": "A giant in your room", "minutes": 10, "need": "A phone and a small toy", "steps": ["Hold the toy very close to the camera.", "Put a chair or a friend far behind it.", "Move until the toy looks like a giant."] },
+      { "name": "Draw with code", "minutes": 20, "need": "A computer with internet", "steps": ["Open the free p5.js editor.", "Draw one circle that follows the mouse.", "Change one number at a time. Keep what surprises you."] }
+    ],
+    "apps": [["p5.js", "https://editor.p5js.org"], ["Godot", "https://godotengine.org"]]
+  }
+]

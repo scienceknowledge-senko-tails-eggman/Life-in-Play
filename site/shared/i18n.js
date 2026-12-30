@@ -3,7 +3,7 @@
  * What it does: Follows the device language or the person's choice (7 languages),
  * sets text direction (LTR/RTL), and translates UI strings with t().
  * Branch: main
- * Connects to: ./language-choice.js, ./boot-appearance.js, /i18n/*.json, /i18n/atlas/*.json, /i18n/ai/*.json and every page
+ * Connects to: ./language-choice.js, ./boot-appearance.js, /i18n/*.json, /i18n/atlas/*.json, /i18n/ai/*.json, /i18n/art/*.json and every page
  */
 
 import { chooseLanguage, languages } from './language-choice.js';
@@ -31,7 +31,7 @@ export function localizedLink(path) {
 }
 
 // A changed number makes browsers fetch the word lists again. boot-appearance.js uses the same one.
-const LIST_VERSION = '?v=translations-19';
+const LIST_VERSION = '?v=translations-20';
 const wordListAddress = (folder) => new URL('./i18n/' + folder + appLanguage + '.json' + LIST_VERSION, import.meta.url).href;
 
 // A big page can bring extra words, so other pages do not have to download them: <html data-more-words="atlas/ ai/">.

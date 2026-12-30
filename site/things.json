@@ -16,6 +16,7 @@
         { "address": "sessions.html#sessions", "picture": "⚡", "name": "Quizzes" },
         { "address": "study.html#notes", "picture": "📝", "name": "Notes" },
         { "address": "study.html#books", "picture": "📚", "name": "3D Books" },
+        { "address": "art.html", "picture": "🕹️", "name": "Art Quest" },
         { "address": "media.html#make", "picture": "🎨", "name": "Make things" }
       ]
     },

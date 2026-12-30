@@ -19,6 +19,7 @@ PRIMARY = {
     "index.html": ("Home", "Open the World Atlas, learn, make things, play and talk, one thing at a time or several side by side."),
     "games.html": ("Games", "Play chess, Block Battle, Sudoku, and Solitaire, or explore browser games and game-making tools."),
     "life.html": ("Daily life", "Try an idea on the screen and then for real at home. Explore 14 living 3D topics, play quizzes, take notes, study with 3D books, and use the workshop to make games, drawings, videos and music."),
+    "art.html": ("Art Quest", "Learn every kind of art through one small video game: drawing, design, photos, music, sound effects, animation, video, 3D and more, in plain words."),
     "sessions.html": ("Explore", "Step inside 14 living 3D topics, and see the games, videos, books, and posts people share."),
     "languages.html": ("Languages", "Practice reading, listening, speaking, and writing in seven languages at your own pace."),
     "study.html": ("Notes", "Take customizable notes, sketch on whiteboards, or read and create 3D books."),
@@ -399,8 +400,8 @@ def build():
     for language in WATCH_LANGUAGES:
         (destination / watch_page_name(language)).write_text(render_watch(language), encoding="utf-8")
     add_discovery_files(destination)
-    # The words for every page, and the words that World Atlas and the AI Guide keep for themselves. Captions come from the CDN.
-    for folder in ("i18n", "i18n/atlas", "i18n/ai"):
+    # The words for every page, and the words that World Atlas, the AI Guide and Art Quest keep for themselves. Captions come from the CDN.
+    for folder in ("i18n", "i18n/atlas", "i18n/ai", "i18n/art"):
         (destination / folder).mkdir()
         for locale in (CDN_ASSETS / folder).glob("*.json"):
             shutil.copy2(locale, destination / folder)

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-more-words="art/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Life in Play · Art Quest</title>
+  <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="./accessibility.css">
+  <link rel="stylesheet" href="./language-tools.css">
+  <link rel="stylesheet" href="./learning-games.css">
+  <link rel="stylesheet" href="./life.css">
+  <link rel="stylesheet" href="./art.css">
+  <script src="./accessibility.js" defer></script>
+  <script src="./life-tabs.js" type="module"></script>
+  <script src="./art.js" type="module"></script>
+</head>
+<body>
+  <a href="#art-main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="./" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Life in Play</a>
+      <nav aria-label="Main"><a class="nav-link" href="./">Home</a></nav>
+      <details class="preferences">
+        <summary><span class="settings-icon" aria-hidden="true"></span>Accessibility</summary>
+        <div class="preferences-panel">
+          <label><input type="checkbox" data-accessibility="large-text"> Larger text</label>
+          <label><input type="checkbox" data-accessibility="high-contrast"> High contrast</label>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="shell life-main" id="art-main" tabindex="-1">
+    <!-- Daily life tabs -->
+    <div id="art-home" hidden>
+      <header class="life-head">
+        <h1 id="art-title">Art Quest</h1>
+        <p>A video game is made of every kind of art. This one starts as grey boxes. Switch on an art and see what it adds.</p>
+      </header>
+      <div class="art-world">
+        <section id="art-game" aria-label="My game"></section>
+        <section aria-labelledby="art-count">
+          <div class="art-world-top">
+            <h2 id="art-count"></h2>
+            <div class="art-buttons">
+              <button type="button" class="chip" id="art-all">Everything</button>
+              <button type="button" class="chip" id="art-none">Only boxes</button>
+            </div>
+          </div>
+          <div class="art-tiles" id="art-tiles"></div>
+          <p class="art-change" id="art-change" aria-live="polite"></p>
+        </section>
+      </div>
+      <label class="art-wish"><strong>I want to…</strong>
+        <select id="art-wish"><option value="">Choose what you want to do</option></select>
+      </label>
+      <p class="life-note">Start anywhere. You do not need all twelve. A person can be great at music and never draw.</p>
+    </div>
+    <div id="art-level" hidden></div>
+  </main>
+</body>
+</html>
