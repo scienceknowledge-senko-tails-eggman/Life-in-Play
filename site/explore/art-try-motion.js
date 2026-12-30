@@ -142,12 +142,12 @@ const BODIES = { happy: 'cheer', sad: 'droop', scared: 'shrink', angry: 'wide', 
 const STAGE_LIGHT = { happy: '#ffe9a8', sad: '#a9bfe8', scared: '#b3a5d8', angry: '#ffb3a0', proud: '#ffd9f0', calm: '#c9ecd9' };
 const VOICE_LINES = { happy: [3, 5, 8, 10], sad: [7, 6, 4, 2], scared: [9, 10, 8, 10], angry: [2, 2, 3, 1], proud: [4, 6, 6, 8], calm: [5, 5, 5, 5] };
 
-function paintAct(context, { choice, on, moving }, seconds) {
+function paintAct(context, { choice, switchedOn, moving }, seconds) {
   paintStage(context, STAGE_LIGHT[choice], '#8a5a3c');
-  const shaking = moving && choice === 'scared' && on.has('body') ? Math.sin(seconds * 38) * 4 : 0;
-  const breath = moving && on.has('body') ? Math.sin(seconds * (choice === 'sad' ? 1.6 : 4)) * 0.018 : 0;
-  paintBigPip(context, 3.5, { x: 400 + shaking, y: FLOOR + 14, pose: on.has('body') ? BODIES[choice] : 'stand', feeling: on.has('face') ? choice : 'none', squash: breath });
-  if (!on.has('voice')) return;
+  const shaking = moving && choice === 'scared' && switchedOn.has('body') ? Math.sin(seconds * 38) * 4 : 0;
+  const breath = moving && switchedOn.has('body') ? Math.sin(seconds * (choice === 'sad' ? 1.6 : 4)) * 0.018 : 0;
+  paintBigPip(context, 3.5, { x: 400 + shaking, y: FLOOR + 14, pose: switchedOn.has('body') ? BODIES[choice] : 'stand', feeling: switchedOn.has('face') ? choice : 'none', squash: breath });
+  if (!switchedOn.has('voice')) return;
   // The voice as a picture: higher bars are higher sounds.
   VOICE_LINES[choice].forEach((height, i) => {
     BRUSHES.cartoon(context, box(640 + i * 46, 350 - height * 17, 32, 16 + height * 6), '#7a4bff', COLOURS.day.ink);
@@ -273,7 +273,7 @@ export const MOTION_TRIES = {
   move: { paint: paintMove, moves: true },
   act: {
     paint: paintAct, moves: true, say: 'I found it!',
-    changed({ choice, on }) { if (on.has('voice')) playByName('voice-' + choice); else stopSound(); },
+    changed({ choice, switchedOn }) { if (switchedOn.has('voice')) playByName('voice-' + choice); else stopSound(); },
     stop: stopSound,
   },
   video: {

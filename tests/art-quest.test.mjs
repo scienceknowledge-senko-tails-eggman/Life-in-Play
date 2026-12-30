@@ -84,8 +84,8 @@ test('everything people can choose has a sound or a picture', async (context) =>
     const recipe = TRIES[id];
     assert.ok(recipe, `${id}: something to play with`);
     for (const choice of tryOut.choices ? idsOf(tryOut.choices) : [undefined]) {
-      for (const on of [new Set(), new Set(idsOf(tryOut.switches))]) {
-        const state = { choice, more: tryOut.more?.[0][0], on, moving: true, amount: tryOut.slider?.[3] ?? 0, second: tryOut.second?.[3] ?? 0 };
+      for (const switchedOn of [new Set(), new Set(idsOf(tryOut.switches))]) {
+        const state = { choice, more: tryOut.more?.[0][0], switchedOn, moving: true, amount: tryOut.slider?.[3] ?? 0, second: tryOut.second?.[3] ?? 0 };
         for (const seconds of [0, 1.7, 4]) assert.doesNotThrow(() => recipe.paint(page, state, seconds), `${id}: ${choice}`);
       }
     }
@@ -103,11 +103,11 @@ test('the page remembers choices, and damaged data starts again', () => {
   saved.markDone('music-hand', true);
   saved.keepDrawing('data:image/png;base64,AAAA');
   const again = readArtRecord(storage);
-  assert.deepEqual([[...again.on], [...again.done], again.drawing], [['music'], ['music-hand'], 'data:image/png;base64,AAAA']);
+  assert.deepEqual([[...again.inGame], [...again.done], again.drawing], [['music'], ['music-hand'], 'data:image/png;base64,AAAA']);
 
-  for (const broken of ['{', '[]', 'null', '{"on":5,"done":{},"drawing":["a"]}', '{"drawing":"javascript:alert(1)"}']) {
+  for (const broken of ['{', '[]', 'null', '{"inGame":5,"done":{},"drawing":["a"]}', '{"drawing":"javascript:alert(1)"}']) {
     const record = readArtRecord(fakeStorage(broken));
-    assert.deepEqual([record.on.size, record.done.size, record.drawing], [0, 0, ''], broken);
+    assert.deepEqual([record.inGame.size, record.done.size, record.drawing], [0, 0, ''], broken);
   }
 });
 

@@ -65,12 +65,12 @@ function paintZoomedShapes(context, options) {
   context.restore();
 }
 
-function paintDrawing(context, { choice, on }) {
+function paintDrawing(context, { choice, switchedOn }) {
   const options = { ...PIP_FINDS, look: choice };
-  const both = on.has('dots') && on.has('lines');
-  if (!on.size) { paintWorld(context, options); return; }
-  if (on.has('dots')) paintZoomedDots(context, options);
-  if (!on.has('lines')) return;
+  const both = switchedOn.has('dots') && switchedOn.has('lines');
+  if (!switchedOn.size) { paintWorld(context, options); return; }
+  if (switchedOn.has('dots')) paintZoomedDots(context, options);
+  if (!switchedOn.has('lines')) return;
   context.save();
   if (both) { trace(context, box(VIEW.width / 2, 0, VIEW.width / 2, VIEW.height)); context.clip(); }
   paintZoomedShapes(context, options);
@@ -94,17 +94,17 @@ const SCREEN_COLOURS = {
 };
 const MESSY_PLACES = [{ x: 190, y: 190 }, { x: 70, y: 236 }, { x: 285, y: 282 }, { x: 120, y: 328 }];
 
-function paintDesign(context, { choice, on }) {
+function paintDesign(context, { choice, switchedOn }) {
   const colours = SCREEN_COLOURS[choice];
   // Without contrast, words almost have the colour of the place behind them.
-  const words = (colour, back) => (on.has('contrast') ? colour : mixColours(back, colour, 0.3));
+  const words = (colour, back) => (switchedOn.has('contrast') ? colour : mixColours(back, colour, 0.3));
   context.fillStyle = colours.back;
   context.fillRect(0, 0, VIEW.width, VIEW.height);
   const names = [t('Star night'), t('Play'), t('Sound'), t('Leave')];
-  const sizes = on.has('size') ? [82, 46, 28, 28] : [36, 36, 36, 36];
-  let y = on.has('space') ? 150 : 178;
+  const sizes = switchedOn.has('size') ? [82, 46, 28, 28] : [36, 36, 36, 36];
+  let y = switchedOn.has('space') ? 150 : 178;
   names.forEach((name, i) => {
-    const x = on.has('line') ? 96 : MESSY_PLACES[i].x;
+    const x = switchedOn.has('line') ? 96 : MESSY_PLACES[i].x;
     const isButton = i > 0;
     context.font = `${sizes[i]}px ${FONT}`;
     context.textAlign = 'left';
@@ -120,10 +120,10 @@ function paintDesign(context, { choice, on }) {
     const strong = i === 1 ? '#ffffff' : colours.words;
     context.fillStyle = isButton ? words(choice === 'opposite' && i === 1 ? '#12203c' : strong, back) : words(colours.title, colours.back);
     context.fillText(name, x, y);
-    y += on.has('space') ? sizes[i] * 0.8 + 62 : 46;
+    y += switchedOn.has('space') ? sizes[i] * 0.8 + 62 : 46;
   });
   const draw = (points, colour) => BRUSHES.cartoon(context, points, colour, COLOURS.day.ink);
-  draw(circle(735, 285, 158), on.has('contrast') ? lighter(colours.main, 0.45) : colours.back);
+  draw(circle(735, 285, 158), switchedOn.has('contrast') ? lighter(colours.main, 0.45) : colours.back);
   context.save();
   context.translate(735, 390);
   context.scale(2.1, 2.1);
@@ -346,18 +346,18 @@ function paintLightning(context) {
   context.restore();
 }
 
-function paintFilm(context, on, seconds) {
+function paintFilm(context, switchedOn, seconds) {
   paintWorld(context, FILM_WORLD);
   const x = 560 + Math.sin(seconds * 0.7) * 34;
   const y = 170 + Math.sin(seconds * 1.1) * 10;
-  if (on.has('ship')) paintShip(context, { x, y, belongs: on.has('place') });
-  if (on.has('ship') && on.has('place')) {
+  if (switchedOn.has('ship')) paintShip(context, { x, y, belongs: switchedOn.has('place') });
+  if (switchedOn.has('ship') && switchedOn.has('place')) {
     // The hill goes in front, so the ship is behind it.
     BRUSHES.flat(context, circle(690, WORLD.ground + 40, 250, 60, 0.92), COLOURS.night.near);
     BRUSHES.flat(context, box(0, WORLD.ground, VIEW.width, 30), COLOURS.night.ground);
     BRUSHES.flat(context, box(0, WORLD.ground + 30, VIEW.width, 80), COLOURS.night.dirt);
   }
-  if (on.has('smoke')) { paintSmoke(context, x, seconds); paintLightning(context); }
+  if (switchedOn.has('smoke')) { paintSmoke(context, x, seconds); paintLightning(context); }
 }
 
 /* The second shot: very close to Pip, who looks up. */
@@ -374,11 +374,11 @@ function paintLookUp(context) {
 
 const SHOT_SECONDS = 3;
 
-function paintEffects(context, { on, moving }, seconds) {
-  const showsSecondShot = on.has('cut') && moving && Math.floor(seconds / SHOT_SECONDS) % 2 === 1;
+function paintEffects(context, { switchedOn, moving }, seconds) {
+  const showsSecondShot = switchedOn.has('cut') && moving && Math.floor(seconds / SHOT_SECONDS) % 2 === 1;
   if (showsSecondShot) paintLookUp(context);
-  else paintFilm(context, on, seconds);
-  if (on.has('cut') && !moving) {
+  else paintFilm(context, switchedOn, seconds);
+  if (switchedOn.has('cut') && !moving) {
     // A still picture cannot cut, so both shots are shown at the same time.
     context.save();
     context.translate(630, 40);
@@ -391,7 +391,7 @@ function paintEffects(context, { on, moving }, seconds) {
     context.lineWidth = 5;
     context.strokeRect(630, 40, VIEW.width * 0.3, VIEW.height * 0.3);
   }
-  if (on.has('mood')) {
+  if (switchedOn.has('mood')) {
     context.save();
     context.globalCompositeOperation = 'multiply';
     context.fillStyle = '#5fb3b0';
@@ -401,7 +401,7 @@ function paintEffects(context, { on, moving }, seconds) {
     context.fillRect(0, 0, VIEW.width, 46);
     context.fillRect(0, VIEW.height - 46, VIEW.width, 46);
   }
-  if (on.has('title') && !showsSecondShot) {
+  if (switchedOn.has('title') && !showsSecondShot) {
     const arrived = moving ? Math.min(1, seconds % (SHOT_SECONDS * 2) / 0.8) : 1;
     context.font = `64px ${FONT}`;
     context.textAlign = 'center';

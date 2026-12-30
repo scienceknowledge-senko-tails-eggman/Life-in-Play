@@ -31,7 +31,7 @@ function nameAndMeaning(name, meaning, picture) {
 function playStep(level, { memory, openGame }) {
   const node = makeElement('div');
   const experiment = level.id === 'start' ? makePad(level.try.choices) : makeTry(level);
-  const isIn = () => memory.record.on.has(level.id);
+  const isIn = () => memory.record.inGame.has(level.id);
   const status = makeElement('p', undefined, 'art-status');
   status.setAttribute('aria-live', 'polite');
   const addButton = makeButton('', () => {
