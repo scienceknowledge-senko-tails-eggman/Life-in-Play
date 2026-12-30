@@ -7,7 +7,8 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 - Everything that every page uses: menus, themes, the moving 3D world, sounds, languages, offline work, and `/api/` requests.
 - The Work together room (`activity-loader.js` here, `deploy/vercel/activity.js` for the room itself).
 - The space: `space-state.js` (the rules, no page needed), `space.js` (tabs, panes, links), `pane.js` (what a page inside the space may ask), and `space.css`.
-- The menu and search are built in `tools/build_hosted_assets.py` from [`site/things.json`](../things.json). Each thing needs an address, a picture in `game-icons.svg`, tags, and a folder.
+- The tabs at the top of every page of a bigger thing: `thing-tabs.js`, `thing-tabs.css`, and the `<!-- Tabs of this thing -->` mark in the page.
+- The menu and search are built in `tools/build_hosted_assets.py` from [`site/things.json`](../things.json). Each thing needs an address, a picture in `game-icons.svg`, tags, and a folder. `tabs` or `groups` put several pages in one thing. Add `keepOpen` when a page holds something that must go on, like a call, music, or a game.
 
 ## Keep In Mind
 

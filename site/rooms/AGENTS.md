@@ -4,6 +4,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 
 ## What You Own Here
 
+- **Room Hub** has three tabs: Rooms, Listening Room, and YouTube. It has `keepOpen` in `site/things.json`, so calls and music go on when people switch tabs.
 - Community rooms UI (`community.html`, `community.js`, `community.css`).
 - Voice and audio capture (`voice.js`, `voice-capture.js`, `deploy/vercel/voice.js`, `community/hosted_voice.py`, `community/captions.py`).
 - Walkable 3D Commons (`commons.html`, `commons.js`, `commons.css`).

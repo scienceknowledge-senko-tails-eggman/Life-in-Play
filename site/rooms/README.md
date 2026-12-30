@@ -2,7 +2,7 @@
 
 **Live Site:** [https://life-in-play.vercel.app/community.html](https://life-in-play.vercel.app/community.html)
 
-This folder brings real-time hangouts together into **Room Hub**: an open-world 3D clubhouse where you can walk around freely while chatting, talking in voice/video rooms, using private helper rooms, or sending direct messages. It also holds the **Listening Room** and the **YouTube** watch room.
+This folder brings real-time hangouts together into **Room Hub**: an open-world 3D clubhouse where you can walk around freely while chatting, talking in voice/video rooms, using private helper rooms, or sending direct messages. The **Listening Room** and the **YouTube** watch room are its other two tabs. Each tab opens in its own frame, so a call or a song never stops when people switch.
 
 ## Hosting rooms
 

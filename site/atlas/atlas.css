@@ -16,6 +16,7 @@
 .atlas-tabs { display: flex; align-items: center; gap: 8px 14px; margin: 0 0 14px; }
 .atlas-tabs .learn-hub-tabs.ai-tabs { flex: 1; margin: 0; }
 .atlas-tabs .learn-hub-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.atlas-tabs[hidden], .atlas-tabs [role="tablist"][hidden] { display: none; }
 #map-beside { flex: none; }
 #map-beside[aria-pressed="true"] { background: var(--theme-tint); }
 

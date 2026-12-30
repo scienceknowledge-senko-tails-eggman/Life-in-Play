@@ -31,12 +31,9 @@
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">
-    <div class="learn-hub-tabs" role="tablist" aria-label="Languages and religion">
-      <button type="button" class="learn-hub-tab" role="tab" data-library-tab="languages" aria-selected="true">Languages</button>
-      <button type="button" class="learn-hub-tab" role="tab" data-library-tab="religion" aria-selected="false">Religion library</button>
-    </div>
+    <!-- Tabs of this thing -->
 
-    <section id="languages-tab-panel" role="tabpanel">
+    <section id="languages-tab-panel" aria-label="Languages">
       <header class="tools-header">
         <h1>Languages of the world</h1>
         <p>Pick a language, play with words and meet the people who speak it. Go at your own pace. Nothing is timed.</p>
@@ -44,7 +41,7 @@
       <div id="language-world"><p class="tool-status" role="status">Loading…</p></div>
     </section>
 
-    <section id="religion-tab-panel" role="tabpanel" hidden>
+    <section id="religion-tab-panel" aria-label="Religion library" hidden>
       <div id="religion-world"><p class="tool-status" role="status">Loading…</p></div>
     </section>
   </main>

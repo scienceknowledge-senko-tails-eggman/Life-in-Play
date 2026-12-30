@@ -1,5 +1,5 @@
 {
-  "about": "Every thing people can open in Life in Play. The build makes the home page, the menu and the search from this one list.",
+  "about": "Every thing people can open in Life in Play. The build makes the home page, the menu and the search from this one list. A thing with tabs holds several pages. With keepOpen, a tab opens in its own frame, so a call, music, a game or a cloud computer keeps running.",
   "tags": {
     "calm": "Calm",
     "quick": "Quick",
@@ -9,45 +9,87 @@
   },
   "things": [
     {
-      "address": "life.html", "icon": "life", "folder": "explore", "tags": ["calm", "world", "make", "people"],
-      "tabs": [
-        { "address": "life.html", "picture": "🏡", "name": "My day" },
-        { "address": "sessions.html#subjects", "picture": "🔭", "name": "Explore" },
-        { "address": "sessions.html#sessions", "picture": "⚡", "name": "Quizzes" },
-        { "address": "study.html#notes", "picture": "📝", "name": "Notes" },
-        { "address": "study.html#books", "picture": "📚", "name": "3D Books" },
-        { "address": "art.html", "picture": "🕹️", "name": "Art Quest" },
-        { "address": "media.html#make", "picture": "🎨", "name": "Make things" }
+      "address": "life.html", "name": "Daily life", "icon": "life", "folder": "explore", "tags": ["calm", "world", "make", "people"],
+      "groups": [
+        {
+          "picture": "☀️", "name": "Today",
+          "tabs": [
+            { "address": "life.html", "picture": "🏡", "name": "My day" },
+            { "address": "index.html#town-square", "picture": "🏛️", "name": "Town Square", "icon": "square" },
+            { "address": "island.html", "picture": "🏝️", "name": "Island", "icon": "home" }
+          ]
+        },
+        {
+          "picture": "🎓", "name": "Learn",
+          "tabs": [
+            { "address": "sessions.html#subjects", "picture": "🔭", "name": "Explore" },
+            { "address": "sessions.html#sessions", "picture": "⚡", "name": "Quizzes" },
+            { "address": "study.html#notes", "picture": "📝", "name": "Notes" },
+            { "address": "study.html#books", "picture": "📚", "name": "3D Books" }
+          ]
+        },
+        {
+          "picture": "🌍", "name": "World",
+          "tabs": [
+            { "address": "atlas.html#map", "picture": "🗺️", "name": "World Atlas", "icon": "atlas" },
+            { "address": "atlas.html#layers", "picture": "🧠", "name": "AI Guide", "icon": "ai" },
+            { "address": "uploads.html#languages", "picture": "💬", "name": "Languages", "icon": "languages" },
+            { "address": "uploads.html#religion", "picture": "🕊️", "name": "Religion library", "icon": "languages" }
+          ]
+        },
+        {
+          "picture": "🎨", "name": "Create",
+          "tabs": [
+            { "address": "media.html#make", "picture": "🛠️", "name": "Make things", "icon": "create" },
+            { "address": "art.html", "picture": "🕹️", "name": "Art Quest", "icon": "create" }
+          ]
+        }
       ]
     },
-    { "address": "atlas.html", "icon": "atlas", "folder": "atlas", "tags": ["calm", "world"] },
-    { "address": "uploads.html", "icon": "languages", "folder": "explore", "tags": ["calm", "world"] },
-    { "address": "community.html", "icon": "chat", "folder": "rooms", "tags": ["people"] },
-    { "address": "music.html", "icon": "music", "folder": "rooms", "tags": ["calm", "people"] },
-    { "address": "youtube.html", "icon": "video", "folder": "rooms", "tags": ["calm", "people"] },
+    {
+      "address": "community.html", "name": "Room Hub", "icon": "chat", "folder": "rooms", "tags": ["calm", "people"], "keepOpen": true,
+      "tabs": [
+        { "address": "community.html", "picture": "💬", "name": "Rooms" },
+        { "address": "music.html", "picture": "🎵", "name": "Listening Room", "icon": "music" },
+        { "address": "youtube.html", "picture": "📺", "name": "YouTube", "icon": "video" }
+      ]
+    },
     { "address": "games.html#chess", "icon": "chess", "folder": "games", "tags": ["calm", "people"] },
     { "address": "games.html#sudoku", "icon": "sudoku", "folder": "games", "tags": ["calm", "quick"] },
     { "address": "games.html#solitaire", "icon": "cards", "folder": "games", "tags": ["calm", "quick"] },
     { "address": "games.html#block-battle", "icon": "blocks", "folder": "games", "tags": ["quick", "people"] },
     { "address": "games.html#color-clash", "icon": "clash", "folder": "games", "tags": ["quick", "people"] },
-    { "address": "games.html#retroarch", "icon": "retro", "folder": "games", "tags": ["quick"] },
-    { "address": "games.html#flash", "icon": "flash", "folder": "games", "tags": ["quick"] },
-    { "address": "games.html#itch", "icon": "itch", "folder": "games", "tags": ["quick"] },
+    {
+      "address": "games.html#retroarch", "name": "Retro & web games", "icon": "retro", "folder": "games", "tags": ["quick"], "keepOpen": true,
+      "tabs": [
+        { "address": "games.html#retroarch", "picture": "👾", "name": "Retro consoles" },
+        { "address": "games.html#flash", "picture": "⚡", "name": "Flash games", "icon": "flash" },
+        { "address": "games.html#itch", "picture": "🎲", "name": "itch.io games", "icon": "itch" }
+      ]
+    },
     { "address": "games.html#roblox", "icon": "roblox", "folder": "games", "tags": ["people", "make"] },
-    { "address": "island.html", "icon": "home", "folder": "home", "tags": ["calm", "quick"] },
     { "address": "terminal.html", "icon": "code", "folder": "workshop", "tags": ["make", "people"] },
     { "address": "games/godot/index.html", "icon": "godot", "folder": "workshop", "tags": ["make"], "ownWindow": true },
-    { "address": "computer.html", "icon": "cloud", "folder": "workshop", "tags": ["make", "people"] },
     { "address": "themes.html", "icon": "themes", "folder": "workshop", "tags": ["make", "calm"] },
-    { "address": "index.html#town-square", "icon": "square", "folder": "home", "tags": ["people"] },
-    { "address": "feedback.html", "icon": "feedback", "folder": "home", "tags": ["people", "quick"] },
-    { "address": "account.html", "icon": "account", "folder": "home", "tags": [] },
-    { "address": "downloads.html", "icon": "apps", "folder": "home", "tags": [] }
+    {
+      "address": "downloads.html", "name": "Apps", "icon": "apps", "folder": "home", "tags": ["make", "people"], "keepOpen": true,
+      "tabs": [
+        { "address": "downloads.html", "picture": "📲", "name": "Download apps" },
+        { "address": "computer.html", "picture": "☁️", "name": "Cloud Apps", "icon": "cloud" }
+      ]
+    },
+    {
+      "address": "account.html", "name": "Account & feedback", "icon": "account", "folder": "home", "tags": ["people", "quick"],
+      "tabs": [
+        { "address": "account.html", "picture": "🙂", "name": "Account" },
+        { "address": "feedback.html", "picture": "💡", "name": "Feedback", "icon": "feedback" }
+      ]
+    }
   ],
   "pairs": [
-    ["atlas.html", "community.html"],
+    ["atlas.html#map", "community.html"],
     ["life.html", "music.html"],
     ["games.html#chess", "youtube.html"],
-    ["life.html", "atlas.html"]
+    ["life.html", "atlas.html#map"]
   ]
 }

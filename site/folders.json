@@ -22,7 +22,7 @@
     "home": {
       "name": "Home",
       "folder": "site/home",
-      "summary": "The home page: Daily life first, then World Atlas, the AI Guide, pairs that go well together and every thing in one list (site/things.json), then the Town Square (community votes, ideas, roadmap, stewards, realities, and run-your-own). Also the walkable 3D Island, feedback, account, and app downloads.",
+      "summary": "The home page: Daily life first with doors to Learn, World and Create, pairs that go well together and every thing in one list (site/things.json), then the Town Square (community votes, ideas, roadmap, stewards, realities, and run-your-own). Also the walkable 3D Island, account and feedback, and app downloads.",
       "pages": [
         "index.html",
         "island.html",
@@ -48,7 +48,7 @@
     "atlas": {
       "name": "World Atlas & AI",
       "folder": "site/atlas",
-      "summary": "World Atlas & AI: one page with a world map (step-by-step stories about money, digital identity, and AI, plus country facts side by side) and the five tabs of the AI Guide. All words come in 7 languages.",
+      "summary": "World Atlas & AI, two tabs of Daily life: one page with a world map (step-by-step stories about money, digital identity, and AI, plus country facts side by side) and the five tabs of the AI Guide. All words come in 7 languages.",
       "pages": [
         "atlas.html"
       ],
@@ -57,7 +57,7 @@
     "explore": {
       "name": "Explore",
       "folder": "site/explore",
-      "summary": "Daily life (life.html: one task for today, on the screen and for real, and a small home that grows with real results; its tabs also open Explore, quizzes, notes, 3D books, Art Quest and the Workshop), Art Quest (art.html: a small game that grows with every kind of art, from stories to 3D, each explained in plain words), Explore (14 living 3D topics plus everything people share, with kind and subject filters), the AI Guide tabs in World Atlas & AI (5 layers of AI, prices, settings, small steps and costs; ai.html only leads there), live quizzes, Notes and 3D Books (notebooks, whiteboards, 3D books), and Languages & Religion.",
+      "summary": "Daily life (life.html: one task for today, on the screen and for real, and a small home that grows with real results; its four groups of tabs also open Explore, quizzes, notes, 3D books, World Atlas, the AI Guide, languages, religions, the Workshop, Art Quest, Town Square and the Island), Art Quest (art.html: a small game that grows with every kind of art, from stories to 3D, each explained in plain words), Explore (14 living 3D topics plus everything people share, with kind and subject filters), the AI Guide tabs in World Atlas & AI (5 layers of AI, prices, settings, small steps and costs; ai.html only leads there), live quizzes, Notes and 3D Books (notebooks, whiteboards, 3D books), and Languages & Religion.",
       "pages": [
         "life.html",
         "art.html",

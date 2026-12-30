@@ -43,7 +43,7 @@ html[data-home-view] #library { gap: 14px; }
 #library .start-choices { grid-template-columns: minmax(0, 1fr); }
 #library .star-things {
   isolation: isolate; position: relative; overflow: hidden; border-radius: 28px; align-items: center;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 18px 22%; padding: clamp(16px, 3vw, 36px);
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 18px clamp(14px, 5vw, 76px); padding: clamp(16px, 3vw, 36px);
   min-height: clamp(245px, 35vh, 410px); box-sizing: border-box;
 }
 #library .home-landscape { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
@@ -54,6 +54,8 @@ html[data-home-view] #library { gap: 14px; }
 }
 #library .star-thing .place-icon { width: clamp(60px, 7vw, 100px); height: auto; aspect-ratio: 1; }
 #library .star-thing small { color: inherit; }
+#library .star-thing:not(.is-core) { align-self: stretch; align-content: center; box-sizing: border-box; }
+.star-picture { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.1; }
 /* Daily life is the centre of everything, so it comes first and gets the most room. */
 #library .star-thing.is-core { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); box-sizing: border-box; background: #ffffffee; color: #182032; border: 3px solid #ffd34d; }
 #library .star-thing.is-core .place-icon { width: clamp(76px, 10vw, 136px); }
@@ -82,7 +84,7 @@ html[data-home-view] #library { gap: 14px; }
 [data-home-view] #plan-usage { margin-block-start: 12px; box-sizing: border-box; }
 @media (max-width: 760px) {
   .home-deck a:not([hidden]) { flex-direction: column; gap: 4px; padding: 6px 2px; font-size: .8rem; }
-  #library .star-things { padding: 12px; gap: 10px 5%; min-height: 228px; align-items: end; }
+  #library .star-things { padding: 12px; gap: 10px; min-height: 228px; align-items: end; }
   #library .star-thing { padding: 12px 6px; min-height: 110px; align-content: center; }
   #library .star-thing strong { font-size: 1.1rem; }
   #library .star-thing small { display: none; }
@@ -152,6 +154,7 @@ html[data-home-view]:not([data-space-open]) main.shell { animation: none; }
   #library .star-thing { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 5px; }
   #library .star-thing .place-icon { width: 32px; }
   #library .star-thing strong { font-size: .92rem; }
+  .star-picture { font-size: 1.5rem; }
   #library .star-things { min-height: 0; }
 }
 /* Pip can visit a link without covering the navigation while it moves. */

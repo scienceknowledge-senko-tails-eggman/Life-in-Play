@@ -2,7 +2,7 @@
 
 **Live Site:** [https://life-in-play.vercel.app/games.html](https://life-in-play.vercel.app/games.html)
 
-This folder holds the games. Each one is its own thing in the list: Chess, Block Battle, Color Clash, Sudoku, Solitaire, Retro consoles (RetroArch), Flash games (Ruffle), itch.io games, Roblox (with Roblox Studio), and the Godot game maker. The Listening Room and YouTube are in [Rooms](../rooms/README.md), and Cloud Apps is in [Workshop](../workshop/README.md).
+This folder holds the games. Each one is its own thing in the list: Chess, Block Battle, Color Clash, Sudoku, Solitaire, Retro & web games (tabs: Retro consoles with RetroArch, Flash games with Ruffle, itch.io games), Roblox (with Roblox Studio), and the Godot game maker. The Listening Room and YouTube are in [Rooms](../rooms/README.md), and Cloud Apps is in [Workshop](../workshop/README.md).
 
 ## Pages & Scripts
 

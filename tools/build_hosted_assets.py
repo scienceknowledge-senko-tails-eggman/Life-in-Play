@@ -68,17 +68,35 @@ NAV_LABELS = PUBLIC_PAGES | TOWN_SQUARE | GAME_NAV_LINKS
 THINGS_FILE = json.loads((ROOT / "site" / "things.json").read_text(encoding="utf-8"))
 THINGS = THINGS_FILE["things"]
 TAGS = THINGS_FILE["tags"]
-# The big buttons on the home page already open the first two: Daily life, and World Atlas & AI at the map or at the AI Guide.
-STAR_THINGS = THINGS[:2]
+# The big button on the home page already opens the first one: Daily life.
+STAR_THINGS = THINGS[:1]
+
+
+def groups_of(thing):
+    """The groups of tabs of a thing. Only Daily life has so many tabs that it needs more than one group."""
+    return thing.get("groups") or [{"tabs": thing.get("tabs", [])}]
+
+
+def tabs_of(thing):
+    return [tab for group in groups_of(thing) for tab in group["tabs"]]
+
+
+def page_of(address):
+    return address.split("#")[0]
+
+
+def name_of(thing):
+    return thing.get("name") or NAV_LABELS[thing["address"]][0]
+
+
 # Pages that are parts of one thing, like {"study.html": Daily life}. They share its tabs, name and picture.
-THING_WITH_PART = {tab["address"].split("#")[0]: thing for thing in THINGS for tab in thing.get("tabs", ())}
+THING_WITH_PART = {page_of(tab["address"]): thing for thing in THINGS for tab in tabs_of(thing)}
 # Pages without their own menu entry use the picture and colour of the thing they belong to.
 PART_OF = {
-    "index.html": "index.html#town-square",
     "games.html": "games.html#chess",
     "books.html": "life.html",
-    "languages.html": "uploads.html",
-    "religion.html": "uploads.html",
+    "languages.html": "life.html",
+    "religion.html": "life.html",
     "commons.html": "community.html",
     "task.html": "terminal.html",
 }
@@ -86,10 +104,19 @@ PART_OF = {
 
 def thing_for(address):
     """The menu entry of a page, or of the thing that the page belongs to."""
-    if address in THING_WITH_PART:
+    if address not in PART_OF and address in THING_WITH_PART:
         return THING_WITH_PART[address]
     key = PART_OF.get(address, address)
     return next(thing for thing in THINGS if thing["address"] == key)
+
+
+def part_for(address):
+    """A thing or one of its tabs, with its own name and picture. The pairs on the home page use this."""
+    for thing in THINGS:
+        for part in (thing, *tabs_of(thing)):
+            if part["address"] == address:
+                return {"name": name_of(part), "icon": part.get("icon", thing["icon"])}
+    raise KeyError(address)
 
 
 def route(name):
@@ -131,32 +158,66 @@ def place_icon(icon, prefix):
 
 
 def thing_attributes(thing):
-    label, description = NAV_LABELS[thing["address"]]
-    words = " ".join((label, description, *(TAGS[tag] for tag in thing["tags"]))).lower()
+    words = " ".join((name_of(thing), NAV_LABELS[thing["address"]][1], *(TAGS[tag] for tag in thing["tags"]))).lower()
     own_window = " data-own-window" if thing.get("ownWindow") else ""
-    parts = ""
-    if "tabs" in thing:
-        words += " " + " ".join(tab["name"] for tab in thing["tabs"]).lower()
-        # The first tab of each page gives the page its name.
-        names = {tab["address"].split("#")[0]: tab["name"] for tab in reversed(thing["tabs"])}
-        parts = f' data-parts="{escape(json.dumps(names))}"'
+    keep_open = " data-keep-open" if thing.get("keepOpen") else ""
     return (f'data-thing="{thing["address"]}" data-folder="{thing["folder"]}" data-tags="{" ".join(thing["tags"])}" '
-            f'data-keywords="{escape(words)}"{own_window}{parts}')
+            f'data-keywords="{escape(words)}"{own_window}{keep_open}')
 
 
 def thing_link(thing, prefix, class_name, extra=""):
     address = thing["address"]
     return (f'<a class="{class_name}" href="{prefix}{route(address)}" {thing_attributes(thing)}{extra}>'
-            f'{place_icon(thing["icon"], prefix)}<span>{escape(NAV_LABELS[address][0])}</span></a>')
+            f'{place_icon(thing["icon"], prefix)}<span>{escape(name_of(thing))}</span></a>')
+
+
+def names_inside(tabs):
+    # The space before each dot cannot break, so no line starts with a dot.
+    return "\N{NO-BREAK SPACE}· ".join(f"<span>{escape(tab['name'])}</span>" for tab in tabs)
+
+
+def wall_tile(thing):
+    """A tile on the home page. A thing with tabs also tells what is inside, so nobody has to guess where YouTube went."""
+    tabs = tabs_of(thing)
+    inside = f'<small class="thing-inside">{names_inside(tabs)}</small>' if tabs else ""
+    return thing_link(thing, "./", "thing").replace("</a>", inside + "</a>")
+
+
+def part_links(thing, prefix):
+    """The tabs of a thing in the menu. They stay hidden until people search, so the menu stays short."""
+    links = []
+    for tab in tabs_of(thing):
+        address = tab["address"]
+        described = NAV_LABELS.get(address) or NAV_LABELS[page_of(address)]
+        links.append(
+            f'<a class="nav-link nav-part" href="{prefix}{route(address)}" data-part="{address}" data-part-of="{thing["address"]}" '
+            f'data-folder="{thing["folder"]}" data-tags="{" ".join(thing["tags"])}" data-keywords="{escape(described[1].lower())}" hidden>'
+            f'{place_icon(tab.get("icon", thing["icon"]), prefix)}<span>{escape(tab["name"])}</span></a>')
+    return links
+
+
+def tab_link(tab, class_name, current=""):
+    return (f'<a class="{class_name}" href="./{tab["address"]}"{current}>'
+            f'<span aria-hidden="true">{tab["picture"]}</span><span>{escape(tab["name"])}</span></a>')
 
 
 def thing_tabs(name):
-    """The row of tabs that all pages of one thing share. life-tabs.js marks the right one when a page holds two tabs."""
+    """The tabs that all pages of one thing share. thing-tabs.js marks the right one when a page holds two tabs."""
     thing = THING_WITH_PART[name]
-    first = next(tab for tab in thing["tabs"] if tab["address"].split("#")[0] == name)
-    links = "".join(f'<a class="learn-hub-tab" href="./{tab["address"]}"{current_page(tab is first)}>'
-                    f'<span aria-hidden="true">{tab["picture"]}</span><span>{escape(tab["name"])}</span></a>' for tab in thing["tabs"])
-    return f'<nav class="learn-hub-tabs life-tabs" aria-label="{escape(NAV_LABELS[thing["address"]][0])}">{links}</nav>'
+    groups = groups_of(thing)
+    first = next(tab for tab in tabs_of(thing) if page_of(tab["address"]) == name)
+    rows = []
+    if len(groups) > 1:
+        # The button of a group opens its first tab.
+        buttons = "".join(tab_link({**group, "address": group["tabs"][0]["address"]}, "learn-hub-tab thing-group",
+                                   ' aria-current="true"' if first in group["tabs"] else "") for group in groups)
+        rows.append(f'<div class="learn-hub-tabs thing-groups">{buttons}</div>')
+    for group in groups:
+        links = "".join(tab_link(tab, "learn-hub-tab", current_page(tab is first)) for tab in group["tabs"])
+        rows.append(f'<div class="learn-hub-tabs thing-row"{"" if first in group["tabs"] else " hidden"}>{links}</div>')
+    # The home page and the games page also show other things. There the tabs only belong to one part of the page.
+    shared = " data-shared-page" if name in ("index.html", "games.html") else ""
+    return f'<nav class="thing-tabs" aria-label="{escape(name_of(thing))}"{shared}>{"".join(rows)}</nav>'
 
 
 def open_together(addresses):
@@ -168,16 +229,22 @@ def fill_home(page):
     """Puts every thing and the ready-made pairs from things.json on the home page."""
     chips = "".join(f'<button type="button" class="chip" data-tag="{tag}" aria-pressed="false">{escape(label)}</button>'
                     for tag, label in TAGS.items())
-    wall = "\n".join(thing_link(thing, "./", "thing") for thing in THINGS if thing not in STAR_THINGS)
+    wall = "\n".join(wall_tile(thing) for thing in THINGS if thing not in STAR_THINGS)
     pairs = []
     for addresses in THINGS_FILE["pairs"]:
-        first, second = (next(thing for thing in THINGS if thing["address"] == address) for address in addresses)
+        first, second = (part_for(address) for address in addresses)
         pairs.append(
             f'<a class="pair" href="{open_together(addresses)}">'
             f'<span class="pair-icons" aria-hidden="true">{place_icon(first["icon"], "./")}{place_icon(second["icon"], "./")}</span>'
-            f'<span><span>{escape(NAV_LABELS[first["address"]][0])}</span> <span aria-hidden="true">+</span> '
-            f'<span>{escape(NAV_LABELS[second["address"]][0])}</span></span></a>')
+            f'<span><span>{escape(first["name"])}</span> <span aria-hidden="true">+</span> '
+            f'<span>{escape(second["name"])}</span></span></a>')
     page = page.replace("<!-- Tags -->", chips).replace("<!-- Things -->", wall).replace("<!-- Pairs -->", "\n".join(pairs))
+    # The first group of Daily life opens with its own big button. Each other group gets a door next to it.
+    doors = "\n".join(
+        f'<a class="star-thing" href="./{group["tabs"][0]["address"]}"><span class="star-picture" aria-hidden="true">{group["picture"]}</span>'
+        f'<span><strong>{escape(group["name"])}</strong><small>{names_inside(group["tabs"])}</small></span></a>'
+        for group in groups_of(STAR_THINGS[0])[1:])
+    page = page.replace("<!-- Doors of Daily life -->", doors)
     for thing in STAR_THINGS:
         star = f'{thing_attributes(thing)}>{place_icon(thing["icon"], "./")}'
         page = page.replace(f'data-star-thing="{thing["address"]}">', star)
@@ -188,8 +255,9 @@ def this_page_tab(name, prefix):
     """A page that people opened on its own shows itself as the one open thing."""
     if name == "index.html":
         return ""
-    icon = place_icon(thing_for(name)["icon"], prefix)
-    label = NAV_LABELS[THING_WITH_PART[name]["address"] if name in THING_WITH_PART else name][0]
+    thing = thing_for(name)
+    icon = place_icon(thing["icon"], prefix)
+    label = NAV_LABELS[name][0] if name in PART_OF else name_of(thing)
     return (f'<div class="space-tab" data-shown><a class="space-tab-name" href="{prefix}{route(name)}" aria-current="page">'
             f'{icon}<span>{escape(label)}</span></a></div>')
 
@@ -213,7 +281,7 @@ def space_bar(name, prefix):
 
 
 def add_navigation(page, name, prefix):
-    page = page.replace("<html ", f'<html data-area="{thing_for(name)["folder"]}" ', 1)
+    page = page.replace("<html ", f'<html data-area="{"home" if name == "index.html" else thing_for(name)["folder"]}" ', 1)
     apps_current = ' aria-current="page"' if name == "downloads.html" else ''
     tools = "\n        ".join((
         '<div class="workspace-tools-title"><strong>Tools</strong>'
@@ -242,7 +310,12 @@ def add_navigation(page, name, prefix):
     header_class = "header site-header" if name == "task.html" else "site-header"
     page = page.replace(f'<header class="{header_class}">',
                         f'{space_bar(name, prefix)}\n<header class="{header_class}" id="workspace-header">', 1)
-    menu_items = [thing_link(thing, prefix, "nav-link", current_page(thing["address"] == name or thing is THING_WITH_PART.get(name))) for thing in THINGS]
+    # The home page and the games page belong to several things, so nothing in the menu is marked there.
+    current = None if name in PART_OF or name == "index.html" else THING_WITH_PART.get(name)
+    menu_items = []
+    for thing in THINGS:
+        menu_items.append(thing_link(thing, prefix, "nav-link", current_page(thing["address"] == name or thing is current)))
+        menu_items += part_links(thing, prefix)
     space_pages = sorted(PUBLIC_PAGES)
     rail = "\n".join((
         f'<aside class="playground-sidebar" id="workspace-sidebar" aria-label="Menu" data-pages="{" ".join(space_pages)}">',
@@ -374,7 +447,7 @@ def render_vercel(name):
     if name == "index.html":
         page = fill_home(page)
     if name in THING_WITH_PART:
-        page = page.replace("<!-- Daily life tabs -->", thing_tabs(name))
+        page = page.replace("<!-- Tabs of this thing -->", thing_tabs(name))
     experience = "home" if name == "index.html" else name.removesuffix(".html")
     page = page.replace('<html lang="en"', f'<html lang="en" data-vercel data-experience="{experience}"', 1)
     if name == "community.html":

@@ -4,7 +4,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 
 ## What You Own Here
 
-- Daily life (`life.html`), the core of the site. Seven tabs on five pages look like one place. The row of tabs comes from [`site/things.json`](../things.json); `life-tabs.js` marks the open one.
+- Daily life (`life.html`), the core of the site. Thirteen tabs in four groups look like one place. They come from [`site/things.json`](../things.json); `../shared/thing-tabs.js` marks the open one.
   - Every topic has a task for real in `life-moments.json` and an object in `life-objects.js`. `real-task.js` shows the task on the topic page. `real-tries.js` saves results on the device only.
   - "Make something from it" opens the Workshop with the result (`./media.html#real=<topic>`).
 - Art Quest (`art.html`, `art.js`, `art.css`), a tab of Daily life. One small game starts as grey boxes, and each of the 12 kinds of art in `art-levels.json` adds its part to it.
@@ -16,7 +16,7 @@ Read the root [`AGENTS.md`](../../AGENTS.md) and [`docs/STYLE_GUIDE.md`](../../d
 - Opening any post (`post-format.js`, `post-viewer.js`, `post-files.js`, `book-view.js`).
 - Live sessions and quiz rounds (`sessions.html`, `sessions.js`, `learning-round.js`, `community/practice.py`).
 - Notes (`study.html`, `study-tools.js`) and 3D Books (`books.html`, `book-import.js`).
-- Languages & Religion tabs (`uploads.html`). Both use `learning-games.js` (match, quiz, sentence building) and `learning-record.js` (progress saved only on the device).
+- Languages and Religion library, two tabs of Daily life (`uploads.html`). Both use `learning-games.js` (match, quiz, sentence building) and `learning-record.js` (progress saved only on the device).
   - Languages: `languages.js` (page), `language-activities.js` (games, letters, culture), `phrase-practice.js` (speak and write), `say-aloud.js` (voices), `language-practice.json` (words).
   - Religion: `religion.js` (page), `religion-activities.js` (shared ideas, festivals, quizzes), `religions.json` (traditions).
 - AI Guide (`ai-guide.css`), five tabs on the page [`site/atlas/atlas.html`](../atlas/AGENTS.md). `ai-guide.js` fills them: `ai-layers.js`, `ai-compare.js`, `ai-settings.js`, `ai-steps.js`, `ai-costs.js`. `ai-facts.js` does the sums, `ai-record.js` saves on the device only, `ai-live.js` adds the automatic prices, and `ai-parts.js` has the shared pieces. `ai.html` only brings old links to the new place.
